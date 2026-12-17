@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نظرة عامة على التمارين — Java Backend From Zero</title>
+  <meta name="description" content="نظرة عامة على التمارين - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="../setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../chapters/00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="../chapters/01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="../chapters/02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="../chapters/03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="../chapters/04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="../chapters/05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="../chapters/06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="../chapters/07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="../chapters/08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="../chapters/09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="../chapters/10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="../chapters/11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="../chapters/12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="../chapters/13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="../chapters/14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="../chapters/15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="../chapters/16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="../chapters/17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="../chapters/18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="../chapters/19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="../chapters/20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="../chapters/21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="../chapters/22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="../chapters/23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="../chapters/24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="../chapters/25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="../chapters/26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="../chapters/27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="../chapters/28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="../chapters/29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="../chapters/30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="../chapters/31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="../chapters/32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="../chapters/33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="../projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="../projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="../projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="../projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item active" href="index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">نظرة عامة على التمارين</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="exercises/index.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>التمارين</span>
+          </div>
+          <h1 id="التمارين-exercises">التمارين (Exercises)</h1>
+<p>التمارين هي المكان اللي التعلم بيبقى حقيقي. قراءة الفصل بتورّيك فكرة؛ لكن حل التمرين هو اللي يثبت إنك تقدر تستخدمها.</p>
+<p>الكورس ده بيستخدم التمارين عشان يبني ثقتك خطوة خطوة. طبيعي إنك تتعصر شوية — ده مفيد. الهدف مش تخلّص بسرعة — الهدف إنك تفهم أنت عملت إيه وليه اشتغل.</p>
+<h2 id="نظام-التمارين-بيشتغل-إزاي">نظام التمارين بيشتغل إزاي</h2>
+<p>كل فصل (من فصل 03 وطالع) فيه قسم <strong>Exercises</strong> فيه تلات مستويات صعوبة، وكمان تمرين <strong>Review</strong> بيرجع لموضوع من فصل سابق. وكل فصل فيه كمان <strong>Knowledge check</strong> وإجاباته مخفية جوه block قابل للفتح.</p>
+<div class="table-wrap"><table><thead><tr><th>المستوى</th><th>بيطلب منك إيه</th><th>الإحساس الطبيعي</th></tr></thead><tbody><tr><td><strong>Easy</strong></td><td>تستخدم فكرة الفصل الأساسية بشكل صغير ومباشر</td><td>تقدر تبدأ بعد ما تقرأ أمثلة الدرس</td></tr><tr><td><strong>Medium</strong></td><td>تجمع كام فكرة مع بعض وتاخد قرارات صغيرة بنفسك</td><td>محتاج تخطط قبل ما تكتب</td></tr><tr><td><strong>Challenging</strong></td><td>تحل مشكلة واقعية بتوجيه أقل</td><td>ممكن تحتاج محاولات كام وdebugging</td></tr><tr><td><strong>Review</strong></td><td>تعيد استخدام فكرة من فصل قديم</td><td>تذكير صحي إن المهارات القديمة لسه مهمة</td></tr></tbody></table></div>
+<h2 id="أهم-قاعدة">أهم قاعدة</h2>
+<p><strong>جرّب تحل التمرين قبل ما تبص على أي إجابة أو hint.</strong></p>
+<p>لما تبص على الإجابة بدري، ممكن تحس إنك فهمت. الإحساس ده ساعات بيبقى مضلل. إنك تحاول الأول — حتى لو اتعلقت — هو اللي بيخلّي الإجابة الصح تثبت.</p>
+<h2 id="الإجابات-والمساعدة-موجودة-فين">الإجابات والمساعدة موجودة فين</h2>
+<ul><li><strong>إجابات اختبار الفهم (Knowledge check)</strong> موجودة جوه نفس الفصل، في بلوك <code class="inline-code" dir="ltr">&lt;details&gt;</code> قابل للفتح تحت قسم "Knowledge check". جرّب تجاوب على كل الأسئلة قبل ما تفتحه.</li><li><strong>حلول التمارين مش محطوطة تحت الأسئلة.</strong> اقرأ <strong><a href="exercise-solutions-policy.html">سياسة حلول التمارين</a></strong> عشان تعرف ليه، وإزاي تراجع شغلك.</li><li><strong>الـ hints</strong> في الـ labs تدريجية ومخفية في بلوكات <code class="inline-code" dir="ltr">&lt;details&gt;</code>. افتح بس الـ hint اللي محتاجها.</li></ul>
+<h2 id="إزاي-تستخدم-التمارين">إزاي تستخدم التمارين</h2>
+<ol><li>اقرأ دروس الفصل وشغّل الأمثلة بنفسك.</li><li>خلّص الـ lab. الـ lab بيرشدك بس ما بيدّيكش حل جاهز كامل.</li><li>جرّب تمرين <strong>Easy</strong>. ما تنقلش للي بعده غير لما يشتغل.</li><li>جرّب تمرين <strong>Medium</strong>.</li><li>جرّب تمرين <strong>Challenging</strong>. لو خد وقت، ده طبيعي.</li><li>اعمل تمرين <strong>Review</strong> عشان تحافظ على مهارات قديمة.</li><li>خلّص أسئلة <strong>Knowledge check</strong> قبل ما تفتح الإجابات.</li><li>علّم على تقدمك في <strong><a href="../progress-tracker.html">متتبع التقدم</a></strong> بس لما تقدر تعمل الشغل من غير نسخ.</li></ol>
+<h2 id="المهارات-اللي-التمارين-بتقويها-حسب-المرحلة">المهارات اللي التمارين بتقويها حسب المرحلة</h2>
+<p>الجدول ده بيورّيك تمارين كل مرحلة بتدرّبك على إيه. استخدمه لما تحب تراجع حاجة حاسس إنها مهزوزة.</p>
+<div class="table-wrap"><table><thead><tr><th>المرحلة</th><th>الفصول</th><th>المهارات اللي التمارين بتقويها</th><th>ابدأ من هنا</th></tr></thead><tbody><tr><td>Phase 0 — توجيه وبداية</td><td>00</td><td>عادات المذاكرة، كتابة النوتس، استخدام مواد الكورس</td><td><a href="../chapters/00-how-to-use-this-course.html">فصل 00</a></td></tr><tr><td>Phase 1 — أساسيات البرمجة</td><td>01–09</td><td>نماذج ذهنية، <code class="inline-code" dir="ltr">variables</code>، control flow، <code class="inline-code" dir="ltr">methods</code>، <code class="inline-code" dir="ltr">arrays/strings</code>، <code class="inline-code" dir="ltr">objects</code>، collections، debugging</td><td><a href="../chapters/01-how-computers-and-programs-work.html">فصل 01</a></td></tr><tr><td>Phase 2 — شغل الـ developer والويب</td><td>10–12</td><td>شغل <code class="inline-code" dir="ltr">Git</code>، قراءة سلوك الويب، تصميم <code class="inline-code" dir="ltr">HTTP</code>/<code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">endpoints</code></td><td><a href="../chapters/10-git-and-github-fundamentals.html">فصل 10</a></td></tr><tr><td>Phase 3 — قواعد البيانات</td><td>13–16</td><td><code class="inline-code" dir="ltr">SQL</code> <code class="inline-code" dir="ltr">queries</code>، تصميم <code class="inline-code" dir="ltr">schema</code>، الوصول بـ <code class="inline-code" dir="ltr">JDBC</code>، إعداد مشروع <code class="inline-code" dir="ltr">Maven</code></td><td><a href="../chapters/13-sql-and-relational-databases.html">فصل 13</a></td></tr><tr><td>Phase 4 — <code class="inline-code" dir="ltr">Spring Boot</code> back end</td><td>17–22</td><td><code class="inline-code" dir="ltr">dependency</code> injection، <code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">controllers</code>، validation، <code class="inline-code" dir="ltr">JPA</code>، testing، تصميم layered</td><td><a href="../chapters/17-spring-framework-fundamentals.html">فصل 17</a></td></tr><tr><td>Phase 5 — ممارسة احترافية</td><td>23–28</td><td>auth، عادات security، <code class="inline-code" dir="ltr">configuration</code>، <code class="inline-code" dir="ltr">Docker</code>، <code class="inline-code" dir="ltr">CI/CD</code>، التفكير في performance</td><td><a href="../chapters/23-authentication-and-authorization.html">فصل 23</a></td></tr><tr><td>Phase 6 — أساسيات أوسع</td><td>29–31</td><td>التفكير في concurrency، <code class="inline-code" dir="ltr">trade-offs</code> بتاعة messaging، التواصل في <code class="inline-code" dir="ltr">system design</code></td><td><a href="../chapters/29-concurrency-and-asynchronous-programming.html">فصل 29</a></td></tr><tr><td>Phase 7 — الـ Capstone وما بعده</td><td>32–33</td><td>تسليم <code class="inline-code" dir="ltr">end-to-end</code>، التخطيط، التعلم المستقل</td><td><a href="../chapters/32-final-capstone-project.html">فصل 32</a></td></tr></tbody></table></div>
+<h2 id="إزاي-تطلب-مساعدة">إزاي تطلب مساعدة</h2>
+<p>طلب المساعدة جزء من التعلم. المهم إنك تطلب <em>بعد</em> ما تكون حاولت بجد.</p>
+<ol><li><strong>جرّب checklist الـ debugging الأول.</strong> شوف <a href="../chapters/09-errors-exceptions-and-debugging.html">فصل 09 — undefined وundefined والـ undefined</a> و<a href="exercise-solutions-policy.html">سياسة حلول التمارين</a>.</li><li><strong>استخدم الـ hints بالتدريج.</strong> افتح hint واحدة، جرّب تاني، وبعدين افتح اللي بعدها بس لو لسه محتاج.</li><li><strong>اسأل ومعاك سياق.</strong> لما تسأل مدرس أو زميل أو مجتمع على الإنترنت، ضيف:</li></ol>
+<ul><li>اسم الفصل والتمرين؛</li><li>التمرين طالب إيه؛</li><li>أنت جرّبت إيه؛</li><li>رسالة الخطأ بالظبط أو الناتج الغلط؛</li><li>أصغر جزء كود يوضح المشكلة.</li></ul>
+<ol><li><strong>ما تلزقش حل كامل أنت مش فاهمه.</strong> لو حد ادّالك إجابة، ادرسها، اقفلها، وبعدين حل مشكلة شبهها بنفسك.</li></ol>
+<h2 id="ملحوظة-عن-الصعوبة">ملحوظة عن الصعوبة</h2>
+<p>لو تمرين Easy حسّيته صعب، ده مش معناه إنك "وحش في البرمجة". غالبًا معناه إن الفكرة لسه جديدة. ارجع اقرأ الدرس، شغّل المثال تاني، وجرّب نسخة أصغر من المشكلة.</p>
+<hr>
+<h2 id="التنقل">التنقل</h2>
+<ul><li><a href="../index.html">صفحة الكورس الرئيسية</a></li><li><a href="exercise-solutions-policy.html">سياسة حلول التمارين</a></li><li><a href="../progress-tracker.html">متتبع التقدم</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="../projects/final-capstone-project.html"><span class="pager-label">السابق</span><span class="pager-title">المشروع النهائي Capstone</span></a>
+            <a class="pager-link next" href="exercise-solutions-policy.html"><span class="pager-label">التالي</span><span class="pager-title">سياسة حلول التمارين</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#نظام-التمارين-بيشتغل-إزاي">نظام التمارين بيشتغل إزاي</a>
+<a class="toc-link toc-l2" href="#أهم-قاعدة">أهم قاعدة</a>
+<a class="toc-link toc-l2" href="#الإجابات-والمساعدة-موجودة-فين">الإجابات والمساعدة موجودة فين</a>
+<a class="toc-link toc-l2" href="#إزاي-تستخدم-التمارين">إزاي تستخدم التمارين</a>
+<a class="toc-link toc-l2" href="#المهارات-اللي-التمارين-بتقويها-حسب-المرحلة">المهارات اللي التمارين بتقويها حسب المرحلة</a>
+<a class="toc-link toc-l2" href="#إزاي-تطلب-مساعدة">إزاي تطلب مساعدة</a>
+<a class="toc-link toc-l2" href="#ملحوظة-عن-الصعوبة">ملحوظة عن الصعوبة</a>
+<a class="toc-link toc-l2" href="#التنقل">التنقل</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

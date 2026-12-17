@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13 — SQL وقواعد البيانات العلائقية — Java Backend From Zero</title>
+  <meta name="description" content="13 — SQL وقواعد البيانات العلائقية - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="../setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item active" href="13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="../projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="../projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="../projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="../projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="../exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">13 — SQL وقواعد البيانات العلائقية</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="chapters/13-sql-and-relational-databases.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>الفصول</span>
+          </div>
+          <h1 id="فصل-13-sql-وقواعد-البيانات-العلائقية">فصل 13 — <code class="inline-code" dir="ltr">SQL</code> وقواعد البيانات العلائقية</h1>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>مستوى الصعوبة</strong></td><td>مبتدئ</td></tr><tr><td><strong>الوقت المتوقع</strong></td><td>5–7 ساعات (تقدير مش وعد)</td></tr><tr><td><strong>المتطلبات قبل الفصل</strong></td><td><a href="12-http-and-rest-api-fundamentals.html">فصل 12 — أساسيات undefined والـ undefined</a></td></tr><tr><td><strong>بعد الفصل ده هتقدر</strong></td><td>تعمل جداول relational بسيطة، تدخل بيانات، وتكتب <code class="inline-code" dir="ltr">SQL</code> <code class="inline-code" dir="ltr">queries</code> تقرأ وتفلتر وتجمّع وتعمل join للبيانات.</td></tr></tbody></table></div>
+<h2 id="ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</h2>
+<p>تطبيقات الـ <code class="inline-code" dir="ltr">back-end</code> محتاجة تخزن بيانات تفضل موجودة: users، products، orders، payments، <code class="inline-code" dir="ltr">sessions</code>. إنك تخلي كل حاجة في <code class="inline-code" dir="ltr">files</code> أو في memory مش كفاية لما <code class="inline-code" dir="ltr">requests</code> كتير تحصل في نفس الوقت والبيانات لازم تفضل صحيحة.</p>
+<p>الـ <strong>relational <code class="inline-code" dir="ltr">database</code></strong> بتخزن بيانات منظمة في <code class="inline-code" dir="ltr">tables</code> وبتخليك تستعلم عنها بدقة. و<strong><code class="inline-code" dir="ltr">SQL</code></strong> هي اللغة اللي بتعرّف البيانات دي وتستعلم عنها. كمطور <code class="inline-code" dir="ltr">back-end</code> هتستخدم <code class="inline-code" dir="ltr">SQL</code> مباشرة وكمان من خلال أدوات زي <code class="inline-code" dir="ltr">JDBC</code> و<code class="inline-code" dir="ltr">JPA</code> (في فصول لاحقة).</p>
+<p>الفصل ده بيستخدم <code class="inline-code" dir="ltr">SQL</code> code blocks بدل أمثلة <code class="inline-code" dir="ltr">Java</code> لأن المهارة الأساسية هنا هي الاستعلام عن قواعد البيانات. بس المفاهيم مرتبطة مباشرة بـ <code class="inline-code" dir="ltr">Java</code> back ends: الـ <code class="inline-code" dir="ltr">API</code> handlers بتاعتك في الآخر هتشغّل كود يخلّي <code class="inline-code" dir="ltr">SQL</code> <code class="inline-code" dir="ltr">queries</code> تتنفذ.</p>
+<h2 id="أهداف-التعلم">أهداف التعلم</h2>
+<p>بنهاية الفصل ده هتقدر:</p>
+<ol><li>تشرح ليه <code class="inline-code" dir="ltr">DBMS</code> مفيد مقارنة بملفات عادية لبيانات تطبيق بيستخدمه أكتر من مستخدم.</li><li>توصف <code class="inline-code" dir="ltr">tables</code> و<code class="inline-code" dir="ltr">rows</code> و<code class="inline-code" dir="ltr">columns</code> وschemas وprimary <code class="inline-code" dir="ltr">keys</code> وforeign <code class="inline-code" dir="ltr">keys</code> على مستوى مبتدئ.</li><li>تعمل <code class="inline-code" dir="ltr">tables</code> وتدخل <code class="inline-code" dir="ltr">rows</code> باستخدام <code class="inline-code" dir="ltr">SQL</code>.</li><li>تكتب <code class="inline-code" dir="ltr">SELECT</code> <code class="inline-code" dir="ltr">queries</code> مع filtering وsorting وlimiting وقيم مميزة.</li><li>تحدّث وتمسح <code class="inline-code" dir="ltr">rows</code> بأمان باستخدام <code class="inline-code" dir="ltr">WHERE</code>.</li><li>تستخدم aggregate <code class="inline-code" dir="ltr">functions</code> مع <code class="inline-code" dir="ltr">GROUP BY</code> و<code class="inline-code" dir="ltr">HAVING</code>.</li><li>تكتب <code class="inline-code" dir="ltr">queries</code> بسيطة بـ <code class="inline-code" dir="ltr">INNER JOIN</code> و<code class="inline-code" dir="ltr">LEFT JOIN</code>.</li><li>تتعرّف على أساسيات <code class="inline-code" dir="ltr">string</code> quoting في <code class="inline-code" dir="ltr">PostgreSQL</code> ودور <code class="inline-code" dir="ltr">indexes</code>/<code class="inline-code" dir="ltr">constraints</code> (لمحة).</li></ol>
+<h2 id="الدروس">الدروس</h2>
+<h3 id="الدرس-131-الـ-tables-والـ-keys-وإنشاء-البيانات">الدرس 13.1 — الـ <code class="inline-code" dir="ltr">Tables</code> والـ <code class="inline-code" dir="ltr">keys</code> وإنشاء البيانات</h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> بيانات التطبيق محتاجة هيكل. لو خزّنت بيانات العملاء والطلبات في ملفات نص عشوائية، هيبقى صعب تدور، أو تحدّث بأمان، أو تحافظ على العلاقات صحيحة.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>الـ <strong><code class="inline-code" dir="ltr">DBMS</code></strong> (<code class="inline-code" dir="ltr">Database</code> Management System) هو software بيخزن ويدير ويحمي البيانات.</li><li>الـ <strong>relational <code class="inline-code" dir="ltr">database</code></strong> بتنظم البيانات في <code class="inline-code" dir="ltr">tables</code>.</li><li>الـ <strong><code class="inline-code" dir="ltr">table</code></strong> شبه ورقة منظمة فيها <code class="inline-code" dir="ltr">columns</code> مسماة و<code class="inline-code" dir="ltr">rows</code>.</li><li>الـ <strong><code class="inline-code" dir="ltr">row</code></strong> هو <code class="inline-code" dir="ltr">record</code> واحد. والـ <strong><code class="inline-code" dir="ltr">column</code></strong> هو حقل واحد موجود في كل <code class="inline-code" dir="ltr">row</code>.</li><li>الـ <strong><code class="inline-code" dir="ltr">schema</code></strong> بيوصف الهيكل (<code class="inline-code" dir="ltr">tables</code>، <code class="inline-code" dir="ltr">columns</code>، <code class="inline-code" dir="ltr">types</code>، rules).</li><li>الـ <strong>primary <code class="inline-code" dir="ltr">key</code></strong> بيحدد <code class="inline-code" dir="ltr">row</code> بشكل فريد.</li><li>الـ <strong>foreign <code class="inline-code" dir="ltr">key</code></strong> بيشاور على primary <code class="inline-code" dir="ltr">key</code> في <code class="inline-code" dir="ltr">table</code> تانية، وده بيعمل علاقة. هنقدمه هنا؛ التصميم الكامل في فصل 14.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">DBMS</code></strong> — software بيدير قواعد البيانات.</li><li><strong><code class="inline-code" dir="ltr">Table</code></strong> — مجموعة <code class="inline-code" dir="ltr">rows</code> منظمة بأعمدة معرّفة.</li><li><strong><code class="inline-code" dir="ltr">Row</code></strong> — <code class="inline-code" dir="ltr">record</code> واحد في <code class="inline-code" dir="ltr">table</code>.</li><li><strong><code class="inline-code" dir="ltr">Column</code></strong> — حقل مسمى واحد في <code class="inline-code" dir="ltr">table</code>.</li><li><strong>Primary <code class="inline-code" dir="ltr">key</code></strong> — معرّف فريد لـ <code class="inline-code" dir="ltr">row</code>.</li><li><strong>Foreign <code class="inline-code" dir="ltr">key</code></strong> — <code class="inline-code" dir="ltr">column</code> بيشير لـ <code class="inline-code" dir="ltr">row</code> في <code class="inline-code" dir="ltr">table</code> تانية.</li></ul>
+<p><strong>مثال — اعمل <code class="inline-code" dir="ltr">schema</code> صغير (بأسلوب <code class="inline-code" dir="ltr">PostgreSQL</code>)</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">sql</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-sql">CREATE TABLE customers (
+    id INTEGER PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    city VARCHAR(80)
+);
+
+CREATE TABLE orders (
+    id INTEGER PRIMARY KEY,
+    customer_id INTEGER NOT NULL REFERENCES customers(id),
+    total DECIMAL(10, 2) NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    created_at TIMESTAMP NOT NULL
+);</code></pre></div>
+<p>أدخل بيانات تجريبية:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">sql</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-sql">INSERT INTO customers (id, name, email, city) VALUES
+(1, 'Mina', 'mina@example.com', 'Cairo'),
+(2, 'Omar', 'omar@example.com', 'Alexandria'),
+(3, 'Sara', 'sara@example.com', 'Cairo');
+
+INSERT INTO orders (id, customer_id, total, status, created_at) VALUES
+(101, 1, 120.50, 'PAID',    '2026-01-10 10:00:00'),
+(102, 1,  75.00, 'PENDING', '2026-01-12 09:30:00'),
+(103, 2, 220.00, 'PAID',    '2026-01-15 14:20:00');</code></pre></div>
+<p><strong>إزاي تشغّله.</strong> استخدم <code class="inline-code" dir="ltr">psql</code> (أداة <code class="inline-code" dir="ltr">PostgreSQL</code> في سطر الأوامر) أو pgAdmin أو أي <code class="inline-code" dir="ltr">SQL</code> tool متصل بقاعدة <code class="inline-code" dir="ltr">PostgreSQL</code>. شغّل أوامر <code class="inline-code" dir="ltr">CREATE TABLE</code> الأول، وبعدين أوامر <code class="inline-code" dir="ltr">INSERT</code>.</p>
+<p><strong>النتيجة المتوقعة.</strong> الـ <code class="inline-code" dir="ltr">tables</code> هتتبني ويبقى فيها 3 customers و3 orders. فحص سريع:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">sql</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-sql">SELECT * FROM customers;</code></pre></div>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text"> id | name |       email        |    city
+----+------+--------------------+------------
+  1 | Mina | mina@example.com   | Cairo
+  2 | Omar | omar@example.com   | Alexandria
+  3 | Sara | sara@example.com   | Cairo</code></pre></div>
+<p>(الشكل بالظبط ممكن يختلف حسب أداة <code class="inline-code" dir="ltr">SQL</code>.)</p>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">INTEGER</code>, <code class="inline-code" dir="ltr">VARCHAR(100)</code>, <code class="inline-code" dir="ltr">TEXT</code>, <code class="inline-code" dir="ltr">BOOLEAN</code>, <code class="inline-code" dir="ltr">TIMESTAMP</code>, <code class="inline-code" dir="ltr">DECIMAL(10,2)</code> دول <code class="inline-code" dir="ltr">data</code> <code class="inline-code" dir="ltr">types</code> شائعة.</li><li><code class="inline-code" dir="ltr">PRIMARY KEY</code> بيخلّي <code class="inline-code" dir="ltr">id</code> فريد وإلزامي.</li><li><code class="inline-code" dir="ltr">NOT NULL</code> معناها القيمة لازم تكون موجودة.</li><li><code class="inline-code" dir="ltr">REFERENCES customers(id)</code> بيعمل علاقة foreign <code class="inline-code" dir="ltr">key</code>.</li><li><code class="inline-code" dir="ltr">INSERT INTO ... VALUES ...</code> بيضيف <code class="inline-code" dir="ltr">rows</code>.</li></ul>
+<p><strong>أخطاء مبتدئين شائعة.</strong></p>
+<ul><li>تستخدم double quotes لقيم النص. في <code class="inline-code" dir="ltr">SQL</code>، قيم النص بتتكتب بـ single quotes: <code class="inline-code" dir="ltr">'Cairo'</code>. الـ double quotes في <code class="inline-code" dir="ltr">PostgreSQL</code> بتستخدم للـ identifiers.</li><li>تنسى تعمل <code class="inline-code" dir="ltr">table</code> الأب (<code class="inline-code" dir="ltr">customers</code>) قبل <code class="inline-code" dir="ltr">table</code> الابن (<code class="inline-code" dir="ltr">orders</code>) اللي بيشاور عليه.</li></ul>
+<p><strong>متى الـ <code class="inline-code" dir="ltr">back-end</code> developer يستخدم ده.</strong> أي feature بتخزن بيانات شغل محتاجة <code class="inline-code" dir="ltr">schema</code>. والـ <code class="inline-code" dir="ltr">API</code> <code class="inline-code" dir="ltr">endpoints</code> غالبًا في الآخر بتقرأ أو تكتب <code class="inline-code" dir="ltr">rows</code> زي دي.</p>
+<h3 id="الدرس-132-القراءة-والفلترة-والتحديث-والمسح">الدرس 13.2 — القراءة والفلترة والتحديث والمسح</h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> بعد ما البيانات تبقى موجودة، محتاج تلاقي <code class="inline-code" dir="ltr">rows</code> معينة وتغيّرها بأمان.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li><code class="inline-code" dir="ltr">SELECT</code> بيقرأ البيانات. تقدر تختار <code class="inline-code" dir="ltr">columns</code> معينة أو <code class="inline-code" dir="ltr">*</code> (كل الأعمدة).</li><li><code class="inline-code" dir="ltr">WHERE</code> بيفلتر <code class="inline-code" dir="ltr">rows</code>. استخدم <code class="inline-code" dir="ltr">AND</code>, <code class="inline-code" dir="ltr">OR</code>, <code class="inline-code" dir="ltr">IN</code>, <code class="inline-code" dir="ltr">BETWEEN</code>, <code class="inline-code" dir="ltr">LIKE</code>, و<code class="inline-code" dir="ltr">IS NULL</code> للشروط.</li><li><code class="inline-code" dir="ltr">ORDER BY</code> بيرتب النتائج. <code class="inline-code" dir="ltr">LIMIT</code> بيحدد عدد <code class="inline-code" dir="ltr">rows</code>. <code class="inline-code" dir="ltr">DISTINCT</code> بيشيل التكرار.</li><li><code class="inline-code" dir="ltr">UPDATE</code> بيغيّر <code class="inline-code" dir="ltr">rows</code> موجودة. <code class="inline-code" dir="ltr">DELETE</code> بيمسح <code class="inline-code" dir="ltr">rows</code>.</li><li>دايمًا فكّر في شرط <code class="inline-code" dir="ltr">WHERE</code> قبل ما تشغّل <code class="inline-code" dir="ltr">UPDATE</code> أو <code class="inline-code" dir="ltr">DELETE</code>.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">Query</code></strong> — طلب بيانات أو عملية في <code class="inline-code" dir="ltr">SQL</code>.</li><li><strong>Filter</strong> — شرط بيحدد أنهي <code class="inline-code" dir="ltr">rows</code> تتضمن.</li><li><strong><code class="inline-code" dir="ltr">NULL</code></strong> — قيمة ناقصة/مش معروفة (مش نفس الصفر ولا نفس <code class="inline-code" dir="ltr">string</code> فاضي).</li></ul>
+<p><strong>مثال — <code class="inline-code" dir="ltr">queries</code></strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">sql</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-sql">SELECT name, city FROM customers WHERE city = 'Cairo';
+
+SELECT DISTINCT city FROM customers ORDER BY city;
+
+SELECT * FROM orders
+WHERE status = 'PAID' AND total &gt;= 100
+ORDER BY total DESC
+LIMIT 10;
+
+SELECT * FROM customers WHERE city IN ('Cairo', 'Giza');
+SELECT * FROM orders WHERE total BETWEEN 50 AND 150;
+SELECT * FROM customers WHERE email LIKE '%@example.com';
+SELECT * FROM customers WHERE city IS NULL;</code></pre></div>
+<p><strong>الخرج المتوقع (أول <code class="inline-code" dir="ltr">query</code>).</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text"> name | city
+------+-------
+ Mina | Cairo
+ Sara | Cairo</code></pre></div>
+<p><strong>Update وdelete (باستخدام حذر):</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">sql</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-sql">UPDATE orders
+SET status = 'PAID'
+WHERE id = 102;
+
+DELETE FROM orders
+WHERE id = 102;</code></pre></div>
+<p><strong>تحذير مهم.</strong> لو شغّلت <code class="inline-code" dir="ltr">UPDATE orders SET status = 'PAID';</code> من غير <code class="inline-code" dir="ltr">WHERE</code>، هتحدّث <strong>كل <code class="inline-code" dir="ltr">row</code></strong> في الـ <code class="inline-code" dir="ltr">table</code>. ولو شغّلت <code class="inline-code" dir="ltr">DELETE FROM orders;</code> من غير <code class="inline-code" dir="ltr">WHERE</code>، هتمسح <strong>كل <code class="inline-code" dir="ltr">row</code></strong>. قبل ما تشغّل <code class="inline-code" dir="ltr">update/delete</code>، اكتب <code class="inline-code" dir="ltr">SELECT</code> بنفس شرط <code class="inline-code" dir="ltr">WHERE</code> الأول عشان تتأكد أنت هتلمس أنهي <code class="inline-code" dir="ltr">rows</code>.</p>
+<p><strong>أخطاء مبتدئين شائعة.</strong></p>
+<ul><li>تنسى <code class="inline-code" dir="ltr">WHERE</code> في <code class="inline-code" dir="ltr">UPDATE</code>/<code class="inline-code" dir="ltr">DELETE</code>. دي من أكتر غلطات <code class="inline-code" dir="ltr">SQL</code> اللي بتعمل ضرر.</li><li>تستخدم <code class="inline-code" dir="ltr">= NULL</code> بدل <code class="inline-code" dir="ltr">IS NULL</code>. في <code class="inline-code" dir="ltr">SQL</code>، null معناها "مش معروف"، فالمقارنات بتستخدم <code class="inline-code" dir="ltr">IS NULL</code>.</li></ul>
+<p><strong>متى الـ <code class="inline-code" dir="ltr">back-end</code> developer يستخدم ده.</strong> أنظمة الـ <code class="inline-code" dir="ltr">back-end</code> طول الوقت بتقرأ بيانات مفلترة (<code class="inline-code" dir="ltr">find active users</code>, <code class="inline-code" dir="ltr">find orders by customer</code>) وبتعمل تحديثات بحذر. أغلب التحديثات في الإنتاج بتبقى مستهدفة بـ <code class="inline-code" dir="ltr">id</code>.</p>
+<h3 id="الدرس-133-الـ-aggregates-والـ-joins">الدرس 13.3 — الـ Aggregates والـ joins</h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> كتير هتحتاج ملخصات (كام order؟ إجمالي الإيراد كام؟) وبيانات مجمعة من أكتر من <code class="inline-code" dir="ltr">table</code>.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>aggregate <code class="inline-code" dir="ltr">functions</code> بتحسب قيم على مجموعة <code class="inline-code" dir="ltr">rows</code>: <code class="inline-code" dir="ltr">COUNT</code>, <code class="inline-code" dir="ltr">SUM</code>, <code class="inline-code" dir="ltr">AVG</code>.</li><li><code class="inline-code" dir="ltr">GROUP BY</code> بيجمّع <code class="inline-code" dir="ltr">rows</code> قبل الـ aggregation.</li><li><code class="inline-code" dir="ltr">HAVING</code> بيفلتر المجموعات بعد الـ aggregation (<code class="inline-code" dir="ltr">WHERE</code> بيفلتر <code class="inline-code" dir="ltr">rows</code> قبل التجميع).</li><li>الـ <code class="inline-code" dir="ltr">JOIN</code> بيدمج <code class="inline-code" dir="ltr">rows</code> من <code class="inline-code" dir="ltr">tables</code> مرتبطة.</li><li><code class="inline-code" dir="ltr">INNER JOIN</code> بيرجع بس <code class="inline-code" dir="ltr">rows</code> اللي ليها match في الجدولين.</li><li><code class="inline-code" dir="ltr">LEFT JOIN</code> بيرجع كل <code class="inline-code" dir="ltr">rows</code> من الجدول الشمال وأي <code class="inline-code" dir="ltr">rows</code> matching من الجدول اليمين؛ ولو مفيش match الأعمدة اللي جاية من اليمين بتبقى <code class="inline-code" dir="ltr">NULL</code>.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Aggregate <code class="inline-code" dir="ltr">function</code></strong> — <code class="inline-code" dir="ltr">function</code> بتلخص <code class="inline-code" dir="ltr">rows</code> كتير في قيمة واحدة.</li><li><strong><code class="inline-code" dir="ltr">JOIN</code></strong> — عملية <code class="inline-code" dir="ltr">query</code> بتركب <code class="inline-code" dir="ltr">rows</code> مرتبطة من <code class="inline-code" dir="ltr">tables</code>.</li><li><strong>Alias</strong> — اسم مؤقت لـ <code class="inline-code" dir="ltr">table</code> أو <code class="inline-code" dir="ltr">column</code> جوه <code class="inline-code" dir="ltr">query</code>.</li></ul>
+<p><strong>مثال — aggregates</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">sql</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-sql">SELECT COUNT(*) AS order_count FROM orders;
+
+SELECT status, COUNT(*) AS order_count, SUM(total) AS total_amount
+FROM orders
+GROUP BY status
+HAVING COUNT(*) &gt;= 1
+ORDER BY total_amount DESC;</code></pre></div>
+<p><strong>الخرج المتوقع (<code class="inline-code" dir="ltr">query</code> مجمعة، مثال).</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text"> status  | order_count | total_amount
+---------+-------------+--------------
+ PAID    |           2 |       340.50
+ PENDING |           1 |        75.00</code></pre></div>
+<p><strong>مثال — joins</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">sql</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-sql">SELECT c.name, o.id AS order_id, o.total, o.status
+FROM customers c
+INNER JOIN orders o ON o.customer_id = c.id
+ORDER BY c.name, o.id;
+
+SELECT c.name, o.id AS order_id, o.total
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+ORDER BY c.name, o.id;</code></pre></div>
+<p><strong>الخرج المتوقع (<code class="inline-code" dir="ltr">LEFT</code> <code class="inline-code" dir="ltr">JOIN</code>).</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text"> name | order_id | total
+------+----------+--------
+ Mina |      101 | 120.50
+ Mina |      102 |  75.00
+ Omar |      103 | 220.00
+ Sara |     NULL |   NULL</code></pre></div>
+<p>سارة ظهرت لأن <code class="inline-code" dir="ltr">LEFT JOIN</code> بيحتفظ بكل customers، حتى اللي مالهمش orders.</p>
+<p><strong>أخطاء مبتدئين شائعة.</strong></p>
+<ul><li>تستخدم <code class="inline-code" dir="ltr">WHERE</code> وأنت قصدك <code class="inline-code" dir="ltr">HAVING</code> لشروط aggregate. <code class="inline-code" dir="ltr">WHERE</code> ما ينفعش يفلتر نتائج aggregate بنفس الطريقة.</li><li>تنسى شرط الـ join (<code class="inline-code" dir="ltr">ON ...</code>) فتطلع نتيجة ضخمة بالغلط (Cartesian product).</li></ul>
+<p><strong>ملاحظة عن <code class="inline-code" dir="ltr">indexes</code> و<code class="inline-code" dir="ltr">constraints</code> (لمحة).</strong> الـ <strong><code class="inline-code" dir="ltr">constraint</code></strong> هو rule (زي <code class="inline-code" dir="ltr">NOT NULL</code>, <code class="inline-code" dir="ltr">UNIQUE</code>, <code class="inline-code" dir="ltr">primary/foreign</code> <code class="inline-code" dir="ltr">key</code>). والـ <strong><code class="inline-code" dir="ltr">index</code></strong> هو <code class="inline-code" dir="ltr">data</code> structure بيساعد <code class="inline-code" dir="ltr">database</code> تلاقي <code class="inline-code" dir="ltr">rows</code> أسرع. بنلمّح لهم هنا؛ فصل 14 هيشرح التصميم والـ <code class="inline-code" dir="ltr">constraints</code> والـ <code class="inline-code" dir="ltr">indexes</code> بشكل كامل.</p>
+<p><strong>متى الـ <code class="inline-code" dir="ltr">back-end</code> developer يستخدم ده.</strong> التقارير والـ dashboards والـ <code class="inline-code" dir="ltr">API</code> <code class="inline-code" dir="ltr">endpoints</code> كتير بتحتاج بيانات مجمعة ومربوطة: "كل orders لعميل"، "إجمالي المبيعات حسب <code class="inline-code" dir="ltr">status</code>"، "users مالهمش orders".</p>
+<h2 id="شرح-بصري">شرح بصري</h2>
+<figure class="diagram-block"><div class="diagram-label">مخطط <span dir="ltr">Mermaid</span></div><pre class="code-block mermaid-source" dir="ltr"><code>flowchart LR
+    subgraph customers
+        C1[id=1 Mina]
+        C2[id=2 Omar]
+        C3[id=3 Sara]
+    end
+    subgraph orders
+        O1[101 customer_id=1]
+        O2[102 customer_id=1]
+        O3[103 customer_id=2]
+    end
+    C1 --&gt; O1
+    C1 --&gt; O2
+    C2 --&gt; O3
+    C3 --&gt; N[no matching order]</code></pre></figure>
+<p>الرسم ده بيورّي العلاقة: <code class="inline-code" dir="ltr">orders.customer_id</code> بيشير لـ <code class="inline-code" dir="ltr">customers.id</code>. الـ <code class="inline-code" dir="ltr">INNER JOIN</code> بيرجع <code class="inline-code" dir="ltr">rows</code> المطابقة لمينا وعمر بس. أما <code class="inline-code" dir="ltr">LEFT JOIN</code> اللي بيبدأ من <code class="inline-code" dir="ltr">customers</code> فهيرجع سارة كمان، مع أعمدة order قيمتها <code class="inline-code" dir="ltr">NULL</code> لأن مفيش match.</p>
+<h2 id="lab-عملي-ابني-schema-متجر-واعمل-عليه-queries">Lab عملي — ابني <code class="inline-code" dir="ltr">schema</code> متجر واعمل عليه <code class="inline-code" dir="ltr">queries</code></h2>
+<p><strong>الهدف.</strong> تعمل <code class="inline-code" dir="ltr">schema</code> صغير على <code class="inline-code" dir="ltr">PostgreSQL</code> وتشغّل <code class="inline-code" dir="ltr">queries</code> مفيدة.</p>
+<p><strong>المتطلبات.</strong></p>
+<ul><li>اعمل <code class="inline-code" dir="ltr">tables</code> اسمهم <code class="inline-code" dir="ltr">customers</code> و<code class="inline-code" dir="ltr">orders</code>.</li><li>أدخل على الأقل 3 customers و4 orders.</li><li>شغّل على الأقل 8 <code class="inline-code" dir="ltr">queries</code>: <code class="inline-code" dir="ltr">select/filter</code>, <code class="inline-code" dir="ltr">order/limit</code>, update with <code class="inline-code" dir="ltr">WHERE</code>, aggregate, inner join, left join.</li><li>قبل أي <code class="inline-code" dir="ltr">UPDATE</code> أو <code class="inline-code" dir="ltr">DELETE</code> شغّل <code class="inline-code" dir="ltr">SELECT</code> بنفس الشرط.</li></ul>
+<p><strong>الخطوات.</strong></p>
+<ol><li>افتح أداة <code class="inline-code" dir="ltr">PostgreSQL</code> (<code class="inline-code" dir="ltr">psql</code>, pgAdmin, أو <code class="inline-code" dir="ltr">SQL</code> playground موثوق بيدعم <code class="inline-code" dir="ltr">PostgreSQL</code> syntax لو التثبيت المحلي مش متاح).</li><li>شغّل أوامر <code class="inline-code" dir="ltr">CREATE TABLE</code>.</li><li>أدخل الصفوف التجريبية.</li><li>شغّل read <code class="inline-code" dir="ltr">queries</code> وتأكد من النتائج.</li><li>اكتب <code class="inline-code" dir="ltr">UPDATE</code> واحد مع <code class="inline-code" dir="ltr">WHERE</code> وتأكد من الصف اللي اتغير.</li><li>اكتب <code class="inline-code" dir="ltr">query</code> تقرير مجمعة حسب <code class="inline-code" dir="ltr">status</code>.</li></ol>
+<p><strong>إزاي تشغّل وتتحقق.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">psql --version
+psql -d your_database_name</code></pre></div>
+<p><strong>السلوك أو الخرج المتوقع.</strong> الـ <code class="inline-code" dir="ltr">tables</code> تتعمل، والبيانات تدخل، والـ <code class="inline-code" dir="ltr">queries</code> ترجع <code class="inline-code" dir="ltr">rows</code> مطابقة للشروط. والـ left join يطلع عميل ما لهوش orders.</p>
+<details class="content-details"><summary>تلميح 1</summary><div class="details-body"><p>لو غلطت في تصميم <code class="inline-code" dir="ltr">table</code> في قاعدة تدريب، تقدر تمسح وتعيد البناء: <code class="inline-code" dir="ltr">DROP TABLE IF EXISTS orders; DROP TABLE IF EXISTS customers;</code>.</p></div></details>
+<details class="content-details"><summary>تلميح 2</summary><div class="details-body"><p>اكتب <code class="inline-code" dir="ltr">SELECT</code> الأول: <code class="inline-code" dir="ltr">SELECT * FROM orders WHERE id = 102;</code> وبعدين حوّلها ذهنيًا لـ <code class="inline-code" dir="ltr">UPDATE ... WHERE id = 102;</code>.</p></div></details>
+<details class="content-details"><summary>تلميح 3</summary><div class="details-body"><p>عشان تجيب "customers with no orders"، استخدم <code class="inline-code" dir="ltr">LEFT JOIN</code> وبعدين <code class="inline-code" dir="ltr">WHERE o.id IS NULL</code>.</p></div></details>
+<h2 id="تمارين">تمارين</h2>
+<p>جرّب التمارين دي قبل ما تقرأ أي إجابات. مفيش حلول متضمنة في الفصل ده (شوف <code class="inline-code" dir="ltr">../exercises/exercise-solutions-policy.md</code>).</p>
+<h3 id="سهل-select-أساسي">سهل — <code class="inline-code" dir="ltr">SELECT</code> أساسي</h3>
+<p>اكتب <code class="inline-code" dir="ltr">query</code> ترجع أسماء وإيميلات العملاء اللي في Cairo، مرتبة بالاسم.</p>
+<p><strong>السلوك المتوقع:</strong> يظهر عملاء القاهرة بس، بالترتيب الأبجدي.</p>
+<h3 id="متوسط-join-وgroup-by">متوسط — <code class="inline-code" dir="ltr">JOIN</code> و<code class="inline-code" dir="ltr">GROUP</code> <code class="inline-code" dir="ltr">BY</code></h3>
+<p>اكتب <code class="inline-code" dir="ltr">query</code> تعرض اسم كل عميل وإجمالي مبلغ الطلبات الـ <code class="inline-code" dir="ltr">PAID</code> بتاعته.</p>
+<p><strong>السلوك المتوقع:</strong> يتم جمع الطلبات المدفوعة فقط؛ وكل عميل يظهر بالإجمالي الصحيح.</p>
+<h3 id="تحدي-تقرير-متعدد-الخطوات">تحدّي — تقرير متعدد الخطوات</h3>
+<p>اكتب <code class="inline-code" dir="ltr">queries</code> عشان تطلع: (1) عملاء ما لهمش orders، (2) عدد orders لكل <code class="inline-code" dir="ltr">status</code>، (3) أعلى order واحد من حيث total.</p>
+<p><strong>السلوك المتوقع:</strong> 3 نتايج صحيحة باستخدام <code class="inline-code" dir="ltr">LEFT</code> <code class="inline-code" dir="ltr">JOIN/IS</code> <code class="inline-code" dir="ltr">NULL</code> و<code class="inline-code" dir="ltr">GROUP</code> <code class="inline-code" dir="ltr">BY</code> و<code class="inline-code" dir="ltr">ORDER</code> <code class="inline-code" dir="ltr">BY/LIMIT.</code></p>
+<h3 id="مراجعة-json-مقابل-tables-فصل-12">مراجعة — <code class="inline-code" dir="ltr">JSON</code> مقابل <code class="inline-code" dir="ltr">tables</code> (فصل 12)</h3>
+<p>خد مثال <code class="inline-code" dir="ltr">JSON</code> الخاص بالـ order من فصل 12 وحدد أنهي <code class="inline-code" dir="ltr">fields</code> هتبقى <code class="inline-code" dir="ltr">columns</code> في <code class="inline-code" dir="ltr">table</code> اسمها <code class="inline-code" dir="ltr">orders</code>. إيه اللي هيبقى foreign <code class="inline-code" dir="ltr">key</code>؟</p>
+<p><strong>السلوك المتوقع:</strong> تربط حقول <code class="inline-code" dir="ltr">JSON</code> بأعمدة <code class="inline-code" dir="ltr">table</code> وتحدد العلاقة.</p>
+<h2 id="اختبار-سريع">اختبار سريع</h2>
+<p>جاوب على كل الأسئلة قبل ما تفتح الإجابات.</p>
+<ol><li>ليه <code class="inline-code" dir="ltr">DBMS</code> أحسن من ملفات عادية في سيناريوهات تطبيق متعدد المستخدمين؟</li><li>إيه الفرق بين primary <code class="inline-code" dir="ltr">key</code> وforeign <code class="inline-code" dir="ltr">key</code>؟</li><li>توقّع النتيجة: <code class="inline-code" dir="ltr">SELECT COUNT(*) FROM customers WHERE city = 'Cairo';</code> باستخدام البيانات التجريبية.</li><li>دور على الـ bug:</li></ol>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">sql</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-sql">UPDATE orders SET status = 'PAID';</code></pre></div>
+<ol><li><code class="inline-code" dir="ltr">LEFT JOIN</code> بيرجع إيه اللي <code class="inline-code" dir="ltr">INNER JOIN</code> ما بيرجعوش؟</li><li>إيه الفرق بين <code class="inline-code" dir="ltr">WHERE</code> و<code class="inline-code" dir="ltr">HAVING</code>؟</li><li>ليه بنستخدم <code class="inline-code" dir="ltr">IS NULL</code> بدل <code class="inline-code" dir="ltr">= NULL</code>؟</li><li>في <code class="inline-code" dir="ltr">PostgreSQL</code>، أنهي quotes بتستخدم لقيم النص؟</li></ol>
+<details class="content-details"><summary>الإجابات</summary><div class="details-body"><ol><li>الـ <code class="inline-code" dir="ltr">DBMS</code> بيدعم <code class="inline-code" dir="ltr">queries</code> منظمة، و<code class="inline-code" dir="ltr">constraints</code>، وconcurrent access، و<code class="inline-code" dir="ltr">transactions</code>، وإدارة بيانات أكثر أمانًا من التعامل العشوائي مع الملفات.</li><li>الـ primary <code class="inline-code" dir="ltr">key</code> بيحدد <code class="inline-code" dir="ltr">row</code> بشكل فريد جوه نفس الـ <code class="inline-code" dir="ltr">table</code>. أما foreign <code class="inline-code" dir="ltr">key</code> فبيشير لـ primary <code class="inline-code" dir="ltr">key</code> في <code class="inline-code" dir="ltr">table</code> تانية عشان يمثّل علاقة.</li><li>النتيجة <code class="inline-code" dir="ltr">2</code> (Mina وSara).</li><li>ده هيحدّث كل <code class="inline-code" dir="ltr">rows</code> في <code class="inline-code" dir="ltr">orders</code> لأن مفيش شرط <code class="inline-code" dir="ltr">WHERE</code>. ضيف شرط زي <code class="inline-code" dir="ltr">WHERE id = 102</code>.</li><li><code class="inline-code" dir="ltr">LEFT JOIN</code> بيحتفظ بالصفوف من الجدول الشمال حتى لو مفيش صف مطابق في الجدول اليمين؛ والأعمدة غير المطابقة بتبقى <code class="inline-code" dir="ltr">NULL</code>.</li><li><code class="inline-code" dir="ltr">WHERE</code> بيفلتر <code class="inline-code" dir="ltr">rows</code> قبل التجميع/aggregation؛ أما <code class="inline-code" dir="ltr">HAVING</code> فبيفلتر المجموعات بعد aggregation.</li><li><code class="inline-code" dir="ltr">NULL</code> معناها قيمة مش معروفة/ناقصة، فمقارنة المساواة العادية مش بتشتغل زي ما تتوقع؛ <code class="inline-code" dir="ltr">SQL</code> بتستخدم <code class="inline-code" dir="ltr">IS NULL</code>.</li><li>بنستخدم single quotes لقيم النص، زي <code class="inline-code" dir="ltr">'Cairo'</code>. أما double quotes فبتستخدم للـ identifiers.</li></ol></div></details>
+<h2 id="ملخص-الفصل">ملخص الفصل</h2>
+<ul><li>قواعد البيانات العلائقية بتخزن بيانات منظمة في <code class="inline-code" dir="ltr">tables</code> فيها <code class="inline-code" dir="ltr">rows</code> و<code class="inline-code" dir="ltr">columns</code>.</li><li>الـ primary <code class="inline-code" dir="ltr">keys</code> بتعرّف <code class="inline-code" dir="ltr">rows</code>؛ والـ foreign <code class="inline-code" dir="ltr">keys</code> بتربط <code class="inline-code" dir="ltr">tables</code> المرتبطة.</li><li><code class="inline-code" dir="ltr">SQL</code> تقدر تعمل create وinsert و<code class="inline-code" dir="ltr">query</code> وupdate وdelete للبيانات.</li><li><code class="inline-code" dir="ltr">WHERE</code> و<code class="inline-code" dir="ltr">ORDER BY</code> و<code class="inline-code" dir="ltr">LIMIT</code> و<code class="inline-code" dir="ltr">DISTINCT</code> بيشكلوا نتائج الـ <code class="inline-code" dir="ltr">query</code>.</li><li>الـ aggregates و<code class="inline-code" dir="ltr">GROUP BY</code> بتلخص البيانات؛ والـ joins بتركب <code class="inline-code" dir="ltr">tables</code> مرتبطة.</li><li><code class="inline-code" dir="ltr">UPDATE</code> و<code class="inline-code" dir="ltr">DELETE</code> من غير <code class="inline-code" dir="ltr">WHERE</code> خطرين.</li></ul>
+<h2 id="checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</h2>
+<ul><li>[ ] أقدر أشرح يعني إيه <code class="inline-code" dir="ltr">DBMS</code> وrelational <code class="inline-code" dir="ltr">table</code>.</li><li>[ ] أقدر أعمل <code class="inline-code" dir="ltr">table</code> بأنواع بيانات أساسية مناسبة.</li><li>[ ] أقدر أدخل وأقرأ <code class="inline-code" dir="ltr">rows</code> باستخدام <code class="inline-code" dir="ltr">WHERE</code> و<code class="inline-code" dir="ltr">ORDER BY</code> و<code class="inline-code" dir="ltr">LIMIT</code> و<code class="inline-code" dir="ltr">DISTINCT</code>.</li><li>[ ] أقدر أعمل update وdelete بأمان باستخدام <code class="inline-code" dir="ltr">WHERE</code>.</li><li>[ ] أقدر أستخدم <code class="inline-code" dir="ltr">COUNT</code> و<code class="inline-code" dir="ltr">SUM</code> و<code class="inline-code" dir="ltr">AVG</code> مع <code class="inline-code" dir="ltr">GROUP BY</code>.</li><li>[ ] أقدر أكتب <code class="inline-code" dir="ltr">INNER JOIN</code> و<code class="inline-code" dir="ltr">LEFT JOIN</code> أساسيين.</li><li>[ ] أقدر أشرح primary <code class="inline-code" dir="ltr">keys</code> وforeign <code class="inline-code" dir="ltr">keys</code> على مستوى مبتدئ.</li><li>[ ] أقدر أستخدم صيغة <code class="inline-code" dir="ltr">PostgreSQL</code> للـ <code class="inline-code" dir="ltr">single-quote</code> <code class="inline-code" dir="ltr">strings</code> صح.</li></ul>
+<h2 id="الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</h2>
+<p>دلوقتي بقى تعرف تكتب <code class="inline-code" dir="ltr">SQL</code> أساسي. الخطوة اللي بعدها إنك تصمم <code class="inline-code" dir="ltr">tables</code> بشكل كويس عشان البيانات تفضل سليمة لما النظام يكبر. في <a href="14-database-design-and-normalization.html">فصل 14 — تصميم قواعد البيانات والـ Normalization</a> هتتعلم relationships و<code class="inline-code" dir="ltr">constraints</code> و<code class="inline-code" dir="ltr">normalization</code> و<code class="inline-code" dir="ltr">indexes</code> و<code class="inline-code" dir="ltr">transactions</code>.</p>
+<h2 id="مصادر-إضافية">مصادر إضافية</h2>
+<ul><li><a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener">undefined Documentation</a> — التوثيق الرسمي لـ <code class="inline-code" dir="ltr">PostgreSQL</code>.</li><li><a href="https://www.postgresql.org/docs/current/tutorial-select.html" target="_blank" rel="noopener">undefined Tutorial: undefined</a> — شرح رسمي للمبتدئين عن الاستعلام.</li><li><a href="https://www.postgresql.org/docs/current/tutorial-join.html" target="_blank" rel="noopener">undefined Tutorial: Joins Between undefined</a> — شرح رسمي للـ joins.</li><li><a href="https://www.postgresql.org/docs/current/datatype.html" target="_blank" rel="noopener">undefined Documentation: undefined</a> — المرجع الرسمي لأنواع البيانات.</li></ul>
+<hr>
+<h2 id="navigation">Navigation</h2>
+<ul><li><a href="12-http-and-rest-api-fundamentals.html">السابق: فصل 12 — أساسيات undefined والـ undefined</a></li><li><a href="../index.html">صفحة الكورس الرئيسية</a></li><li><a href="14-database-design-and-normalization.html">التالي: فصل 14 — تصميم قواعد البيانات والـ Normalization →</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="12-http-and-rest-api-fundamentals.html"><span class="pager-label">السابق</span><span class="pager-title">12 — أساسيات HTTP والـ REST API</span></a>
+            <a class="pager-link next" href="14-database-design-and-normalization.html"><span class="pager-label">التالي</span><span class="pager-title">14 — تصميم Database والـ Normalization</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</a>
+<a class="toc-link toc-l2" href="#أهداف-التعلم">أهداف التعلم</a>
+<a class="toc-link toc-l2" href="#الدروس">الدروس</a>
+<a class="toc-link toc-l3" href="#الدرس-131-الـ-tables-والـ-keys-وإنشاء-البيانات">الدرس 13.1 — الـ Tables والـ keys وإنشاء البيانات</a>
+<a class="toc-link toc-l3" href="#الدرس-132-القراءة-والفلترة-والتحديث-والمسح">الدرس 13.2 — القراءة والفلترة والتحديث والمسح</a>
+<a class="toc-link toc-l3" href="#الدرس-133-الـ-aggregates-والـ-joins">الدرس 13.3 — الـ Aggregates والـ joins</a>
+<a class="toc-link toc-l2" href="#شرح-بصري">شرح بصري</a>
+<a class="toc-link toc-l2" href="#lab-عملي-ابني-schema-متجر-واعمل-عليه-queries">Lab عملي — ابني schema متجر واعمل عليه queries</a>
+<a class="toc-link toc-l2" href="#تمارين">تمارين</a>
+<a class="toc-link toc-l3" href="#سهل-select-أساسي">سهل — SELECT أساسي</a>
+<a class="toc-link toc-l3" href="#متوسط-join-وgroup-by">متوسط — JOIN وGROUP BY</a>
+<a class="toc-link toc-l3" href="#تحدي-تقرير-متعدد-الخطوات">تحدّي — تقرير متعدد الخطوات</a>
+<a class="toc-link toc-l3" href="#مراجعة-json-مقابل-tables-فصل-12">مراجعة — JSON مقابل tables (فصل 12)</a>
+<a class="toc-link toc-l2" href="#اختبار-سريع">اختبار سريع</a>
+<a class="toc-link toc-l2" href="#ملخص-الفصل">ملخص الفصل</a>
+<a class="toc-link toc-l2" href="#checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</a>
+<a class="toc-link toc-l2" href="#الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</a>
+<a class="toc-link toc-l2" href="#مصادر-إضافية">مصادر إضافية</a>
+<a class="toc-link toc-l2" href="#navigation">Navigation</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

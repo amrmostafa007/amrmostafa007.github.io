@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>29 — Concurrency والبرمجة غير المتزامنة — Java Backend From Zero</title>
+  <meta name="description" content="29 — Concurrency والبرمجة غير المتزامنة - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="../setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item active" href="29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="../projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="../projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="../projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="../projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="../exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">29 — Concurrency والبرمجة غير المتزامنة</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="chapters/29-concurrency-and-asynchronous-programming.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>الفصول</span>
+          </div>
+          <h1 id="فصل-29-concurrency-والبرمجة-غير-المتزامنة">فصل 29 — <code class="inline-code" dir="ltr">Concurrency</code> والبرمجة غير المتزامنة</h1>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>مستوى الصعوبة</strong></td><td>متقدم</td></tr><tr><td><strong>الوقت المتوقع</strong></td><td>5–7 ساعات (تقدير، مش وعد)</td></tr><tr><td><strong>المتطلبات قبل الفصل</strong></td><td><a href="28-caching-and-performance-fundamentals.html">الفصل 28 — أساسيات Caching والـ Performance</a></td></tr><tr><td><strong>بعد الفصل ده هتقدر</strong></td><td>إنك تشرح <code class="inline-code" dir="ltr">threads</code> وrace <code class="inline-code" dir="ltr">conditions</code> والـ synchronization الأساسي، وتشغّل كود <code class="inline-code" dir="ltr">Java</code> متزامن بشكل آمن باستخدام executors و<code class="inline-code" dir="ltr">CompletableFuture</code>، وتتعرف على أخطاء async الشائعة في تطبيقات <code class="inline-code" dir="ltr">Spring</code>.</td></tr></tbody></table></div>
+<h2 id="ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</h2>
+<p>تطبيقات الـ <code class="inline-code" dir="ltr">back-end</code> نادرًا ما بتعمل حاجة واحدة بس في وقت واحد. بينما <code class="inline-code" dir="ltr">request</code> مستنية قاعدة البيانات، <code class="inline-code" dir="ltr">request</code> تانية ممكن تكون بتقرأ من <code class="inline-code" dir="ltr">cache</code>، وتالتة بتنادي على خدمة خارجية. لو برنامجك كان بيعالج كل مهمة ورا التانية بالترتيب، كان أغلب وقته هيضيع في الانتظار، والمستخدم هيحس بالتأخير.</p>
+<p>الـ <strong><code class="inline-code" dir="ltr">Concurrency</code></strong> (إدارة أكتر من مهمة في فترات زمنية متداخلة) بتساعد البرامج تفضل responsive وتستخدم الموارد بشكل أحسن. لكنها كمان بتدخل نوع جديد من bugs: لما مهمتين يلمسوا نفس البيانات في نفس الوقت، النتيجة ممكن تعتمد على التوقيت. النوع ده من bugs صعب يتكرر لأنه ممكن يظهر بس تحت الضغط.</p>
+<p>الفصل ده بيديك نموذج ذهني، مش شرحًا مستنفدًا لكل التفاصيل. هتتعلم المصطلحات الأساسية، وتشوف race <code class="inline-code" dir="ltr">condition</code> حقيقية، وتتدرب على <code class="inline-code" dir="ltr">patterns</code> آمنة تناسب تطبيقات <code class="inline-code" dir="ltr">Spring Boot</code> اللي انت بنيتها بالفعل.</p>
+<h2 id="أهداف-التعلم">أهداف التعلم</h2>
+<p>بنهاية الفصل ده هتقدر:</p>
+<ol><li>تشرح الفرق بين process و<code class="inline-code" dir="ltr">thread</code> وconcurrency وparallelism.</li><li>توصف race <code class="inline-code" dir="ltr">condition</code> باستخدام مثال interleaving واضح.</li><li>تستخدم <code class="inline-code" dir="ltr">AtomicInteger</code> و<code class="inline-code" dir="ltr">synchronized</code> و<code class="inline-code" dir="ltr">ReentrantLock</code> للـ mutual exclusion الأساسي، وتشرح الـ visibility باستخدام <code class="inline-code" dir="ltr">volatile</code>.</li><li>تشغّل tasks باستخدام <code class="inline-code" dir="ltr">ExecutorService</code> وتشرح ليه إنشاء <code class="inline-code" dir="ltr">threads</code> من غير حد خطر.</li><li>تركّب شغل asynchronous باستخدام <code class="inline-code" dir="ltr">CompletableFuture</code> مع <code class="inline-code" dir="ltr">thenApply</code> و<code class="inline-code" dir="ltr">thenCombine</code> و<code class="inline-code" dir="ltr">exceptionally</code>.</li><li>تشرح يعني إيه virtual <code class="inline-code" dir="ltr">threads</code> على مستوى عالي، وتذكر ملاحظة نسخة <code class="inline-code" dir="ltr">Java</code> بدقة.</li><li>تستخدم <code class="inline-code" dir="ltr">@Async</code> في <code class="inline-code" dir="ltr">Spring</code> بأمان، بما في ذلك مشاكل <code class="inline-code" dir="ltr">thread-safety</code> في حالة shared <code class="inline-code" dir="ltr">bean</code> <code class="inline-code" dir="ltr">state</code>.</li><li>تميّز أخطاء concurrency الشائعة زي shared mutable <code class="inline-code" dir="ltr">state</code>، و<code class="inline-code" dir="ltr">exceptions</code> اللي بتضيع في async، والـ blocking جوه async tasks.</li></ol>
+<h2 id="الدروس">الدروس</h2>
+<h3 id="الدرس-291-threads-وconcurrency-ومشكلة-race-condition">الدرس 29.1 — <code class="inline-code" dir="ltr">Threads</code> و<code class="inline-code" dir="ltr">Concurrency</code> ومشكلة Race <code class="inline-code" dir="ltr">Condition</code></h3>
+<p><strong>إيه المشكلة اللي ده بيحلها؟</strong> قبل ما تصلح bugs الـ concurrency، محتاج صورة واضحة عن إيه اللي شغال في نفس الوقت، وإيه اللي ممكن يغلط لما tasks تتشارك بيانات.</p>
+<p><strong>ده بيشتغل إزاي؟ خطوة خطوة.</strong></p>
+<ol><li>الـ <strong>process</strong> هو برنامج شغال وله مساحة memory خاصة بيه. الـ <strong><code class="inline-code" dir="ltr">thread</code></strong> هو مسار تنفيذ جوه process؛ والـ <code class="inline-code" dir="ltr">threads</code> اللي في نفس الـ process بتشترك في الذاكرة.</li><li><strong><code class="inline-code" dir="ltr">Concurrency</code></strong> معناها إن tasks بتتقدم في فترات زمنية متداخلة (ممكن تاخد أدوار على <code class="inline-code" dir="ltr">CPU</code> core واحد). <strong>Parallelism</strong> معناها إن tasks بتشتغل في نفس اللحظة فعليًا على cores مختلفة.</li><li>الـ <code class="inline-code" dir="ltr">Concurrency</code> مفيدة لما الشغل بيستنى <code class="inline-code" dir="ltr">I/O</code> (<code class="inline-code" dir="ltr">database</code>، network، disk) أو لما عايز responsiveness.</li><li>الـ <strong>race <code class="inline-code" dir="ltr">condition</code></strong> بتحصل لما النتيجة تعتمد على توقيت غير متوقع بين <code class="inline-code" dir="ltr">threads</code> بتوصل لـ shared mutable <code class="inline-code" dir="ltr">data</code>.</li><li>الـ <strong><code class="inline-code" dir="ltr">Java</code> Memory <code class="inline-code" dir="ltr">Model</code></strong> (القواعد اللي بتحدد إزاي الـ <code class="inline-code" dir="ltr">threads</code> بتشوف المتغيرات المشتركة) بيوضح ليه <code class="inline-code" dir="ltr">thread</code> ممكن مايشوفش فورًا كتابة <code class="inline-code" dir="ltr">thread</code> تانية من غير تنسيق صحيح.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Process</strong> — برنامج شغال وله memory وresources خاصة.</li><li><strong><code class="inline-code" dir="ltr">Thread</code></strong> — مسار تنفيذ خفيف جوه process؛ الـ <code class="inline-code" dir="ltr">threads</code> بتشترك في memory بتاعة الـ process.</li><li><strong><code class="inline-code" dir="ltr">Concurrency</code></strong> — تنظيم الشغل بحيث tasks تتداخل في الوقت.</li><li><strong>Parallelism</strong> — تشغيل tasks في نفس اللحظة فعليًا على <code class="inline-code" dir="ltr">CPU</code> cores مختلفة.</li><li><strong>Race <code class="inline-code" dir="ltr">condition</code></strong> — bug صحة النتيجة فيها بتعتمد على التوقيت بين <code class="inline-code" dir="ltr">threads</code>.</li><li><strong>Shared mutable <code class="inline-code" dir="ltr">state</code></strong> — بيانات أكتر من <code class="inline-code" dir="ltr">thread</code> يقدر يقرأها ويغيرها.</li><li><strong><code class="inline-code" dir="ltr">Java</code> Memory <code class="inline-code" dir="ltr">Model</code></strong> — المواصفة اللي بتحدد قواعد visibility وordering للمتغيرات المشتركة بين <code class="inline-code" dir="ltr">threads</code>.</li><li><strong>Visibility</strong> — هل كتابة عملها <code class="inline-code" dir="ltr">thread</code> تقدر <code class="inline-code" dir="ltr">thread</code> تانية تشوفها.</li></ul>
+<p><strong>مثال — <code class="inline-code" dir="ltr">RaceDemo.java</code></strong></p>
+<p>احفظ ده باسم <code class="inline-code" dir="ltr">RaceDemo.java</code> في أي فولدر.</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class RaceDemo {
+
+    static int unsafeCounter = 0;
+    static AtomicInteger safeCounter = new AtomicInteger(0);
+
+    public static void main(String[] args) throws InterruptedException {
+        int tasks = 1000;
+        ExecutorService pool = Executors.newFixedThreadPool(4);
+        CountDownLatch latch = new CountDownLatch(tasks);
+
+        for (int i = 0; i &lt; tasks; i++) {
+            pool.submit(() -&gt; {
+                unsafeCounter++;                 // not thread-safe
+                safeCounter.incrementAndGet();   // atomic, thread-safe
+                latch.countDown();
+            });
+        }
+
+        latch.await();
+        pool.shutdown();
+
+        System.out.println(&quot;Unsafe counter: &quot; + unsafeCounter);
+        System.out.println(&quot;Safe counter:   &quot; + safeCounter);
+        System.out.println(&quot;Expected:       &quot; + tasks);
+    }
+}</code></pre></div>
+<p><strong>تشغّله إزاي.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac RaceDemo.java
+java RaceDemo</code></pre></div>
+<p><strong>الناتج المتوقع.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Unsafe counter: 983
+Safe counter:   1000
+Expected:       1000</code></pre></div>
+<p>قيمة <code class="inline-code" dir="ltr">Unsafe counter</code> هتختلف من تشغيل للتاني (أحيانًا 1000، وغالبًا أقل). أما العداد الآمن المفروض يفضل 1000 دايمًا.</p>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">static int unsafeCounter = 0;</code> — عدد صحيح عادي مشترك؛ عملية الزيادة فيه مش atomic.</li><li><code class="inline-code" dir="ltr">static AtomicInteger safeCounter = new AtomicInteger(0);</code> — عدد صحيح <code class="inline-code" dir="ltr">thread-safe</code> بيعمل تحديثات atomic.</li><li><code class="inline-code" dir="ltr">Executors.newFixedThreadPool(4)</code> — بيعمل <strong><code class="inline-code" dir="ltr">thread pool</code></strong> (مجموعة <code class="inline-code" dir="ltr">threads</code> مُدارة وقابلة لإعادة الاستخدام) فيها 4 <code class="inline-code" dir="ltr">threads</code>.</li><li><code class="inline-code" dir="ltr">new CountDownLatch(tasks)</code> — أداة تنسيق بتخلّي الـ main <code class="inline-code" dir="ltr">thread</code> يستنى لحد ما كل tasks تخلص.</li><li><code class="inline-code" dir="ltr">pool.submit(() -&gt; { ... })</code> — بيجدول task تشتغل على <code class="inline-code" dir="ltr">thread</code> من الـ pool.</li><li><code class="inline-code" dir="ltr">unsafeCounter++</code> — بيقرأ وبعدين يزوّد واحد وبعدين يكتب؛ ممكن <code class="inline-code" dir="ltr">thread</code>ين يتداخلوا في الخطوات دي وتضيع زيادة.</li><li><code class="inline-code" dir="ltr">safeCounter.incrementAndGet()</code> — بيعمل الزيادة كعملية atomic واحدة.</li><li><code class="inline-code" dir="ltr">latch.await()</code> — بيوقف الـ main <code class="inline-code" dir="ltr">thread</code> لحد ما العداد يوصل لصفر.</li><li><code class="inline-code" dir="ltr">pool.shutdown()</code> — بيقول للـ pool ما تستقبلش tasks جديدة.</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li><strong>تفتكر إن <code class="inline-code" dir="ltr">++</code> خطوة واحدة</strong> ← ممكن <code class="inline-code" dir="ltr">thread</code>ين يقروا نفس القيمة القديمة ويكتبوا نفس القيمة الجديدة، فتضيع زيادة. الحل: استخدم <code class="inline-code" dir="ltr">AtomicInteger</code> أو synchronization.</li><li><strong>تنسى تستنى الـ tasks تخلص</strong> ← البرنامج يطبع قبل ما الشغل يخلص. الحل: استخدم <code class="inline-code" dir="ltr">CountDownLatch</code> أو <code class="inline-code" dir="ltr">Future.get()</code> أو <code class="inline-code" dir="ltr">ExecutorService.awaitTermination()</code> حسب الحالة.</li></ul>
+<p><strong>تشبيه من الحياة اليومية.</strong> اتنين كاشير بيحدّثوا نفس ورقة المخزون في نفس الوقت، ممكن الاتنين يقروا "10"، وكل واحد يبيع قطعة، وكل واحد يكتب "9" — مع إن قطعتين اتباعوا فعلًا.</p>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> يستخدم ده؟</strong> في أي وقت بيانات shared <code class="inline-code" dir="ltr">in-memory</code> بتتعدل بواسطة <code class="inline-code" dir="ltr">threads</code> بتاعة الطلبات، زي counters أو caches أو <code class="inline-code" dir="ltr">in-memory</code> rate limiters.</p>
+<h3 id="الدرس-292-إزاي-نخلي-shared-state-آمنة">الدرس 29.2 — إزاي نخلي Shared <code class="inline-code" dir="ltr">State</code> آمنة</h3>
+<p><strong>إيه المشكلة اللي ده بيحلها؟</strong> معرفتك إن فيه race مش كفاية. محتاج أدوات بسيطة وصحيحة تحمي بيها البيانات المشتركة.</p>
+<p><strong>ده بيشتغل إزاي؟ خطوة خطوة.</strong></p>
+<ol><li>استخدم <code class="inline-code" dir="ltr">volatile</code> لما يكون محتاج <strong>visibility</strong> بس لكتابة متغير واحد (مثلاً stop flag). <code class="inline-code" dir="ltr">volatile</code> مش بيخلّي العمليات المركبة زي <code class="inline-code" dir="ltr">count++</code> تبقى atomic.</li><li>استخدم <code class="inline-code" dir="ltr">AtomicInteger</code>/<code class="inline-code" dir="ltr">AtomicLong</code> للتحديثات الرقمية البسيطة الـ atomic.</li><li>استخدم <code class="inline-code" dir="ltr">synchronized</code> أو <code class="inline-code" dir="ltr">ReentrantLock</code> للـ <strong>mutual exclusion</strong> (يعني <code class="inline-code" dir="ltr">thread</code> واحد بس يدخل القسم المحمي في نفس الوقت).</li><li>خلّي القسم المحمي صغير. إمساك lock لمدة طويلة بيقلل <code class="inline-code" dir="ltr">throughput</code> وممكن يسبب <strong>deadlock</strong> (اتنين <code class="inline-code" dir="ltr">threads</code> كل واحد مستني lock التاني ماسكه).</li><li>فضّل immutable <code class="inline-code" dir="ltr">data</code> والـ confinement (إن البيانات تبقى مملوكة لـ <code class="inline-code" dir="ltr">thread</code> واحد) بدل locks لما تقدر.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Atomicity</strong> — إن العملية تكتمل كخطوة واحدة ما تتقسمش.</li><li><strong><code class="inline-code" dir="ltr">volatile</code></strong> — كلمة في <code class="inline-code" dir="ltr">Java</code> بتضمن visibility للقراءة/الكتابة لمتغير، لكنها مش بتضمن atomicity للعمليات المركبة.</li><li><strong>Mutual exclusion</strong> — قاعدة إن <code class="inline-code" dir="ltr">thread</code> واحد بس يدخل critical section في وقت واحد.</li><li><strong><code class="inline-code" dir="ltr">synchronized</code></strong> — كلمة في <code class="inline-code" dir="ltr">Java</code> بتوفر mutual exclusion وvisibility لبلوك أو <code class="inline-code" dir="ltr">method</code>.</li><li><strong><code class="inline-code" dir="ltr">ReentrantLock</code></strong> — كلاس lock صريح بيدعم عمليات <code class="inline-code" dir="ltr">lock/unlock</code>؛ مفيد لما تحتاج تحكم أكتر من <code class="inline-code" dir="ltr">synchronized</code>.</li><li><strong>Deadlock</strong> — حالة تعليق <code class="inline-code" dir="ltr">threads</code> تستنى بعض للأبد بسبب locks.</li><li><strong>Critical section</strong> — كود بيوصل لـ shared mutable <code class="inline-code" dir="ltr">state</code> ولازم يكون محمي.</li></ul>
+<p><strong>مثال — عداد synchronized (snippet)</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">public class SafeCounter {
+    private int value = 0;
+
+    public synchronized void increment() {
+        value++; // protected: only one thread at a time
+    }
+
+    public synchronized int getValue() {
+        return value;
+    }
+}</code></pre></div>
+<p><strong>تشغّله إزاي.</strong> ده <code class="inline-code" dir="ltr">class</code> مساعد، مش برنامج كامل. تقدر تحطه جوه <code class="inline-code" dir="ltr">RaceDemo</code> بدل <code class="inline-code" dir="ltr">unsafeCounter++</code> وتستدعي <code class="inline-code" dir="ltr">counter.increment()</code> وتطبع <code class="inline-code" dir="ltr">counter.getValue()</code>.</p>
+<p><strong>الناتج المتوقع.</strong> لما تستخدمه صح، القيمة المطبوعة تبقى مساوية لعدد الـ tasks.</p>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">private int value = 0;</code> — الحالة المشتركة مخفية ورا <code class="inline-code" dir="ltr">methods</code> (encapsulation من الفصل 7).</li><li><code class="inline-code" dir="ltr">synchronized void increment()</code> — بياخد lock الخاص بالـ <code class="inline-code" dir="ltr">object</code>، يعمل التحديث، وبعدين يسيب الـ lock.</li><li><code class="inline-code" dir="ltr">synchronized int getValue()</code> — برضه synchronized علشان القراءات تشوف آخر قيمة اتكتبت.</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li><strong>تستخدم <code class="inline-code" dir="ltr">volatile</code> لعداد</strong> ← الـ visibility اتحلت، لكن <code class="inline-code" dir="ltr">count++</code> لسه race من نوع <code class="inline-code" dir="ltr">read-modify-write</code>. الحل: استخدم <code class="inline-code" dir="ltr">AtomicInteger</code> أو <code class="inline-code" dir="ltr">synchronized</code>.</li><li><strong>تعمل lock على <code class="inline-code" dir="ltr">objects</code> مختلفة</strong> ← <code class="inline-code" dir="ltr">method</code>ين بيحموا نفس البيانات بـ locks مختلفة، فمش بيمنعوا بعض. الحل: استخدم نفس lock <code class="inline-code" dir="ltr">object</code> لنفس الحالة المشتركة.</li></ul>
+<p><strong>تشبيه من الحياة اليومية.</strong> مفتاح حمام واحد هو mutual exclusion: اللي معاه المفتاح بس هو اللي يدخل الـ critical section.</p>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> يستخدم ده؟</strong> لما تحمي <code class="inline-code" dir="ltr">in-memory</code> caches، أو deduplication maps، أو أي <code class="inline-code" dir="ltr">field</code> جوه singleton <code class="inline-code" dir="ltr">bean</code> ممكن يتعدل بواسطة <code class="inline-code" dir="ltr">requests</code> متعددة.</p>
+<h3 id="الدرس-293-executors-وcompletablefuture-وspring-async">الدرس 29.3 — Executors و<code class="inline-code" dir="ltr">CompletableFuture</code> و<code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">@Async</code></h3>
+<p><strong>إيه المشكلة اللي ده بيحلها؟</strong> إنشاء <code class="inline-code" dir="ltr">thread</code> جديدة لكل task مش بيكبر كويس. محتاج تنفيذ مُدار وطريقة تركّب بيها نتائج async من غير ما تلف في <code class="inline-code" dir="ltr">threads</code> بإيدك.</p>
+<p><strong>ده بيشتغل إزاي؟ خطوة خطوة.</strong></p>
+<ol><li>استخدم <code class="inline-code" dir="ltr">ExecutorService</code> عشان تشغّل tasks على <code class="inline-code" dir="ltr">thread pool</code> محدود. الـ pools المحدودة بتمنع استنزاف الموارد.</li><li>الـ <code class="inline-code" dir="ltr">Future</code> بيمثل نتيجة ممكن توصل لاحقًا. <code class="inline-code" dir="ltr">CompletableFuture</code> بيضيف طرق للتركيب.</li><li><code class="inline-code" dir="ltr">thenApply</code> بتحول النتيجة، <code class="inline-code" dir="ltr">thenCombine</code> بيدمج نتيجتين، و<code class="inline-code" dir="ltr">exceptionally</code> بيتعامل مع الفشل.</li><li>الـ virtual <code class="inline-code" dir="ltr">threads</code> (متاحة كميزة نهائية في إصدارات <code class="inline-code" dir="ltr">Java</code> الحديثة، بما فيها <code class="inline-code" dir="ltr">Java</code> 25) هي <code class="inline-code" dir="ltr">threads</code> خفيفة بيديرها الـ <code class="inline-code" dir="ltr">JDK</code> ومناسبة لأحمال <code class="inline-code" dir="ltr">I/O</code> عالية التزامن. هي بتقلل تكلفة أسلوب "<code class="inline-code" dir="ltr">thread</code> لكل <code class="inline-code" dir="ltr">request</code>"، لكنها مش بتلغي الحاجة لـ <code class="inline-code" dir="ltr">thread</code> safety. والـ structured concurrency منطقة <code class="inline-code" dir="ltr">API</code> مرتبطة اتطورت عبر إصدارات <code class="inline-code" dir="ltr">Java</code>؛ اتأكد من توثيق <code class="inline-code" dir="ltr">Java</code> 25 الحالي قبل ما تعتمد على تفاصيل preview.</li><li>في <code class="inline-code" dir="ltr">Spring</code>، <code class="inline-code" dir="ltr">@EnableAsync</code> بيفعّل async <code class="inline-code" dir="ltr">methods</code> و<code class="inline-code" dir="ltr">@Async</code> بيشغّل <code class="inline-code" dir="ltr">method</code> على <code class="inline-code" dir="ltr">TaskExecutor</code>. و<code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">beans</code> افتراضيًا singletons، فوجود shared mutable <code class="inline-code" dir="ltr">fields</code> لسه خطر.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">Thread</code> pool</strong> — مجموعة <code class="inline-code" dir="ltr">threads</code> ثابتة أو مُدارة وقابلة لإعادة الاستخدام بتنفيذ tasks.</li><li><strong><code class="inline-code" dir="ltr">ExecutorService</code></strong> — <code class="inline-code" dir="ltr">interface</code> في <code class="inline-code" dir="ltr">Java</code> لتسليم tasks لـ <code class="inline-code" dir="ltr">thread pool</code>.</li><li><strong><code class="inline-code" dir="ltr">Future</code></strong> — handle لنتيجة هتبقى متاحة لاحقًا.</li><li><strong><code class="inline-code" dir="ltr">CompletableFuture</code></strong> — <code class="inline-code" dir="ltr">Future</code> ممكن يتسلسل ويتدمج مع callbacks.</li><li><strong>Virtual <code class="inline-code" dir="ltr">thread</code></strong> — <code class="inline-code" dir="ltr">thread</code> خفيفة بيديرها <code class="inline-code" dir="ltr">JDK</code> ومصممة تخلي كود الـ blocking <code class="inline-code" dir="ltr">I/O</code> يكبر أحسن.</li><li><strong><code class="inline-code" dir="ltr">@Async</code></strong> — <code class="inline-code" dir="ltr">annotation</code> في <code class="inline-code" dir="ltr">Spring</code> بتشغّل <code class="inline-code" dir="ltr">method</code> بشكل asynchronous على executor مضبوط.</li><li><strong><code class="inline-code" dir="ltr">TaskExecutor</code></strong> — abstraction من <code class="inline-code" dir="ltr">Spring</code> لتنفيذ tasks.</li></ul>
+<p><strong>مثال — <code class="inline-code" dir="ltr">CfDemo.java</code></strong></p>
+<p>احفظ ده باسم <code class="inline-code" dir="ltr">CfDemo.java</code>.</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">import java.util.concurrent.CompletableFuture;
+
+public class CfDemo {
+
+    public static void main(String[] args) {
+        CompletableFuture&lt;String&gt; user =
+                CompletableFuture.supplyAsync(() -&gt; &quot;Hager&quot;);
+        CompletableFuture&lt;Integer&gt; points =
+                CompletableFuture.supplyAsync(() -&gt; 42);
+
+        String message = user
+                .thenCombine(points, (name, score) -&gt; name + &quot; has &quot; + score + &quot; points&quot;)
+                .thenApply(String::toUpperCase)
+                .exceptionally(ex -&gt; &quot;FAILED: &quot; + ex.getMessage())
+                .join();
+
+        System.out.println(message);
+    }
+}</code></pre></div>
+<p><strong>تشغّله إزاي.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac CfDemo.java
+java CfDemo</code></pre></div>
+<p><strong>الناتج المتوقع.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">HAGER HAS 42 POINTS</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">CompletableFuture.supplyAsync(...)</code> — بيشغّل supplier بشكل asynchronous (افتراضيًا على common pool).</li><li><code class="inline-code" dir="ltr">thenCombine(...)</code> — بيستنى النتيجتين ويدمجهم.</li><li><code class="inline-code" dir="ltr">thenApply(String::toUpperCase)</code> — بيحوّل النتيجة المدمجة.</li><li><code class="inline-code" dir="ltr">exceptionally(...)</code> — بيدي قيمة بديلة لو مرحلة سابقة فشلت.</li><li><code class="inline-code" dir="ltr">join()</code> — بيستنى النتيجة النهائية (ويرمي unchecked <code class="inline-code" dir="ltr">exception</code> لو فشل وماتتعالجش).</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li><strong>تعمل <code class="inline-code" dir="ltr">threads</code> من غير حد</strong> (<code class="inline-code" dir="ltr">new Thread(...)</code> لكل <code class="inline-code" dir="ltr">request</code>) ← الـ <code class="inline-code" dir="ltr">JVM</code> ممكن يخلص memory أو <code class="inline-code" dir="ltr">CPU</code>. الحل: استخدم <code class="inline-code" dir="ltr">ExecutorService</code> محدود أو executor مُدار في <code class="inline-code" dir="ltr">Spring</code>.</li><li><strong>تبلع <code class="inline-code" dir="ltr">exceptions</code> في async</strong> ← الفشل يختفي في الصمت. الحل: اعمل <code class="inline-code" dir="ltr">log</code> للأخطاء واستخدم <code class="inline-code" dir="ltr">exceptionally</code>/<code class="inline-code" dir="ltr">handle</code> أو افحص الـ <code class="inline-code" dir="ltr">Future</code> المرجع.</li><li><strong>تستخدم shared mutable <code class="inline-code" dir="ltr">state</code> جوه <code class="inline-code" dir="ltr">@Async</code></strong> ← race <code class="inline-code" dir="ltr">conditions</code> ترجع تاني. الحل: خلّي async <code class="inline-code" dir="ltr">methods</code> stateless، ومرر المدخلات كـ <code class="inline-code" dir="ltr">parameters</code>، واحمِ الموارد المشتركة.</li></ul>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> يستخدم ده؟</strong> لما تبعت email بعد signup، أو تنادي خدمتين مستقلتين في نفس الوقت، أو تنقل توليد تقرير بطيء لخلفية العملية وترجع <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">response</code> سريع.</p>
+<h2 id="شرح-بصري">شرح بصري</h2>
+<figure class="diagram-block"><div class="diagram-label">مخطط <span dir="ltr">Mermaid</span></div><pre class="code-block mermaid-source" dir="ltr"><code>sequenceDiagram
+    participant T1 as Thread 1
+    participant C as unsafeCounter (value 0)
+    participant T2 as Thread 2
+    T1-&gt;&gt;C: read value (0)
+    T2-&gt;&gt;C: read value (0)
+    T1-&gt;&gt;C: write 0 + 1 = 1
+    T2-&gt;&gt;C: write 0 + 1 = 1
+    Note over C: Final value is 1, but two increments happened</code></pre></figure>
+<p>الرسم ده بيوضح lost update. الاتنين <code class="inline-code" dir="ltr">threads</code> قروا نفس القيمة القديمة قبل ما أي كتابة تخلص، فواحدة من الزيادات اتمسحت فوقها. عملية atomic أو lock كانت هتجبر الخطوات دي تحصل واحدة ورا التانية.</p>
+<h2 id="معمل-عملي-خلي-عملية-بطيئة-asynchronous">معمل عملي — خلّي عملية بطيئة asynchronous</h2>
+<p><strong>الهدف.</strong> تضيف <code class="inline-code" dir="ltr">@Async</code> لعملية بطيئة في تطبيق الفصل 28 وتلاحظ فرق زمن الاستجابة.</p>
+<p><strong>المتطلبات.</strong></p>
+<ul><li>استخدم تطبيق <code class="inline-code" dir="ltr">Spring Boot</code> اللي اشتغلت عليه في الفصل 28 (أو نسخة صغيرة منه).</li><li>ضيف <code class="inline-code" dir="ltr">service</code> <code class="inline-code" dir="ltr">method</code> بتحاكي شغل بطيء (مثلاً <code class="inline-code" dir="ltr">Thread.sleep(2000)</code>).</li><li>اعمل <code class="inline-code" dir="ltr">endpoint</code> ينادي الـ <code class="inline-code" dir="ltr">method</code> بشكل عادي، و<code class="inline-code" dir="ltr">endpoint</code> تاني يشغلها بشكل asynchronous.</li><li>فعّل دعم async باستخدام <code class="inline-code" dir="ltr">@EnableAsync</code> و<code class="inline-code" dir="ltr">bean</code> بسيط من نوع <code class="inline-code" dir="ltr">TaskExecutor</code>.</li><li>ما تشاركش mutable <code class="inline-code" dir="ltr">fields</code> بين <code class="inline-code" dir="ltr">requests</code>.</li></ul>
+<p><strong>الخطوات.</strong></p>
+<ol><li>افتح مشروع الفصل 28 واتأكد إنه شغال بـ <code class="inline-code" dir="ltr">mvn spring-boot:run</code>.</li><li>اعمل <code class="inline-code" dir="ltr">SlowReportService</code> فيه <code class="inline-code" dir="ltr">method</code> زي <code class="inline-code" dir="ltr">generateReport(String name)</code> تعمل <code class="inline-code" dir="ltr">log</code> للبداية والنهاية وتنام ثانيتين.</li><li>ناديها مباشرة من <code class="inline-code" dir="ltr">controller</code> <code class="inline-code" dir="ltr">endpoint</code> وقيس زمن الاستجابة بالمتصفح أو <code class="inline-code" dir="ltr">curl</code> أو توقيت <code class="inline-code" dir="ltr">Postman</code>.</li><li>ضيف <code class="inline-code" dir="ltr">@EnableAsync</code> في <code class="inline-code" dir="ltr">configuration</code> <code class="inline-code" dir="ltr">class</code> وحط <code class="inline-code" dir="ltr">@Async</code> على الـ <code class="inline-code" dir="ltr">method</code> البطيئة.</li><li>غيّر الـ <code class="inline-code" dir="ltr">controller</code> بحيث يبدأ المهمة async ويرجع <code class="inline-code" dir="ltr">response</code> فوري "accepted".</li><li>قارن زمن الاستجابتين وراقب <code class="inline-code" dir="ltr">logs</code> عشان تتأكد إن الشغل البطيء لسه بيكمل.</li></ol>
+<p><strong>إزاي تشغّل وتتأكد.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">mvn spring-boot:run</code></pre></div>
+<p>نادِ الـ <code class="inline-code" dir="ltr">endpoint</code>ين وقارن التوقيت. الـ <code class="inline-code" dir="ltr">endpoint</code> الـ async المفروض يرجع بسرعة، بينما اللوج يوضح إن التقرير خلص بعد كده.</p>
+<p><strong>السلوك أو الناتج المتوقع.</strong> الـ <code class="inline-code" dir="ltr">endpoint</code> المتزامن بياخد حوالي ثانيتين. أما الـ <code class="inline-code" dir="ltr">endpoint</code> الـ async بيرجع تقريبًا فورًا برسالة زي "Report started"، والـ console <code class="inline-code" dir="ltr">logs</code> بتوضح إن المهمة الخلفية كملت بعدها.</p>
+<p><strong>تلميحات.</strong></p>
+<details class="content-details"><summary>تلميح 1</summary><div class="details-body"><p>حط <code class="inline-code" dir="ltr">@EnableAsync</code> على كلاس <code class="inline-code" dir="ltr">@Configuration</code> أو على main application <code class="inline-code" dir="ltr">class</code>. ولازم الـ async <code class="inline-code" dir="ltr">method</code> تتنادى من خلال <code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">bean</code> (مش <code class="inline-code" dir="ltr">this.method()</code> جوه نفس الكلاس)، وإلا الـ proxy مش هيتطبق.</p></div></details>
+<details class="content-details"><summary>تلميح 2</summary><div class="details-body"><p>تقدر تعمل executor <code class="inline-code" dir="ltr">bean</code> بسيط باستخدام <code class="inline-code" dir="ltr">ThreadPoolTaskExecutor</code>. خلي حجم الـ pool صغير ومحدود زي 2–4 في المعمل.</p></div></details>
+<details class="content-details"><summary>تلميح 3</summary><div class="details-body"><p>رجّع <code class="inline-code" dir="ltr">CompletableFuture&lt;Void&gt;</code> أو <code class="inline-code" dir="ltr">void</code> من الـ async <code class="inline-code" dir="ltr">method</code>. لو رجّعت قيمة والـ <code class="inline-code" dir="ltr">controller</code> عملها <code class="inline-code" dir="ltr">join()</code>، الطلب هيستنى تاني.</p></div></details>
+<h2 id="تمارين">تمارين</h2>
+<p>جرّب التمارين دي قبل ما تقرأ أي إجابات. الحلول مش متضمنة في الفصل ده (شوف <code class="inline-code" dir="ltr">../exercises/exercise-solutions-policy.md</code>).</p>
+<h3 id="سهل-مصطلحات-threads">سهل — مصطلحات <code class="inline-code" dir="ltr">Threads</code></h3>
+<p>اكتب جملة واحدة لكل مصطلح: process و<code class="inline-code" dir="ltr">thread</code> وrace <code class="inline-code" dir="ltr">condition</code> و<code class="inline-code" dir="ltr">thread pool</code>. <strong>السلوك المتوقع:</strong> كل جملة تكون واضحة وبسيطة وتذكر الفكرة الأساسية (مشاركة الذاكرة، مسار التنفيذ، bug التوقيت، <code class="inline-code" dir="ltr">threads</code> قابلة لإعادة الاستخدام).</p>
+<h3 id="متوسط-توقع-الـ-interleaving">متوسط — توقّع الـ interleaving</h3>
+<p>بص على <code class="inline-code" dir="ltr">thread</code>ين بيشغّلوا <code class="inline-code" dir="ltr">count = count + 1</code> على <code class="inline-code" dir="ltr">count</code> مشتركة بتبدأ من 5. اكتب interleaving واحد ينتج 6 وواحد ينتج 7. <strong>السلوك المتوقع:</strong> تقدر تشرح أنهي ترتيب قراءة/كتابة ضيّع تحديث.</p>
+<h3 id="تحدي-أصلح-race">تحدي — أصلح race</h3>
+<p>خد فكرة <code class="inline-code" dir="ltr">RaceDemo</code> واعمل نسخة فيها 3 counters: <code class="inline-code" dir="ltr">int</code> غير آمن، و<code class="inline-code" dir="ltr">method</code> بـ <code class="inline-code" dir="ltr">synchronized</code>، و<code class="inline-code" dir="ltr">AtomicInteger</code>. شغّلها بـ 10,000 tasks. <strong>السلوك المتوقع:</strong> العداد غير الآمن بس هو اللي ممكن يغلط؛ الاتنين التانيين يطلعوا 10,000.</p>
+<h3 id="مراجعة-caching-والـ-concurrency-الفصل-28">مراجعة — Caching والـ <code class="inline-code" dir="ltr">Concurrency</code> (الفصل 28)</h3>
+<p>اشرح ليه <code class="inline-code" dir="ltr">object</code> قابل للتعديل ومخزن في <code class="inline-code" dir="ltr">cache</code> ممكن يبقى خطر لما <code class="inline-code" dir="ltr">threads</code> كتير تقرأه وتعدله. <strong>السلوك المتوقع:</strong> إجابتك تذكر shared mutable <code class="inline-code" dir="ltr">state</code> وتقترح immutable copy أو استراتيجية تحديث آمنة.</p>
+<h2 id="اختبار-سريع">اختبار سريع</h2>
+<p>حاول تجاوب على كل الأسئلة قبل ما تفتح الإجابات.</p>
+<ol><li>إيه الفرق بين concurrency وparallelism؟</li><li>توقّع شكل الناتج: لو شغّلت <code class="inline-code" dir="ltr">RaceDemo</code> بـ 1000 tasks، أنهي counter مطبوع مضمون يبقى 1000؟</li><li>لقّي الغلطة: <code class="inline-code" dir="ltr">volatile int count = 0;</code> واتنين <code class="inline-code" dir="ltr">threads</code> شغّلوا <code class="inline-code" dir="ltr">count++</code> 500 مرة لكل واحد. ليه القيمة النهائية ممكن تبقى أقل من 1000؟</li><li>ليه إنشاء <code class="inline-code" dir="ltr">thread</code> جديدة لكل <code class="inline-code" dir="ltr">request</code> داخل <code class="inline-code" dir="ltr">back-end</code> <code class="inline-code" dir="ltr">service</code> خطر؟</li><li><code class="inline-code" dir="ltr">CompletableFuture.exceptionally(...)</code> بيعمل إيه؟</li><li>عندك <code class="inline-code" dir="ltr">Spring</code> singleton <code class="inline-code" dir="ltr">bean</code> فيه <code class="inline-code" dir="ltr">field</code> من نوع <code class="inline-code" dir="ltr">HashMap</code> قابل للتعديل وبيستخدمه <code class="inline-code" dir="ltr">@Async</code> <code class="inline-code" dir="ltr">methods</code>. إيه الخطر وحل واحد ممكن؟</li><li>إيه الفرق بين <code class="inline-code" dir="ltr">synchronized</code> و<code class="inline-code" dir="ltr">volatile</code>؟</li></ol>
+<details class="content-details"><summary>الإجابات</summary><div class="details-body"><ol><li><code class="inline-code" dir="ltr">Concurrency</code> هو تداخل تقدم المهام في الوقت؛ parallelism هو تنفيذ المهام في نفس اللحظة فعليًا على cores مختلفة.</li><li><code class="inline-code" dir="ltr">Safe counter:</code> مضمون يبقى 1000 لأن <code class="inline-code" dir="ltr">AtomicInteger.incrementAndGet()</code> عملية atomic؛ أما العداد غير الآمن فممكن تختلف نتيجته.</li><li><code class="inline-code" dir="ltr">volatile</code> بيدي visibility لكنه مش بيدي atomicity؛ و<code class="inline-code" dir="ltr">count++</code> عملية <code class="inline-code" dir="ltr">read-modify-write</code>، فممكن تحديثات تضيع.</li><li>إنشاء <code class="inline-code" dir="ltr">threads</code> من غير حد ممكن يستهلك <code class="inline-code" dir="ltr">CPU</code> والذاكرة ويسبب بطء أو crash؛ أما الـ <code class="inline-code" dir="ltr">thread pool</code> المحدود فبيحد من استخدام الموارد.</li><li>بيوفر قيمة بديلة أو مسار تعافي لما مرحلة سابقة في سلسلة التنفيذ تفشل.</li><li>الخطر هو race <code class="inline-code" dir="ltr">condition</code> أو فساد بيانات لأن <code class="inline-code" dir="ltr">threads</code> متعددة ممكن تعدل الـ map؛ الحل إن الـ <code class="inline-code" dir="ltr">method</code> تبقى stateless، أو تستخدم concurrent <code class="inline-code" dir="ltr">data</code> structure، أو تحمي الوصول بـ synchronization صحيح.</li><li><code class="inline-code" dir="ltr">synchronized</code> بيوفر mutual exclusion وvisibility لقسم محمي؛ أما <code class="inline-code" dir="ltr">volatile</code> فبيوفر visibility لمتغير واحد لكنه لا يجعل العمليات المركبة atomic.</li></ol></div></details>
+<h2 id="ملخص-الفصل">ملخص الفصل</h2>
+<ul><li>الـ <code class="inline-code" dir="ltr">threads</code> بتشترك في memory بتاعة الـ process، وده بيسمح بالتعاون لكنه بيخلق race <code class="inline-code" dir="ltr">conditions</code>.</li><li>الـ race <code class="inline-code" dir="ltr">condition</code> بتحصل لما التوقيت يأثر على صحة النتيجة؛ و<code class="inline-code" dir="ltr">++</code> على <code class="inline-code" dir="ltr">int</code> مشترك مش atomic.</li><li>استخدم <code class="inline-code" dir="ltr">AtomicInteger</code> للعدادات البسيطة الـ atomic، و<code class="inline-code" dir="ltr">synchronized</code>/<code class="inline-code" dir="ltr">ReentrantLock</code> للـ critical sections، و<code class="inline-code" dir="ltr">volatile</code> للـ visibility بس.</li><li>استخدم <code class="inline-code" dir="ltr">ExecutorService</code> pools محدودة بدل ما تنشئ <code class="inline-code" dir="ltr">threads</code> من غير حد.</li><li><code class="inline-code" dir="ltr">CompletableFuture</code> بيركّب الشغل async باستخدام <code class="inline-code" dir="ltr">thenApply</code> و<code class="inline-code" dir="ltr">thenCombine</code> و<code class="inline-code" dir="ltr">exceptionally</code>.</li><li>الـ virtual <code class="inline-code" dir="ltr">threads</code> بتخلّي blocking <code class="inline-code" dir="ltr">I/O</code> يكبر أحسن في <code class="inline-code" dir="ltr">Java</code> الحديثة، لكن shared mutable <code class="inline-code" dir="ltr">state</code> لسه محتاج تنسيق.</li><li><code class="inline-code" dir="ltr">@Async</code> في <code class="inline-code" dir="ltr">Spring</code> بيشتغل على executor؛ خلّي async <code class="inline-code" dir="ltr">methods</code> stateless وتعامل مع الفشل بشكل صريح.</li></ul>
+<h2 id="checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</h2>
+<ul><li>[ ] أقدر أشرح process و<code class="inline-code" dir="ltr">thread</code> وconcurrency وparallelism بكلماتي.</li><li>[ ] أقدر أعرض race <code class="inline-code" dir="ltr">condition</code> وأشرح ليه النتيجة غير الآمنة بتختلف.</li><li>[ ] أقدر أختار بين <code class="inline-code" dir="ltr">volatile</code> و<code class="inline-code" dir="ltr">AtomicInteger</code> و<code class="inline-code" dir="ltr">synchronized</code> و<code class="inline-code" dir="ltr">ReentrantLock</code> في حالة بسيطة.</li><li>[ ] أقدر أشغّل tasks باستخدام <code class="inline-code" dir="ltr">ExecutorService</code> وأشرح ليه <code class="inline-code" dir="ltr">thread</code> pools لازم تكون محدودة.</li><li>[ ] أقدر أركّب نتيجتين async باستخدام <code class="inline-code" dir="ltr">CompletableFuture</code> وأتعامل مع الأخطاء.</li><li>[ ] أقدر أوصف virtual <code class="inline-code" dir="ltr">threads</code> على مستوى عالي من غير ما أزود ادعاءات عن تفاصيل preview خاصة بنسخة معينة.</li><li>[ ] أقدر أضيف <code class="inline-code" dir="ltr">@Async</code> في <code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">service</code> وأذكر مخاطر <code class="inline-code" dir="ltr">thread-safety</code>.</li><li>[ ] أقدر أحدد أخطاء concurrency الشائعة واقترح حل.</li></ul>
+<h2 id="الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</h2>
+<p>دلوقتي بعد ما بقيت تقدر تفكر في شغل بيحصل في أوقات متداخلة جوه تطبيق واحد، الخطوة الجاية إننا نبص على شغل بيعدّي حدود التطبيق نفسه. <a href="30-messaging-and-event-driven-fundamentals.html">الفصل 30 — أساسيات Messaging والأنظمة undefined</a> هيوضح إزاي الخدمات تتواصل بشكل asynchronous عن طريق messages وevents، وإيه المقايضات اللي ده بيقدّمها.</p>
+<h2 id="مصادر-إضافية">مصادر إضافية</h2>
+<ul><li><a href="https://docs.oracle.com/javase/tutorial/essential/concurrency/" target="_blank" rel="noopener">Oracle undefined Tutorials — undefined</a> — مقدمة رسمية عن <code class="inline-code" dir="ltr">threads</code> وsynchronization وأدوات concurrency عالية المستوى.</li><li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/package-summary.html" target="_blank" rel="noopener">undefined undefined 25 undefined — undefined</a> — مرجع لـ executors وatomics وlocks وconcurrent collections.</li><li><a href="https://docs.spring.io/spring-framework/reference/integration/scheduling.html" target="_blank" rel="noopener">undefined undefined undefined — Task Execution and Scheduling</a> — الدليل الرسمي لدعم task execution و<code class="inline-code" dir="ltr">@Async</code> في <code class="inline-code" dir="ltr">Spring</code>.</li><li><a href="https://openjdk.org/jeps/444" target="_blank" rel="noopener">OpenJDK undefined 444 — Virtual undefined</a> — الـ <code class="inline-code" dir="ltr">JEP</code> النهائي اللي بيشرح virtual <code class="inline-code" dir="ltr">threads</code> واستخدامها المقصود.</li></ul>
+<hr>
+<h2 id="التنقل">التنقل</h2>
+<ul><li><a href="28-caching-and-performance-fundamentals.html">السابق: الفصل 28 — أساسيات Caching والـ Performance</a></li><li><a href="../index.html">صفحة الكورس الرئيسية</a></li><li><a href="30-messaging-and-event-driven-fundamentals.html">التالي: الفصل 30 — أساسيات Messaging والأنظمة undefined</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="28-caching-and-performance-fundamentals.html"><span class="pager-label">السابق</span><span class="pager-title">28 — أساسيات Caching والـ Performance</span></a>
+            <a class="pager-link next" href="30-messaging-and-event-driven-fundamentals.html"><span class="pager-label">التالي</span><span class="pager-title">30 — أساسيات Messaging والـ Event-Driven</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</a>
+<a class="toc-link toc-l2" href="#أهداف-التعلم">أهداف التعلم</a>
+<a class="toc-link toc-l2" href="#الدروس">الدروس</a>
+<a class="toc-link toc-l3" href="#الدرس-291-threads-وconcurrency-ومشكلة-race-condition">الدرس 29.1 — Threads وConcurrency ومشكلة Race Condition</a>
+<a class="toc-link toc-l3" href="#الدرس-292-إزاي-نخلي-shared-state-آمنة">الدرس 29.2 — إزاي نخلي Shared State آمنة</a>
+<a class="toc-link toc-l3" href="#الدرس-293-executors-وcompletablefuture-وspring-async">الدرس 29.3 — Executors وCompletableFuture وSpring @Async</a>
+<a class="toc-link toc-l2" href="#شرح-بصري">شرح بصري</a>
+<a class="toc-link toc-l2" href="#معمل-عملي-خلي-عملية-بطيئة-asynchronous">معمل عملي — خلّي عملية بطيئة asynchronous</a>
+<a class="toc-link toc-l2" href="#تمارين">تمارين</a>
+<a class="toc-link toc-l3" href="#سهل-مصطلحات-threads">سهل — مصطلحات Threads</a>
+<a class="toc-link toc-l3" href="#متوسط-توقع-الـ-interleaving">متوسط — توقّع الـ interleaving</a>
+<a class="toc-link toc-l3" href="#تحدي-أصلح-race">تحدي — أصلح race</a>
+<a class="toc-link toc-l3" href="#مراجعة-caching-والـ-concurrency-الفصل-28">مراجعة — Caching والـ Concurrency (الفصل 28)</a>
+<a class="toc-link toc-l2" href="#اختبار-سريع">اختبار سريع</a>
+<a class="toc-link toc-l2" href="#ملخص-الفصل">ملخص الفصل</a>
+<a class="toc-link toc-l2" href="#checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</a>
+<a class="toc-link toc-l2" href="#الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</a>
+<a class="toc-link toc-l2" href="#مصادر-إضافية">مصادر إضافية</a>
+<a class="toc-link toc-l2" href="#التنقل">التنقل</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

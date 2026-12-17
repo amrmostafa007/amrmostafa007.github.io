@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05 — Methods وتنظيم الكود — Java Backend From Zero</title>
+  <meta name="description" content="05 — Methods وتنظيم الكود - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="../setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item active" href="05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="../projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="../projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="../projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="../projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="../exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">05 — Methods وتنظيم الكود</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="chapters/05-methods-and-code-organization.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>الفصول</span>
+          </div>
+          <h1 id="فصل-05-methods-وتنظيم-الكود">فصل 05 — <code class="inline-code" dir="ltr">Methods</code> وتنظيم الكود</h1>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>مستوى الصعوبة</strong></td><td>مبتدئ</td></tr><tr><td><strong>الوقت المتوقع</strong></td><td>4–6 ساعات (تقدير تقريبي مش وعد)</td></tr><tr><td><strong>المتطلبات قبل الفصل</strong></td><td><a href="04-control-flow-and-problem-solving.html">فصل 04 — Control Flow وحل المشكلات</a></td></tr><tr><td><strong>بعد الفصل ده هتقدر</strong></td><td>هتقدر تقسّم برنامجك لـ <code class="inline-code" dir="ltr">methods</code> صغيرة بأسماء واضحة و <code class="inline-code" dir="ltr">parameters</code> و return <code class="inline-code" dir="ltr">values</code>.</td></tr></tbody></table></div>
+<h2 id="ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</h2>
+<p>كل ما برامجك تكبر، إنك تحط كل حاجة جوه <code class="inline-code" dir="ltr">main</code> بيبقى متعب. الكود بيطول، ويصعب قراءته، ويصعب إصلاحه. ولما تغيير صغير يبوّظ حاجة تانية، بتضيع وقتك وإنت بتدور في حيط كود.</p>
+<p>الـ <code class="inline-code" dir="ltr">methods</code> بتحل المشكلة دي إنها بتدي أسماء لقطع الشغل. بدل <code class="inline-code" dir="ltr">main</code> واحدة ضخمة، ممكن يبقى عندك <code class="inline-code" dir="ltr">methods</code> صغيرة زي <code class="inline-code" dir="ltr">calculateTotal</code> أو <code class="inline-code" dir="ltr">isValidScore</code> أو <code class="inline-code" dir="ltr">printReceipt</code>. كل <code class="inline-code" dir="ltr">method</code> بتعمل شغلانة واحدة. ده بيخلّي الكود أسهل في القراءة والاختبار وإعادة الاستخدام.</p>
+<p>مطورين الـ <code class="inline-code" dir="ltr">back-end</code> بيعتمدوا على ده طول الوقت. الخدمة الحقيقية مش بلوك كود واحد كبير؛ دي <code class="inline-code" dir="ltr">methods</code> و <code class="inline-code" dir="ltr">classes</code> كتير شغالين مع بعض. إنك تتعلم تنظم الكود دلوقتي هيخلّي كل فصل جاي أسهل.</p>
+<h2 id="أهداف-التعلم">أهداف التعلم</h2>
+<p>بنهاية الفصل ده هتكون قادر إنك:</p>
+<ol><li>تشرح ليه الـ <code class="inline-code" dir="ltr">methods</code> بتخلّي الكود أسهل في القراءة وإعادة الاستخدام والـ debug.</li><li>تعرّف وتنادي <code class="inline-code" dir="ltr">method</code> بـ <code class="inline-code" dir="ltr">parameters</code> و return <code class="inline-code" dir="ltr">value</code>.</li><li>توصف الفرق بين <code class="inline-code" dir="ltr">parameter</code> و <code class="inline-code" dir="ltr">argument</code>.</li><li>تستخدم <code class="inline-code" dir="ltr">void</code> <code class="inline-code" dir="ltr">methods</code> و <code class="inline-code" dir="ltr">methods</code> بترجع قيم في المكان المناسب.</li><li>تشرح local scope وليه <code class="inline-code" dir="ltr">variables</code> اللي جوه <code class="inline-code" dir="ltr">method</code> مش باينة في كل مكان.</li><li>تستخدم <code class="inline-code" dir="ltr">method</code> <code class="inline-code" dir="ltr">overloading</code> لمهام قريبة من بعض.</li><li>تعمل refactor لـ <code class="inline-code" dir="ltr">main</code> طويلة وتقسمها لـ <code class="inline-code" dir="ltr">methods</code> أصغر.</li></ol>
+<h2 id="الدروس">الدروس</h2>
+<h3 id="الدرس-051-ليه-الـ-methods-موجودة-وإزاي-تكتب-واحدة">الدرس 05.1 — ليه الـ <code class="inline-code" dir="ltr">Methods</code> موجودة وإزاي تكتب واحدة</h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> الكود المتكرر أو الطويل صعب تثق فيه. الـ <code class="inline-code" dir="ltr">methods</code> بتخلّيك تسمي قطعة منطق وتستخدمها كذا مرة.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>حدّد جزء شغل له هدف واضح.</li><li>اديله اسم يوصف هو بيعمل إيه.</li><li>قرر محتاج أنهي معلومات (<code class="inline-code" dir="ltr">parameters</code>).</li><li>قرر هيرجع إيه (return <code class="inline-code" dir="ltr">type</code>).</li><li>نادي الـ <code class="inline-code" dir="ltr">method</code> في أي مكان محتاج فيه الشغل ده.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">Method</code></strong> — بلوك كود ليه اسم وبيعمل مهمة محددة.</li><li><strong>Call</strong> (invoke) — إنك تشغّل <code class="inline-code" dir="ltr">method</code> باستخدام اسمها.</li><li><strong><code class="inline-code" dir="ltr">Parameter</code></strong> — <code class="inline-code" dir="ltr">variable</code> مكتوب في تعريف الـ <code class="inline-code" dir="ltr">method</code> وبيستقبل قيمة.</li><li><strong><code class="inline-code" dir="ltr">Argument</code></strong> — القيمة الفعلية اللي إنت بتمررها لما بتنادي الـ <code class="inline-code" dir="ltr">method</code>.</li><li><strong>Return <code class="inline-code" dir="ltr">type</code></strong> — نوع القيمة اللي الـ <code class="inline-code" dir="ltr">method</code> بترجعها (<code class="inline-code" dir="ltr">int</code>, <code class="inline-code" dir="ltr">double</code>, <code class="inline-code" dir="ltr">String</code>، إلخ).</li><li><strong><code class="inline-code" dir="ltr">void</code></strong> — معناها إن الـ <code class="inline-code" dir="ltr">method</code> مش بترجع قيمة.</li><li><strong><code class="inline-code" dir="ltr">return</code></strong> — بيرجع قيمة للي نادى الـ <code class="inline-code" dir="ltr">method</code> وبينهيها.</li></ul>
+<p><strong>مثال — <code class="inline-code" dir="ltr">MathUtils.java</code></strong></p>
+<p>احفظه باسم <code class="inline-code" dir="ltr">MathUtils.java</code>.</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">public class MathUtils {
+    public static int add(int a, int b) {
+        int sum = a + b;
+        return sum;
+    }
+
+    public static void printWelcome(String name) {
+        System.out.println(&quot;Welcome, &quot; + name + &quot;!&quot;);
+    }
+
+    public static void main(String[] args) {
+        printWelcome(&quot;Mina&quot;);
+
+        int result = add(4, 6);
+        System.out.println(&quot;Result: &quot; + result);
+        System.out.println(&quot;Result: &quot; + add(10, 5));
+    }
+}</code></pre></div>
+<p><strong>تشغّله إزاي.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac MathUtils.java
+java MathUtils</code></pre></div>
+<p><strong>الـ <code class="inline-code" dir="ltr">output</code> المتوقع.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Welcome, Mina!
+Result: 10
+Result: 15</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">public static int add(int a, int b)</code> — بيعرّف <code class="inline-code" dir="ltr">method</code> اسمها <code class="inline-code" dir="ltr">add</code> تاخد <code class="inline-code" dir="ltr">parameter</code>ين نوعهم <code class="inline-code" dir="ltr">int</code> وترجع <code class="inline-code" dir="ltr">int</code>.</li><li><code class="inline-code" dir="ltr">return sum;</code> — بيرجع القيمة للمكان اللي نادى الـ <code class="inline-code" dir="ltr">method</code>.</li><li><code class="inline-code" dir="ltr">public static void printWelcome(String name)</code> — ما بترجعش حاجة (<code class="inline-code" dir="ltr">void</code>)؛ هي بس بتطبع.</li><li><code class="inline-code" dir="ltr">printWelcome(&quot;Mina&quot;);</code> — بينادي الـ <code class="inline-code" dir="ltr">method</code>. <code class="inline-code" dir="ltr">&quot;Mina&quot;</code> هو الـ <code class="inline-code" dir="ltr">argument</code>.</li><li><code class="inline-code" dir="ltr">int result = add(4, 6);</code> — بينادي <code class="inline-code" dir="ltr">add</code> ويخزن القيمة اللي رجعت.</li><li><code class="inline-code" dir="ltr">add(10, 5)</code> متندهة جوه <code class="inline-code" dir="ltr">println</code> — القيمة المرجعة بتستخدم مباشرة.</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>تنسى تعمل <code class="inline-code" dir="ltr">return</code> لقيمة من <code class="inline-code" dir="ltr">method</code> مش <code class="inline-code" dir="ltr">void</code> → <code class="inline-code" dir="ltr">compile-time</code> <code class="inline-code" dir="ltr">error</code> → اتأكد إن كل مسار بيرجع النوع الموعود.</li><li>تخلط بين <code class="inline-code" dir="ltr">parameters</code> و <code class="inline-code" dir="ltr">arguments</code> → لخبطة في التسمية → الـ <code class="inline-code" dir="ltr">parameters</code> في التعريف؛ والـ <code class="inline-code" dir="ltr">arguments</code> هي القيم الحقيقية اللي بتمررها.</li></ul>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> بيستخدم ده.</strong> كود الـ <code class="inline-code" dir="ltr">service</code> مليان <code class="inline-code" dir="ltr">methods</code> زي <code class="inline-code" dir="ltr">calculateDiscount(order)</code> و <code class="inline-code" dir="ltr">isEmailValid(email)</code> و <code class="inline-code" dir="ltr">buildResponse(user)</code>.</p>
+<h3 id="الدرس-052-scope-و-overloading-ومناداة-methods-من-methods">الدرس 05.2 — Scope و <code class="inline-code" dir="ltr">Overloading</code> ومناداة <code class="inline-code" dir="ltr">Methods</code> من <code class="inline-code" dir="ltr">Methods</code></h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> محتاج تعرف الـ <code class="inline-code" dir="ltr">variables</code> موجودة فين، وإزاي تنظم <code class="inline-code" dir="ltr">methods</code> قريبة من بعض بشكل نضيف.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>الـ <code class="inline-code" dir="ltr">variable</code> اللي بيتعرّف جوه <code class="inline-code" dir="ltr">method</code> بيبقى موجود جوه الـ <code class="inline-code" dir="ltr">method</code> دي بس. ده اسمه <strong>local scope</strong>.</li><li>الـ <code class="inline-code" dir="ltr">variable</code> اللي بيتعرّف جوه block (<code class="inline-code" dir="ltr">{ ... }</code>) بيبقى موجود جوه الـ block دي بس. ده اسمه <strong>block scope</strong>.</li><li><code class="inline-code" dir="ltr">method</code> ممكن تنادي <code class="inline-code" dir="ltr">method</code> تانية. ده بيخلّي كل <code class="inline-code" dir="ltr">method</code> صغيرة.</li><li><strong><code class="inline-code" dir="ltr">Method</code> <code class="inline-code" dir="ltr">overloading</code></strong> معناها إن فيه <code class="inline-code" dir="ltr">method</code>ين بنفس الاسم بس بقوائم <code class="inline-code" dir="ltr">parameters</code> مختلفة.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Scope</strong> — الجزء من الكود اللي الـ <code class="inline-code" dir="ltr">variable</code> يقدر يتستخدم فيه.</li><li><strong>Local <code class="inline-code" dir="ltr">variable</code></strong> — <code class="inline-code" dir="ltr">variable</code> متعرّف جوه <code class="inline-code" dir="ltr">method</code>.</li><li><strong>Block scope</strong> — scope محدود ببلوك <code class="inline-code" dir="ltr">{ ... }</code>.</li><li><strong><code class="inline-code" dir="ltr">Method</code> <code class="inline-code" dir="ltr">overloading</code></strong> — تعريف أكتر من <code class="inline-code" dir="ltr">method</code> بنفس الاسم بس بـ <code class="inline-code" dir="ltr">parameters</code> مختلفة.</li><li><strong>Call stack</strong> (نظرة بسيطة) — الترتيب اللي <code class="inline-code" dir="ltr">Java</code> بتتابع بيه استدعاءات الـ <code class="inline-code" dir="ltr">methods</code> النشطة. لما <code class="inline-code" dir="ltr">method</code> تخلص، التحكم بيرجع للـ <code class="inline-code" dir="ltr">method</code> اللي نادتها.</li></ul>
+<p><strong>مثال — <code class="inline-code" dir="ltr">AreaCalculator.java</code></strong></p>
+<p>احفظه باسم <code class="inline-code" dir="ltr">AreaCalculator.java</code>.</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">public class AreaCalculator {
+    public static double areaOfCircle(double radius) {
+        return 3.14159 * radius * radius;
+    }
+
+    public static int areaOfRectangle(int width, int height) {
+        return width * height;
+    }
+
+    public static double areaOfRectangle(double width, double height) {
+        return width * height;
+    }
+
+    public static void printAreaReport(double radius) {
+        double circleArea = areaOfCircle(radius);
+        System.out.println(&quot;Circle radius: &quot; + radius);
+        System.out.println(&quot;Circle area: &quot; + circleArea);
+    }
+
+    public static void main(String[] args) {
+        printAreaReport(2.0);
+        System.out.println(&quot;Rectangle (int): &quot; + areaOfRectangle(4, 3));
+        System.out.println(&quot;Rectangle (double): &quot; + areaOfRectangle(4.5, 2.0));
+    }
+}</code></pre></div>
+<p><strong>تشغّله إزاي.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac AreaCalculator.java
+java AreaCalculator</code></pre></div>
+<p><strong>الـ <code class="inline-code" dir="ltr">output</code> المتوقع.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Circle radius: 2.0
+Circle area: 12.56636
+Rectangle (int): 12
+Rectangle (double): 9.0</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">areaOfCircle</code> بتاخد <code class="inline-code" dir="ltr">double</code> واحد وترجع <code class="inline-code" dir="ltr">double</code>.</li><li>فيه <code class="inline-code" dir="ltr">method</code>ين اسمهم <code class="inline-code" dir="ltr">areaOfRectangle</code> بس أنواع الـ <code class="inline-code" dir="ltr">parameters</code> مختلفة (<code class="inline-code" dir="ltr">int</code> مقابل <code class="inline-code" dir="ltr">double</code>). <code class="inline-code" dir="ltr">Java</code> بتختار الصح بناءً على الـ <code class="inline-code" dir="ltr">arguments</code>.</li><li><code class="inline-code" dir="ltr">printAreaReport</code> بتنادي <code class="inline-code" dir="ltr">areaOfCircle</code> — يعني <code class="inline-code" dir="ltr">method</code> بتنادي <code class="inline-code" dir="ltr">method</code> تانية.</li><li><code class="inline-code" dir="ltr">circleArea</code> local بالنسبة لـ <code class="inline-code" dir="ltr">printAreaReport</code>؛ ما ينفعش يتستخدم في <code class="inline-code" dir="ltr">main</code>.</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>تحاول تستخدم local <code class="inline-code" dir="ltr">variable</code> بتاع <code class="inline-code" dir="ltr">method</code> جوه <code class="inline-code" dir="ltr">method</code> تانية → <code class="inline-code" dir="ltr">compile-time</code> <code class="inline-code" dir="ltr">error</code> → مرر القيمة كـ <code class="inline-code" dir="ltr">parameter</code> أو ارجعها.</li><li>تعمل <code class="inline-code" dir="ltr">overloading</code> بنفس أنواع <code class="inline-code" dir="ltr">parameters</code> وتغيّر الـ return <code class="inline-code" dir="ltr">type</code> بس → ده مش <code class="inline-code" dir="ltr">overloading</code> صحيح → لازم قوائم الـ <code class="inline-code" dir="ltr">parameters</code> تختلف.</li></ul>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> بيستخدم ده.</strong> <code class="inline-code" dir="ltr">methods</code> صغيرة بتنادي بعض علشان تبني workflow: validate <code class="inline-code" dir="ltr">input</code>، احسب، احفظ، رد.</p>
+<h3 id="الدرس-053-javadoc-وتصميم-الـ-methods-و-refactoring">الدرس 05.3 — Javadoc وتصميم الـ <code class="inline-code" dir="ltr">Methods</code> و Refactoring</h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> الـ <code class="inline-code" dir="ltr">method</code> بتبقى أنفع لما هدفها يكون واضح. أسماء كويسة وحجم صغير بيخلّوا الكود سهل الصيانة.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>ادّي الـ <code class="inline-code" dir="ltr">method</code> اسم يوصف شغلها (الأفعال غالبًا كويسة: <code class="inline-code" dir="ltr">calculate</code>, <code class="inline-code" dir="ltr">print</code>, <code class="inline-code" dir="ltr">isValid</code>).</li><li>خلّي كل <code class="inline-code" dir="ltr">method</code> مركزة على unit of work واحدة.</li><li>لو الـ <code class="inline-code" dir="ltr">method</code> طويلة أو بتعمل حاجات كتير، <strong>extract</strong> جزء منها في <code class="inline-code" dir="ltr">method</code> جديدة.</li><li>استخدم <strong>Javadoc comment</strong> للـ <code class="inline-code" dir="ltr">methods</code> المهمة علشان توصف الهدف والـ <code class="inline-code" dir="ltr">parameters</code> وقيمة الإرجاع.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Refactoring</strong> — تغيير هيكل الكود من غير ما تغيّر هو بيعمل إيه.</li><li><strong>Extract a <code class="inline-code" dir="ltr">method</code></strong> — تنقل جزء من الكود لـ <code class="inline-code" dir="ltr">method</code> لوحده وتناديه.</li><li><strong>Javadoc</strong> — شكل تعليق خاص (<code class="inline-code" dir="ltr">/** ... */</code>) بيستخدم لوصف الـ <code class="inline-code" dir="ltr">methods</code> والـ <code class="inline-code" dir="ltr">classes</code> وغيرها.</li><li><strong>Unit of work</strong> — مسؤولية واضحة واحدة.</li></ul>
+<p><strong>مثال — <code class="inline-code" dir="ltr">GreetingUtils.java</code></strong></p>
+<p>احفظه باسم <code class="inline-code" dir="ltr">GreetingUtils.java</code>.</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">public class GreetingUtils {
+    /**
+     * Builds a friendly greeting for the given name.
+     *
+     * @param name the person's name
+     * @return a greeting message
+     */
+    public static String greet(String name) {
+        return &quot;Hello, &quot; + name + &quot;!&quot;;
+    }
+
+    public static boolean isEven(int number) {
+        return number % 2 == 0;
+    }
+
+    public static void main(String[] args) {
+        String message = greet(&quot;Sam&quot;);
+        System.out.println(message);
+        System.out.println(&quot;Is 10 even? &quot; + isEven(10));
+        System.out.println(&quot;Is 7 even? &quot; + isEven(7));
+    }
+}</code></pre></div>
+<p><strong>تشغّله إزاي.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac GreetingUtils.java
+java GreetingUtils</code></pre></div>
+<p><strong>الـ <code class="inline-code" dir="ltr">output</code> المتوقع.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Hello, Sam!
+Is 10 even? true
+Is 7 even? false</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">/** ... */</code> — ده Javadoc comment. بيوصف الـ <code class="inline-code" dir="ltr">method</code> بتعمل إيه.</li><li><code class="inline-code" dir="ltr">@param name ...</code> — بيوصف الـ <code class="inline-code" dir="ltr">parameter</code>.</li><li><code class="inline-code" dir="ltr">@return ...</code> — بيوصف القيمة المرجعة.</li><li><code class="inline-code" dir="ltr">return &quot;Hello, &quot; + name + &quot;!&quot;;</code> — بيبني الرسالة ويرجعها.</li><li><code class="inline-code" dir="ltr">return number % 2 == 0;</code> — بيرجع <code class="inline-code" dir="ltr">true</code> لما الباقي يبقى 0 (يعني رقم زوجي).</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>تعمل <code class="inline-code" dir="ltr">methods</code> بأسماء زي <code class="inline-code" dir="ltr">doStuff</code> أو <code class="inline-code" dir="ltr">method1</code> → صعب تفهمها بعدين → استخدم أسماء وصفية.</li><li>تخلي <code class="inline-code" dir="ltr">method</code> واحدة تعمل <code class="inline-code" dir="ltr">input</code> وحساب وطباعة وvalidation مرة واحدة → صعبة في إعادة الاستخدام والاختبار → قسمها لـ <code class="inline-code" dir="ltr">methods</code> أصغر.</li></ul>
+<p><strong>تشبيه من الحياة.</strong> في المطبخ، شخص واحد ممكن يجهز ويطبخ ويقدّم. بس نظام المحطات الواضح أحسن: كل محطة ليها شغلانة واحدة. الـ <code class="inline-code" dir="ltr">methods</code> زي المحطات.</p>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> بيستخدم ده.</strong> الـ refactoring بيحافظ على صحة الكود كل ما features تزيد. وأسماء الـ <code class="inline-code" dir="ltr">methods</code> الواضحة كمان بتشتغل كنوع من documentation.</p>
+<h2 id="شرح-بصري">شرح بصري</h2>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Method call stack (simple view)
+
+main() starts
+  |
+  +--&gt; calls printAreaReport(2.0)
+          |
+          +--&gt; calls areaOfCircle(2.0)
+          |        returns 12.56636
+          |
+          prints report
+          returns to main()
+  |
+main() continues</code></pre></div>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">A method as a small machine
+
+        arguments
+           |
+           v
+    +-------------+
+    |   method    |
+    |  (does job) |
+    +-------------+
+           |
+           v
+       return value
+     (or nothing: void)</code></pre></div>
+<p>رسمة الـ stack بتوضح إن <code class="inline-code" dir="ltr">Java</code> فاكرة ترجع فين بعد ما الـ <code class="inline-code" dir="ltr">method</code> تخلص. وصورة "الماكينة الصغيرة" بتوضح الفكرة الأساسية: <code class="inline-code" dir="ltr">input</code> يدخل، شغل يحصل، نتيجة تخرج.</p>
+<h2 id="lab-عملي-اعمل-refactor-لـ-main-طويلة">Lab عملي — اعمل Refactor لـ <code class="inline-code" dir="ltr">main</code> طويلة</h2>
+<p><strong>الهدف.</strong> تاخد برنامج مبني على <code class="inline-code" dir="ltr">loops</code> وتنظمه في <code class="inline-code" dir="ltr">methods</code>.</p>
+<p><strong>المتطلبات.</strong></p>
+<ul><li>ابدأ من مشكلة <code class="inline-code" dir="ltr">min/max/average</code> شبه فصل 04 (أو اكتب واحدة صغيرة).</li><li>اعمل على الأقل تلات <code class="inline-code" dir="ltr">methods</code> غير <code class="inline-code" dir="ltr">main</code> (مثلًا: قراءة العدد، قراءة الأرقام وحساب النتائج، طباعة النتائج — أو أي تقسيم منطقي).</li><li>خلّي <code class="inline-code" dir="ltr">main</code> قصيرة ومقروءة.</li><li>سلوك البرنامج لازم يفضل زي ما هو.</li></ul>
+<p><strong>الخطوات.</strong></p>
+<ol><li>اعمل <code class="inline-code" dir="ltr">NumberStats.java</code>.</li><li>الأول اكتب نسخة شغالة جوه <code class="inline-code" dir="ltr">main</code> (أو استخدم منطق فصل 04).</li><li>حدّد أجزاء الشغل: <code class="inline-code" dir="ltr">input</code>، calculation، <code class="inline-code" dir="ltr">output</code>.</li><li>اعمل extract لـ <code class="inline-code" dir="ltr">method</code> واحدة في كل مرة. بعد كل استخراج، اعمل <code class="inline-code" dir="ltr">compile</code> وشغّل.</li><li>اتأكد إن scope الـ <code class="inline-code" dir="ltr">variables</code> لسه شغال (مرر القيم كـ <code class="inline-code" dir="ltr">parameters</code>، وارجع القيم لما تحتاج).</li><li>اختبر بحالة عادية وعدد غير صحيح.</li></ol>
+<p><strong>إزاي تشغّل وتتأكد.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac NumberStats.java
+java NumberStats</code></pre></div>
+<p><strong>السلوك أو النتيجة المتوقعة.</strong> نفس السلوك قبل الـ refactoring. مثال:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">How many numbers? 3
+Enter number 1: 5
+Enter number 2: 2
+Enter number 3: 9
+Min: 2
+Max: 9
+Average: 5.333333333333333</code></pre></div>
+<p><strong>Hints.</strong></p>
+<details class="content-details"><summary>Hint 1</summary><div class="details-body"><p>لو <code class="inline-code" dir="ltr">method</code> محتاجة قيمة من <code class="inline-code" dir="ltr">main</code>، مررها كـ <code class="inline-code" dir="ltr">parameter</code>. ولو <code class="inline-code" dir="ltr">main</code> محتاجة قيمة من <code class="inline-code" dir="ltr">method</code>، ارجعها.</p></div></details>
+<details class="content-details"><summary>Hint 2</summary><div class="details-body"><p>ممكن تخلّيها بسيطة: <code class="inline-code" dir="ltr">method</code> واحدة ممكن تطبع الملخص حتى لو ما بتحسبش حاجة. مش لازم كل <code class="inline-code" dir="ltr">method</code> ترجع قيمة.</p></div></details>
+<details class="content-details"><summary>Hint 3</summary><div class="details-body"><p>لو نقل الكود بوّظ الوصول للـ <code class="inline-code" dir="ltr">variables</code>، دي مشكلة scope. شوف الـ <code class="inline-code" dir="ltr">variable</code> اتعرّف فين.</p></div></details>
+<h2 id="تمارين">تمارين</h2>
+<p>جرّب دول قبل ما تبص على أي إجابات. الحلول مش متضمنة في الفصل ده (شوف <a href="../exercises/exercise-solutions-policy.html">undefined</a>).</p>
+<h3 id="سهل-نادي-method">سهل — نادي <code class="inline-code" dir="ltr">method</code></h3>
+<p>اكتب <code class="inline-code" dir="ltr">method</code> اسمها <code class="inline-code" dir="ltr">sayHello</code> تاخد اسم وتطبع <code class="inline-code" dir="ltr">Hello, &lt;name&gt;!</code>. ناديها تلات مرات من <code class="inline-code" dir="ltr">main</code> بأسماء مختلفة.</p>
+<p><strong>السلوك المتوقع.</strong> تتطبع تلات سطور تحية، واحد لكل اسم.</p>
+<h3 id="متوسط-اكتب-method-بتاعتك">متوسط — اكتب <code class="inline-code" dir="ltr">method</code> بتاعتك</h3>
+<p>اكتب <code class="inline-code" dir="ltr">method</code> <code class="inline-code" dir="ltr">int square(int n)</code> ترجع مربع الرقم. في <code class="inline-code" dir="ltr">main</code> اطبع مربع 4 و 7 و 10.</p>
+<p><strong>السلوك المتوقع.</strong> الـ <code class="inline-code" dir="ltr">output</code> يطلع <code class="inline-code" dir="ltr">16</code> و <code class="inline-code" dir="ltr">49</code> و <code class="inline-code" dir="ltr">100</code>.</p>
+<h3 id="تحدي-اعمل-refactor-لآلة-حاسبة">تحدي — اعمل Refactor لآلة حاسبة</h3>
+<p>خد برنامج <code class="inline-code" dir="ltr">main</code> طويل بيقرأ رقمين ويطبع المجموع والفرق وحاصل الضرب وناتج القسمة. اعمله refactor لـ <code class="inline-code" dir="ltr">methods</code> زي <code class="inline-code" dir="ltr">add</code> و <code class="inline-code" dir="ltr">subtract</code> و <code class="inline-code" dir="ltr">multiply</code> و <code class="inline-code" dir="ltr">divide</code>. وتعامل مع القسمة على صفر بأمان.</p>
+<p><strong>السلوك المتوقع.</strong> البرنامج بعد الـ refactoring يطلع نفس النتائج و <code class="inline-code" dir="ltr">main</code> تبقى أقصر وأسهل في القراءة.</p>
+<h3 id="مراجعة-loops-من-فصل-04">مراجعة — <code class="inline-code" dir="ltr">loops</code> من فصل 04</h3>
+<p>اكتب <code class="inline-code" dir="ltr">method</code> <code class="inline-code" dir="ltr">int sumTo(int n)</code> ترجع مجموع الأرقام من 1 لـ <code class="inline-code" dir="ltr">n</code> باستخدام <code class="inline-code" dir="ltr">loop</code>. اختبرها بـ <code class="inline-code" dir="ltr">n = 5</code> و <code class="inline-code" dir="ltr">n = 10</code>.</p>
+<p><strong>السلوك المتوقع.</strong> ترجع <code class="inline-code" dir="ltr">15</code> لـ 5 و <code class="inline-code" dir="ltr">55</code> لـ 10.</p>
+<h2 id="اختبار-سريع">اختبار سريع</h2>
+<p>حاول تجاوب على كل الأسئلة قبل ما تفتح الإجابات.</p>
+<ol><li>إيه الفرق بين <code class="inline-code" dir="ltr">parameter</code> و <code class="inline-code" dir="ltr">argument</code>؟</li><li><code class="inline-code" dir="ltr">void</code> معناها إيه؟</li><li>توقّع الـ <code class="inline-code" dir="ltr">output</code>:</li></ol>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">public class Test {
+    public static int doubleIt(int x) {
+        return x * 2;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(doubleIt(6));
+    }
+}</code></pre></div>
+<ol><li>دور على الـ bug:</li></ol>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">public static int add(int a, int b) {
+    int sum = a + b;
+}</code></pre></div>
+<ol><li>ليه local <code class="inline-code" dir="ltr">variable</code> متعرّف جوه <code class="inline-code" dir="ltr">method</code> ما ينفعش يتستخدم في <code class="inline-code" dir="ltr">method</code> تانية؟</li><li>يعني إيه <code class="inline-code" dir="ltr">method</code> <code class="inline-code" dir="ltr">overloading</code>؟</li><li>إمتى تعمل extract <code class="inline-code" dir="ltr">method</code>؟</li></ol>
+<details class="content-details"><summary>الإجابات</summary><div class="details-body"><ol><li>الـ <code class="inline-code" dir="ltr">parameter</code> هو المتغير في تعريف الـ <code class="inline-code" dir="ltr">method</code>. الـ <code class="inline-code" dir="ltr">argument</code> هو القيمة الفعلية اللي بتتبعت لما تنادي الـ <code class="inline-code" dir="ltr">method</code>.</li><li><code class="inline-code" dir="ltr">void</code> معناها إن الـ <code class="inline-code" dir="ltr">method</code> ما بترجعش قيمة.</li><li>هيطبع <code class="inline-code" dir="ltr">12</code>.</li><li>الـ <code class="inline-code" dir="ltr">method</code> واعدة ترجع <code class="inline-code" dir="ltr">int</code> بس مفيش <code class="inline-code" dir="ltr">return</code> statement. ضيف <code class="inline-code" dir="ltr">return sum;</code>.</li><li>بسبب الـ scope: الـ local <code class="inline-code" dir="ltr">variables</code> بتعيش بس جوه الـ <code class="inline-code" dir="ltr">method/block</code> اللي اتعرفت فيها.</li><li><code class="inline-code" dir="ltr">method</code> <code class="inline-code" dir="ltr">overloading</code> معناها إن فيه أكتر من <code class="inline-code" dir="ltr">method</code> بنفس الاسم بس بقوائم <code class="inline-code" dir="ltr">parameters</code> مختلفة.</li><li>لما جزء من الكود له هدف واضح، أو متكرر، أو بيخلّي <code class="inline-code" dir="ltr">method</code> طويلة أو صعبة القراءة.</li></ol></div></details>
+<h2 id="ملخص-الفصل">ملخص الفصل</h2>
+<ul><li>الـ <code class="inline-code" dir="ltr">methods</code> بتدي أسماء لقطع شغل قابلة لإعادة الاستخدام.</li><li>الـ <code class="inline-code" dir="ltr">parameters</code> بتستقبل <code class="inline-code" dir="ltr">input</code>؛ والـ return <code class="inline-code" dir="ltr">values</code> بترجع النتائج.</li><li><code class="inline-code" dir="ltr">void</code> <code class="inline-code" dir="ltr">methods</code> بتعمل شغل من غير ما ترجع قيمة.</li><li>الـ <code class="inline-code" dir="ltr">variables</code> ليها scope؛ والـ local <code class="inline-code" dir="ltr">variables</code> بتعيش جوه الـ <code class="inline-code" dir="ltr">method</code> أو الـ block بتاعتها.</li><li><code class="inline-code" dir="ltr">method</code> <code class="inline-code" dir="ltr">overloading</code> والـ <code class="inline-code" dir="ltr">methods</code> الصغيرة المركزة بتحسن تنظيم الكود.</li></ul>
+<h2 id="checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</h2>
+<ul><li>[ ] أقدر أعرّف وأنادي <code class="inline-code" dir="ltr">method</code> بـ <code class="inline-code" dir="ltr">parameters</code> و return <code class="inline-code" dir="ltr">value</code>.</li><li>[ ] أقدر أشرح الفرق بين <code class="inline-code" dir="ltr">parameter</code> و <code class="inline-code" dir="ltr">argument</code>.</li><li>[ ] أقدر أختار بين <code class="inline-code" dir="ltr">void</code> <code class="inline-code" dir="ltr">method</code> و <code class="inline-code" dir="ltr">method</code> بترجع قيمة.</li><li>[ ] أقدر أشرح local scope بكلامي.</li><li>[ ] أقدر أستخدم <code class="inline-code" dir="ltr">method</code> <code class="inline-code" dir="ltr">overloading</code> في حالة بسيطة.</li><li>[ ] أقدر أعمل refactor لـ <code class="inline-code" dir="ltr">main</code> طويلة لـ <code class="inline-code" dir="ltr">methods</code> أصغر من غير ما أغيّر السلوك.</li></ul>
+<h2 id="الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</h2>
+<p>دلوقتي وإنت عارف تنظم المنطق في <code class="inline-code" dir="ltr">methods</code>، بقى جاهز تشتغل مع مجموعات قيم. في <a href="06-arrays-strings-and-basic-data-structures.html">فصل 06 — undefined و undefined وهياكل البيانات الأساسية</a> هتخزن قيم كتير مع بعض وتتعلم طرق شائعة للبحث والترتيب ومعالجة النص.</p>
+<h2 id="مصادر-إضافية">مصادر إضافية</h2>
+<ul><li><a href="https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html" target="_blank" rel="noopener">The undefined Tutorials: Defining undefined</a> — دليل Oracle الرسمي للـ <code class="inline-code" dir="ltr">methods</code>.</li><li><a href="https://docs.oracle.com/javase/tutorial/java/javaOO/returnvalue.html" target="_blank" rel="noopener">The undefined Tutorials: Returning a undefined from a undefined</a> — شرح Oracle الرسمي لقيم الإرجاع.</li><li><a href="https://dev.java/learn/" target="_blank" rel="noopener">undefined: Learn undefined</a> — بوابة Oracle الرسمية لتعلم <code class="inline-code" dir="ltr">Java</code>.</li></ul>
+<hr>
+<h2 id="التنقل">التنقل</h2>
+<ul><li><a href="04-control-flow-and-problem-solving.html">← السابق: فصل 04 — Control Flow وحل المشكلات</a></li><li><a href="../index.html">صفحة الكورس الرئيسية</a></li><li><a href="06-arrays-strings-and-basic-data-structures.html">التالي: فصل 06 — undefined و undefined وهياكل البيانات الأساسية</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="04-control-flow-and-problem-solving.html"><span class="pager-label">السابق</span><span class="pager-title">04 — Control Flow وحل المشكلات</span></a>
+            <a class="pager-link next" href="06-arrays-strings-and-basic-data-structures.html"><span class="pager-label">التالي</span><span class="pager-title">06 — Arrays وStrings وData Structures الأساسية</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</a>
+<a class="toc-link toc-l2" href="#أهداف-التعلم">أهداف التعلم</a>
+<a class="toc-link toc-l2" href="#الدروس">الدروس</a>
+<a class="toc-link toc-l3" href="#الدرس-051-ليه-الـ-methods-موجودة-وإزاي-تكتب-واحدة">الدرس 05.1 — ليه الـ Methods موجودة وإزاي تكتب واحدة</a>
+<a class="toc-link toc-l3" href="#الدرس-052-scope-و-overloading-ومناداة-methods-من-methods">الدرس 05.2 — Scope و Overloading ومناداة Methods من Methods</a>
+<a class="toc-link toc-l3" href="#الدرس-053-javadoc-وتصميم-الـ-methods-و-refactoring">الدرس 05.3 — Javadoc وتصميم الـ Methods و Refactoring</a>
+<a class="toc-link toc-l2" href="#شرح-بصري">شرح بصري</a>
+<a class="toc-link toc-l2" href="#lab-عملي-اعمل-refactor-لـ-main-طويلة">Lab عملي — اعمل Refactor لـ main طويلة</a>
+<a class="toc-link toc-l2" href="#تمارين">تمارين</a>
+<a class="toc-link toc-l3" href="#سهل-نادي-method">سهل — نادي method</a>
+<a class="toc-link toc-l3" href="#متوسط-اكتب-method-بتاعتك">متوسط — اكتب method بتاعتك</a>
+<a class="toc-link toc-l3" href="#تحدي-اعمل-refactor-لآلة-حاسبة">تحدي — اعمل Refactor لآلة حاسبة</a>
+<a class="toc-link toc-l3" href="#مراجعة-loops-من-فصل-04">مراجعة — loops من فصل 04</a>
+<a class="toc-link toc-l2" href="#اختبار-سريع">اختبار سريع</a>
+<a class="toc-link toc-l2" href="#ملخص-الفصل">ملخص الفصل</a>
+<a class="toc-link toc-l2" href="#checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</a>
+<a class="toc-link toc-l2" href="#الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</a>
+<a class="toc-link toc-l2" href="#مصادر-إضافية">مصادر إضافية</a>
+<a class="toc-link toc-l2" href="#التنقل">التنقل</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

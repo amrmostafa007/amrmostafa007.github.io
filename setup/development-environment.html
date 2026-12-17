@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>إعداد بيئة التطوير — Java Backend From Zero</title>
+  <meta name="description" content="إعداد بيئة التطوير - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item active" href="development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../chapters/00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="../chapters/01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="../chapters/02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="../chapters/03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="../chapters/04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="../chapters/05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="../chapters/06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="../chapters/07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="../chapters/08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="../chapters/09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="../chapters/10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="../chapters/11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="../chapters/12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="../chapters/13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="../chapters/14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="../chapters/15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="../chapters/16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="../chapters/17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="../chapters/18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="../chapters/19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="../chapters/20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="../chapters/21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="../chapters/22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="../chapters/23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="../chapters/24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="../chapters/25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="../chapters/26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="../chapters/27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="../chapters/28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="../chapters/29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="../chapters/30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="../chapters/31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="../chapters/32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="../chapters/33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="../projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="../projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="../projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="../projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="../exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">إعداد بيئة التطوير</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="setup/development-environment.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>الإعداد</span>
+          </div>
+          <h1 id="إعداد-بيئة-التطوير-development-environment-setup">إعداد بيئة التطوير (<code class="inline-code" dir="ltr">Development</code> <code class="inline-code" dir="ltr">Environment</code> Setup)</h1>
+<p>الدليل ده هيساعدك تثبّت الأدوات اللي محتاجها للكورس وتتأكد إنها شغالة. خدها أداة أداة. مش لازم تثبّت كل حاجة قبل فصل 02.</p>
+<blockquote><p><strong>ملحوظة عن الإصدارات (ديسمبر 2026).</strong> الكورس ده بيرشح <strong><code class="inline-code" dir="ltr">Java</code> 25 (<code class="inline-code" dir="ltr">LTS</code>)</strong> كـ <code class="inline-code" dir="ltr">JDK</code> أساسي، ومعاه <strong><code class="inline-code" dir="ltr">Java</code> 21 (<code class="inline-code" dir="ltr">LTS</code>)</strong> كبديل مستخدم على نطاق واسع. هنستخدم <strong><code class="inline-code" dir="ltr">Maven</code></strong> و<strong><code class="inline-code" dir="ltr">PostgreSQL</code></strong> (إصدار stable حالي، مثلاً 18)، وبعدها في الكورس هنستخدم <strong><code class="inline-code" dir="ltr">Spring Boot</code> 4.2.x</strong>. إصدارات البرامج بتتغير — دايمًا اتأكد من الإصدار stable الحالي على الموقع الرسمي قبل ما تنزّل.</p></blockquote>
+<h2 id="يعني-إيه-تثبيت-وpath">يعني إيه "تثبيت" و<code class="inline-code" dir="ltr">PATH</code>؟</h2>
+<p>لما <strong>تثبّت</strong> برنامج، أنت basically بتنزل ملفاته على جهازك عشان الكمبيوتر يقدر يشغّله.</p>
+<p>ولما تكتب command زي <code class="inline-code" dir="ltr">java -version</code> في الـ <code class="inline-code" dir="ltr">terminal</code>، نظام التشغيل لازم يلاقي برنامج <code class="inline-code" dir="ltr">java</code>. هو بيدوّر في قائمة فولدرات اسمها <strong><code class="inline-code" dir="ltr">PATH</code></strong>.</p>
+<ul><li><strong><code class="inline-code" dir="ltr">PATH</code></strong> دي قائمة أماكن فولدرات نظامك بيدوّر فيها لما تكتب command.</li><li>لو أداة متثبتة بس الـ <code class="inline-code" dir="ltr">terminal</code> بيقول "command not found" (أو "is not recognized")، فالسبب المعتاد إن فولدر الأداة مش موجود في الـ <code class="inline-code" dir="ltr">PATH</code>.</li><li>إنك تصلّح الـ <code class="inline-code" dir="ltr">PATH</code> معناها إنك بتقول لنظامك: "برنامج <code class="inline-code" dir="ltr">java</code> عايش في الفولدر ده — دوّر هناك."</li></ul>
+<p>مش لازم تحفظ الكلام ده دلوقتي. بس افتكر: <strong>متثبت</strong> مش دايمًا معناها <strong>متاح في الـ <code class="inline-code" dir="ltr">terminal</code></strong>. أوامر التحقق اللي تحت هتقولك الحقيقة.</p>
+<h2 id="الأدوات">الأدوات</h2>
+<div class="table-wrap"><table><thead><tr><th>الأداة</th><th>أثبّتها إمتى؟</th><th>ليه</th></tr></thead><tbody><tr><td><code class="inline-code" dir="ltr">JDK</code> (<code class="inline-code" dir="ltr">Java</code> 25 <code class="inline-code" dir="ltr">LTS</code>)</td><td>آه، قبل فصل 02</td><td>محتاجه عشان تعمل <code class="inline-code" dir="ltr">compile</code> وتشغّل <code class="inline-code" dir="ltr">Java</code></td></tr><tr><td><code class="inline-code" dir="ltr">IntelliJ IDEA</code> Community أو <code class="inline-code" dir="ltr">VS Code</code></td><td>آه، قبل فصل 02</td><td>محتاج مكان تكتب وتشغّل فيه الكود</td></tr><tr><td><code class="inline-code" dir="ltr">Git</code></td><td>قبل فصل 10 (بدري عادي)</td><td>version control لكودك</td></tr><tr><td><code class="inline-code" dir="ltr">Maven</code></td><td>قبل فصل 16</td><td>بيبني مشاريع <code class="inline-code" dir="ltr">Java</code> ويدير <code class="inline-code" dir="ltr">libraries</code></td></tr><tr><td><code class="inline-code" dir="ltr">PostgreSQL</code></td><td>قبل فصل 13</td><td>قاعدة بيانات الكورس</td></tr><tr><td><code class="inline-code" dir="ltr">Docker</code></td><td>قبل فصل 26 (اختياري بدري)</td><td>بيشغّل <code class="inline-code" dir="ltr">databases/apps</code> جوه <code class="inline-code" dir="ltr">containers</code></td></tr><tr><td><code class="inline-code" dir="ltr">Postman</code> أو <code class="inline-code" dir="ltr">VS Code</code> <code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">Client</code></td><td>قبل فصل 12</td><td>بيبعت <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">requests</code> لـ <code class="inline-code" dir="ltr">APIs</code></td></tr></tbody></table></div>
+<hr>
+<h2 id="1-jdk-java-development-kit">1. <code class="inline-code" dir="ltr">JDK</code> (<code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">Development</code> Kit)</h2>
+<h3 id="هو-إيه">هو إيه</h3>
+<p>الـ <strong><code class="inline-code" dir="ltr">JDK</code></strong> (<code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">Development</code> Kit) هو مجموعة الأدوات اللي محتاجها عشان <em>تكتب</em> و<em>تعمل <code class="inline-code" dir="ltr">compile</code></em> و<em>تشغّل</em> برامج <code class="inline-code" dir="ltr">Java</code>. جواه <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">compiler</code> (<code class="inline-code" dir="ltr">javac</code>) والـ <code class="inline-code" dir="ltr">Java</code> launcher (<code class="inline-code" dir="ltr">java</code>) وأدوات تانية للمطورين.</p>
+<h3 id="jdk-مقابل-jre-مقابل-jvm-بشكل-سريع"><code class="inline-code" dir="ltr">JDK</code> مقابل <code class="inline-code" dir="ltr">JRE</code> مقابل <code class="inline-code" dir="ltr">JVM</code> (بشكل سريع)</h3>
+<p>هتقابل التلات أسماء دول كتير. <a href="../chapters/02-your-first-steps-with-programming.html">فصل 02</a> بيشرحهم بالتفصيل؛ هنا النسخة السريعة:</p>
+<div class="table-wrap"><table><thead><tr><th>المصطلح</th><th>معناه</th><th>شرح بسيط</th></tr></thead><tbody><tr><td><strong><code class="inline-code" dir="ltr">JVM</code></strong></td><td><code class="inline-code" dir="ltr">Java</code> Virtual Machine</td><td>البرنامج اللي بيشغّل <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">bytecode</code>. اعتبره "الموتور" اللي بينفذ برامج <code class="inline-code" dir="ltr">Java</code>.</td></tr><tr><td><strong><code class="inline-code" dir="ltr">JRE</code></strong></td><td><code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">Runtime</code> <code class="inline-code" dir="ltr">Environment</code></td><td>الـ <code class="inline-code" dir="ltr">JVM</code> ومعاه المكتبات القياسية اللي محتاجة عشان <em>تشغّل</em> برامج <code class="inline-code" dir="ltr">Java</code>. يكفي للتشغيل، بس مش كفاية للتطوير.</td></tr><tr><td><strong><code class="inline-code" dir="ltr">JDK</code></strong></td><td><code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">Development</code> Kit</td><td>الـ <code class="inline-code" dir="ltr">JRE</code> ومعاه أدوات التطوير زي الـ <code class="inline-code" dir="ltr">compiler</code> (<code class="inline-code" dir="ltr">javac</code>). ده اللي بتثبّته كمطور.</td></tr></tbody></table></div>
+<p><strong>قاعدة سهلة:</strong> لو هتكتب <code class="inline-code" dir="ltr">Java</code>، ثبّت الـ <strong><code class="inline-code" dir="ltr">JDK</code></strong>.</p>
+<h3 id="أنهي-إصدار">أنهي إصدار؟</h3>
+<ul><li><strong>المقترح:</strong> <strong><code class="inline-code" dir="ltr">Java</code> 25 (<code class="inline-code" dir="ltr">LTS</code>)</strong>. كلمة "<code class="inline-code" dir="ltr">LTS</code>" معناها <code class="inline-code" dir="ltr">Long-Term</code> Support — يعني بياخد تحديثات لسنين واختيار آمن للتعلم والشغل الحقيقي.</li><li><strong>بديل مستخدم كتير:</strong> <strong><code class="inline-code" dir="ltr">Java</code> 21 (<code class="inline-code" dir="ltr">LTS</code>)</strong>. شركات كتير لسه بتستخدمه.</li><li><strong>ملحوظة:</strong> <code class="inline-code" dir="ltr">Spring Boot</code> 4.2.x (اللي هنستخدمه بعدين في الكورس) محتاج <strong><code class="inline-code" dir="ltr">Java</code> 17 أو أحدث</strong>. <code class="inline-code" dir="ltr">Java</code> 25 و<code class="inline-code" dir="ltr">Java</code> 21 الاتنين ينفعوا.</li></ul>
+<p>ما تثبّتش <code class="inline-code" dir="ltr">JDK</code> قديم جدًا "عشان tutorial قال كده" إلا لو عندك سبب محدد. لو محتار، اختار أحدث <code class="inline-code" dir="ltr">LTS</code>.</p>
+<h3 id="تجيبه-منين-مصادر-رسمية-بس">تجيبه منين (مصادر رسمية بس)</h3>
+<p>استخدم واحد من المصادر الرسمية دي:</p>
+<ul><li><strong>Oracle <code class="inline-code" dir="ltr">JDK</code>:</strong> <a href="https://www.oracle.com/java/technologies/downloads/" target="_blank" rel="noopener">https://www.oracle.com/java/technologies/downloads/</a></li><li><strong>Adoptium Eclipse Temurin (نسخة مفتوحة المصدر مشهورة):</strong> <a href="https://adoptium.net/" target="_blank" rel="noopener">https://adoptium.net/</a></li><li><strong>OpenJDK (المصدر/المرجع):</strong> <a href="https://openjdk.org/" target="_blank" rel="noopener">https://openjdk.org/</a></li></ul>
+<p>اختار واحد. للمبتدئين، Adoptium Temurin أو installer بتاع Oracle الاتنين سهلين.</p>
+<h3 id="ملاحظات-التثبيت">ملاحظات التثبيت</h3>
+<h4 id="windows"><code class="inline-code" dir="ltr">Windows</code></h4>
+<ol><li>نزّل <code class="inline-code" dir="ltr">Windows</code> installer (<code class="inline-code" dir="ltr">.msi</code> أو <code class="inline-code" dir="ltr">.exe</code>) لـ <code class="inline-code" dir="ltr">Java</code> 25 (<code class="inline-code" dir="ltr">LTS</code>) من مصدر رسمي.</li><li>شغّل الـ installer. لو عرض عليك "Add to <code class="inline-code" dir="ltr">PATH</code>" أو "<code class="inline-code" dir="ltr">Set</code> JAVA_HOME"، سيب الاختيار ده مفعّل.</li><li>اقفل الـ <code class="inline-code" dir="ltr">terminal</code> وافتحه تاني (الـ <code class="inline-code" dir="ltr">terminal</code> بيقرأ الـ <code class="inline-code" dir="ltr">PATH</code> لما يفتح).</li><li>اعمل تحقق بالأوامر اللي تحت.</li></ol>
+<p>لو <code class="inline-code" dir="ltr">java</code> مش لاقيه بعد التثبيت، يبقى محتاج تضيف فولدر <code class="inline-code" dir="ltr">bin</code> بتاع الـ <code class="inline-code" dir="ltr">JDK</code> للـ <code class="inline-code" dir="ltr">PATH</code> يدويًا. فولدر <code class="inline-code" dir="ltr">bin</code> عادة بيكون جوه مسار زي <code class="inline-code" dir="ltr">C:\Program Files\Java\jdk-25\bin</code> (الاسم بالظبط بيختلف حسب الإصدار). من <code class="inline-code" dir="ltr">Windows</code> Settings دوّر على "<code class="inline-code" dir="ltr">Environment</code> <code class="inline-code" dir="ltr">Variables</code>" ← عدّل متغير <code class="inline-code" dir="ltr">Path</code> تحت حساب المستخدم ← ضيف فولدر <code class="inline-code" dir="ltr">bin</code>.</p>
+<h4 id="macos"><code class="inline-code" dir="ltr">macOS</code></h4>
+<ol><li>نزّل <code class="inline-code" dir="ltr">macOS</code> installer (<code class="inline-code" dir="ltr">.pkg</code> أو <code class="inline-code" dir="ltr">.dmg</code>) المناسب لنوع جهازك (Apple Silicon / <code class="inline-code" dir="ltr">aarch64</code> أو Intel / <code class="inline-code" dir="ltr">x64</code>) من مصدر رسمي.</li><li>شغّل الـ installer.</li><li>افتح <code class="inline-code" dir="ltr">Terminal</code> (Applications ← Utilities ← <code class="inline-code" dir="ltr">Terminal</code>) واعمل تحقق.</li><li>لو محتاج، اضبط <code class="inline-code" dir="ltr">JAVA_HOME</code> في shell <code class="inline-code" dir="ltr">profile</code> بتاعك (<code class="inline-code" dir="ltr">~/.zshrc</code> على <code class="inline-code" dir="ltr">macOS</code> الحديثة). الـ installer أو موقع Adoptium بيدي السطر المناسب لإصدارك.</li></ol>
+<h4 id="linux"><code class="inline-code" dir="ltr">Linux</code></h4>
+<ol><li>استخدم <code class="inline-code" dir="ltr">package</code> manager بتاع التوزيعة أو نزّل tarball من مصدر رسمي.</li><li>على أنظمة <code class="inline-code" dir="ltr">Debian/Ubuntu</code>، طريقة شائعة إنك تثبّت حزمة Temurin باتباع التعليمات على <a href="https://adoptium.net/" target="_blank" rel="noopener">https://adoptium.net/</a>.</li><li>اتأكد إن <code class="inline-code" dir="ltr">java</code> و<code class="inline-code" dir="ltr">javac</code> بيشاوروا على الإصدار اللي ثبّته (<code class="inline-code" dir="ltr">Linux</code> ممكن يبقى فيه أكتر من <code class="inline-code" dir="ltr">Java</code> version).</li><li>اعمل تحقق بالأوامر اللي تحت.</li></ol>
+<h3 id="تحقق">تحقق</h3>
+<p>شغّل الأوامر دي في <code class="inline-code" dir="ltr">terminal</code>:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">java -version</code></pre></div>
+<p>شكل ناتج متوقع (رقم الإصدار عندك ممكن يختلف):</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">openjdk version &quot;25.0.1&quot; 2025-10-21 LTS
+OpenJDK Runtime Environment Temurin-25.0.1+8 (build 25.0.1+8-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.1+8 (build 25.0.1+8-LTS, mixed mode, sharing)</code></pre></div>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac -version</code></pre></div>
+<p>ناتج متوقع:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">javac 25.0.1</code></pre></div>
+<p><strong>المهم:</strong> الأمرين يشتغلوا، والـ major version هو اللي انت قصدته (25، أو 21 لو اخترت البديل). رقم الـ patch هيختلف.</p>
+<hr>
+<h2 id="2-intellij-idea-community-edition-أو-vs-code">2. <code class="inline-code" dir="ltr">IntelliJ IDEA</code> Community Edition أو <code class="inline-code" dir="ltr">VS Code</code></h2>
+<h3 id="هو-إيه">هو إيه</h3>
+<p>الـ <strong><code class="inline-code" dir="ltr">IDE</code></strong> (Integrated <code class="inline-code" dir="ltr">Development</code> <code class="inline-code" dir="ltr">Environment</code>) هو برنامج بيساعدك تكتب كود. هو بيجمع text editor مع أدوات للتشغيل والـ debugging والتنقل في الكود. تقدر تكتب <code class="inline-code" dir="ltr">Java</code> في محرر نصوص عادي، بس الـ <code class="inline-code" dir="ltr">IDE</code> بيخلّي المبتدئ أسرع وأسهل بكتير.</p>
+<h3 id="الخيار-a-intellij-idea-community-edition-مقترح">الخيار A — <code class="inline-code" dir="ltr">IntelliJ IDEA</code> Community Edition (مقترح)</h3>
+<ul><li><strong>الموقع الرسمي:</strong> <a href="https://www.jetbrains.com/idea/download/" target="_blank" rel="noopener">https://www.jetbrains.com/idea/download/</a></li><li>اختار <strong>Community Edition</strong> (مجاني). نسخة Ultimate مدفوعة ومش محتاجها في الكورس ده.</li><li>ملاحظات التثبيت:</li><li><strong><code class="inline-code" dir="ltr">Windows</code>:</strong> شغّل الـ installer؛ وفكّر تفعّل "Add bin <code class="inline-code" dir="ltr">folder</code> to <code class="inline-code" dir="ltr">PATH</code>" وربط ملفات <code class="inline-code" dir="ltr">.java</code>.</li><li><strong><code class="inline-code" dir="ltr">macOS</code>:</strong> اسحب التطبيق لـ Applications.</li><li><strong><code class="inline-code" dir="ltr">Linux</code>:</strong> استخدم <code class="inline-code" dir="ltr">JetBrains</code> Toolbox أو الـ tarball من الموقع الرسمي.</li><li>بعد التثبيت، افتح <code class="inline-code" dir="ltr">IntelliJ IDEA</code> واعمل مشروع "<code class="inline-code" dir="ltr">Java</code>" جديد. لما يطلب <code class="inline-code" dir="ltr">JDK</code>، وجّهه للـ <code class="inline-code" dir="ltr">JDK</code> اللي ثبّته. لو <code class="inline-code" dir="ltr">IntelliJ</code> اكتشفه لوحده، اتأكد من الإصدار.</li></ul>
+<h3 id="الخيار-b-visual-studio-code-بديل">الخيار B — Visual Studio Code (بديل)</h3>
+<ul><li><strong>الموقع الرسمي:</strong> <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">https://code.visualstudio.com/</a></li><li>ثبّت <strong>Extension Pack for <code class="inline-code" dir="ltr">Java</code></strong> (من Microsoft) من شاشة Extensions في <code class="inline-code" dir="ltr">VS Code</code>.</li><li>اتأكد إن <code class="inline-code" dir="ltr">VS Code</code> شايف الـ <code class="inline-code" dir="ltr">JDK</code> بتاعك (امتداد <code class="inline-code" dir="ltr">Java</code> هيقولك لو مش شايفه).</li><li><code class="inline-code" dir="ltr">VS Code</code> أخف وبيشتغل كويس، بس هتظبط حاجات يدويًا أكتر شوية من <code class="inline-code" dir="ltr">IntelliJ</code>.</li></ul>
+<h3 id="تحقق">تحقق</h3>
+<ul><li>تقدر تفتح الـ <code class="inline-code" dir="ltr">IDE</code>.</li><li>تقدر تعمل مشروع/ملف <code class="inline-code" dir="ltr">Java</code> جديد.</li><li>الـ <code class="inline-code" dir="ltr">IDE</code> بيورّيك الـ <code class="inline-code" dir="ltr">JDK</code> اللي ثبّته (من غير تحذير "<code class="inline-code" dir="ltr">JDK</code> not found").</li></ul>
+<hr>
+<h2 id="3-maven">3. <code class="inline-code" dir="ltr">Maven</code></h2>
+<h3 id="هو-إيه">هو إيه</h3>
+<p><strong><code class="inline-code" dir="ltr">Maven</code></strong> هو <code class="inline-code" dir="ltr">build</code> tool. بيعمل <code class="inline-code" dir="ltr">compile</code> لمشروعك، ويشغّل <code class="inline-code" dir="ltr">tests</code>، ويجهّز التطبيق، وينزّل <code class="inline-code" dir="ltr">libraries</code> (اللي بنسميها <em><code class="inline-code" dir="ltr">dependencies</code></em>) المتعرّفة في ملف اسمه <code class="inline-code" dir="ltr">pom.xml</code>. هتتعلمه صح في <a href="../chapters/16-build-tools-and-dependency-management.html">فصل 16</a>.</p>
+<blockquote><p>مش محتاج <code class="inline-code" dir="ltr">Maven</code> في فصول 02–09. ثبّته قبل فصل 16.</p></blockquote>
+<h3 id="تجيبه-منين">تجيبه منين</h3>
+<ul><li><strong>الموقع الرسمي:</strong> <a href="https://maven.apache.org/" target="_blank" rel="noopener">https://maven.apache.org/</a></li><li>صفحة التحميل: <a href="https://maven.apache.org/download.cgi" target="_blank" rel="noopener">https://maven.apache.org/download.cgi</a></li></ul>
+<h3 id="ملاحظات-التثبيت">ملاحظات التثبيت</h3>
+<h4 id="windows"><code class="inline-code" dir="ltr">Windows</code></h4>
+<ol><li>نزّل binary zip archive (مثلاً <code class="inline-code" dir="ltr">apache-maven-*-bin.zip</code>).</li><li>فك الضغط في فولدر مساره بسيط (مثلاً <code class="inline-code" dir="ltr">C:\tools\apache-maven</code>).</li><li>ضيف فولدر <code class="inline-code" dir="ltr">bin</code> (مثلاً <code class="inline-code" dir="ltr">C:\tools\apache-maven\bin</code>) للـ <code class="inline-code" dir="ltr">PATH</code>.</li><li><code class="inline-code" dir="ltr">Maven</code> محتاج <code class="inline-code" dir="ltr">JAVA_HOME</code> يكون مضبوط على فولدر الـ <code class="inline-code" dir="ltr">JDK</code> (مش فولدر <code class="inline-code" dir="ltr">bin</code>). اضبطه في <code class="inline-code" dir="ltr">Environment</code> <code class="inline-code" dir="ltr">Variables</code>.</li><li>اقفل وافتح الـ <code class="inline-code" dir="ltr">terminal</code> من تاني.</li></ol>
+<h4 id="macos"><code class="inline-code" dir="ltr">macOS</code></h4>
+<ol><li>نزّل binary <code class="inline-code" dir="ltr">tar.gz</code> archive وفك الضغط، أو استخدم <code class="inline-code" dir="ltr">package</code> manager موثوق.</li><li>ضيف فولدر <code class="inline-code" dir="ltr">bin</code> بتاع <code class="inline-code" dir="ltr">Maven</code> للـ <code class="inline-code" dir="ltr">PATH</code> في <code class="inline-code" dir="ltr">~/.zshrc</code>.</li><li>اتأكد إن <code class="inline-code" dir="ltr">JAVA_HOME</code> مضبوط.</li></ol>
+<h4 id="linux"><code class="inline-code" dir="ltr">Linux</code></h4>
+<ol><li>نزّل وفك ضغط الـ binary archive، أو ثبّت عن طريق <code class="inline-code" dir="ltr">package</code> manager.</li><li>ضيف فولدر <code class="inline-code" dir="ltr">bin</code> للـ <code class="inline-code" dir="ltr">PATH</code> واضبط <code class="inline-code" dir="ltr">JAVA_HOME</code>.</li></ol>
+<h3 id="تحقق">تحقق</h3>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">mvn -version</code></pre></div>
+<p>ناتج متوقع (الإصدارات هتختلف):</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+Maven home: C:\tools\apache-maven
+Java version: 25.0.1, vendor: Eclipse Adoptium, runtime: C:\Program Files\Java\jdk-25
+Default locale: en_US, platform encoding: UTF-8
+OS name: &quot;windows 11&quot;, version: &quot;10.0&quot;, arch: &quot;amd64&quot;, family: &quot;windows&quot;</code></pre></div>
+<p><strong>المهم:</strong> <code class="inline-code" dir="ltr">Maven</code> يشتغل، وسطر "<code class="inline-code" dir="ltr">Java</code> version" يورّي الـ <code class="inline-code" dir="ltr">JDK</code> اللي انت قصده.</p>
+<hr>
+<h2 id="4-git">4. <code class="inline-code" dir="ltr">Git</code></h2>
+<h3 id="هو-إيه">هو إيه</h3>
+<p><strong><code class="inline-code" dir="ltr">Git</code></strong> هو version control system. بيسجل تاريخ ملفاتك عشان تقدر تشوف إيه اللي اتغير، وترجع لنسخة أقدم، وتشتغل مع غيرك. هتتعلمه في <a href="../chapters/10-git-and-github-fundamentals.html">فصل 10</a>.</p>
+<h3 id="تجيبه-منين">تجيبه منين</h3>
+<ul><li><strong>الموقع الرسمي:</strong> <a href="https://git-scm.com/" target="_blank" rel="noopener">https://git-scm.com/</a></li></ul>
+<h3 id="ملاحظات-التثبيت">ملاحظات التثبيت</h3>
+<h4 id="windows"><code class="inline-code" dir="ltr">Windows</code></h4>
+<ol><li>نزّل الـ installer من <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">https://git-scm.com/download/win</a>.</li><li>شغّله. الاختيارات الافتراضية مناسبة للكورس ده. لو سألك على default editor، اختار حاجة مرتاح لها (Notepad مقبول للمبتدئين؛ وتقدر تغيّره بعدين).</li><li>"<code class="inline-code" dir="ltr">Git</code> Bash" بيتثبت مع <code class="inline-code" dir="ltr">Git</code> على <code class="inline-code" dir="ltr">Windows</code> وبيديك <code class="inline-code" dir="ltr">terminal</code> شبه Unix. تقدر تستخدم <code class="inline-code" dir="ltr">Git</code> Bash أو <code class="inline-code" dir="ltr">PowerShell</code> أو <code class="inline-code" dir="ltr">Windows</code> <code class="inline-code" dir="ltr">Terminal</code>.</li></ol>
+<h4 id="macos"><code class="inline-code" dir="ltr">macOS</code></h4>
+<ol><li>ثبّت من الـ installer الرسمي، أو شغّل <code class="inline-code" dir="ltr">git --version</code> في <code class="inline-code" dir="ltr">Terminal</code> — <code class="inline-code" dir="ltr">macOS</code> ممكن يعرض عليك تثبيت command line tools.</li><li>الموقع الرسمي فيه installer برضه.</li></ol>
+<h4 id="linux"><code class="inline-code" dir="ltr">Linux</code></h4>
+<ol><li>ثبّت عن طريق <code class="inline-code" dir="ltr">package</code> manager (مثلاً <code class="inline-code" dir="ltr">sudo apt install git</code> على <code class="inline-code" dir="ltr">Debian/Ubuntu</code>).</li><li>شوف <a href="https://git-scm.com/download/linux" target="_blank" rel="noopener">https://git-scm.com/download/linux</a> للأوامر حسب توزيعتك.</li></ol>
+<h3 id="تحقق">تحقق</h3>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">git --version</code></pre></div>
+<p>ناتج متوقع:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">git version 2.47.1</code></pre></div>
+<p><strong>المهم:</strong> الأمر يشتغل ويطبع إصدار.</p>
+<p>اختياري بس مفيد (اضبط اسمك وإيميلك للـ <code class="inline-code" dir="ltr">commits</code>):</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">git config --global user.name &quot;Your Name&quot;
+git config --global user.email &quot;you@example.com&quot;</code></pre></div>
+<hr>
+<h2 id="5-postgresql">5. <code class="inline-code" dir="ltr">PostgreSQL</code></h2>
+<h3 id="هو-إيه">هو إيه</h3>
+<p><strong><code class="inline-code" dir="ltr">PostgreSQL</code></strong> هو relational <code class="inline-code" dir="ltr">database</code>. والـ <code class="inline-code" dir="ltr">database</code> هي برنامج بيخزن البيانات بشكل منظم عشان تطبيقاتك تقدر تحفظ وتدور وتعدّل وتمسح بيانات بشكل موثوق. هتتعلم <code class="inline-code" dir="ltr">SQL</code> وقواعد البيانات من <a href="../chapters/13-sql-and-relational-databases.html">فصل 13</a>.</p>
+<h3 id="تجيبه-منين">تجيبه منين</h3>
+<ul><li><strong>الموقع الرسمي:</strong> <a href="https://www.postgresql.org/" target="_blank" rel="noopener">https://www.postgresql.org/</a></li><li><strong>التحميل:</strong> <a href="https://www.postgresql.org/download/" target="_blank" rel="noopener">https://www.postgresql.org/download/</a></li></ul>
+<p>استخدم إصدار <code class="inline-code" dir="ltr">PostgreSQL</code> stable حالي (مثلاً 18؛ اتأكد من الموقع الرسمي).</p>
+<h3 id="ملاحظات-التثبيت">ملاحظات التثبيت</h3>
+<h4 id="windows"><code class="inline-code" dir="ltr">Windows</code></h4>
+<ol><li>نزّل الـ installer من صفحة التحميل الرسمية (الـ <code class="inline-code" dir="ltr">EDB</code> installer هو الاختيار الشائع اللي <code class="inline-code" dir="ltr">postgresql.org</code> بيرشحله).</li><li>شغّله. افتكر الباسورد اللي هتعمله لمستخدم <code class="inline-code" dir="ltr">postgres</code> (superuser) — هتحتاجه.</li><li>سيب الـ <code class="inline-code" dir="ltr">port</code> الافتراضي (<code class="inline-code" dir="ltr">5432</code>) إلا لو عندك تعارض.</li><li>الـ installer ممكن يعرض عليك pgAdmin (أداة رسومية). مفيدة بس اختيارية.</li><li>خلّي فولدر <code class="inline-code" dir="ltr">bin</code> بتاع <code class="inline-code" dir="ltr">PostgreSQL</code> على الـ <code class="inline-code" dir="ltr">PATH</code> لو عايز تستخدم <code class="inline-code" dir="ltr">psql</code> من أي <code class="inline-code" dir="ltr">terminal</code>.</li></ol>
+<h4 id="macos"><code class="inline-code" dir="ltr">macOS</code></h4>
+<ol><li>استخدم الـ installer الرسمي أو <code class="inline-code" dir="ltr">Postgres</code>.app (موجود من صفحة تحميل <code class="inline-code" dir="ltr">PostgreSQL</code>).</li><li>افتكر باسورد الـ superuser والـ <code class="inline-code" dir="ltr">port</code>.</li></ol>
+<h4 id="linux"><code class="inline-code" dir="ltr">Linux</code></h4>
+<ol><li>ثبّت عن طريق <code class="inline-code" dir="ltr">package</code> manager باتباع التعليمات على <a href="https://www.postgresql.org/download/linux/" target="_blank" rel="noopener">https://www.postgresql.org/download/linux/</a>.</li><li>الخدمة ممكن تشتغل تلقائيًا. ممكن تحتاج تضبط باسورد لمستخدم <code class="inline-code" dir="ltr">postgres</code>.</li></ol>
+<h3 id="تحقق">تحقق</h3>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">psql --version</code></pre></div>
+<p>ناتج متوقع:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">psql (PostgreSQL) 18.1</code></pre></div>
+<p>وممكن تتأكد إنك تقدر تتصل (هيطلب منك الباسورد اللي ضبطته):</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">psql -U postgres -h localhost</code></pre></div>
+<p>لو شوفت prompt شكله <code class="inline-code" dir="ltr">postgres=#</code> يبقى السيرفر شغال وأنت متصل. اكتب <code class="inline-code" dir="ltr">\q</code> للخروج.</p>
+<p><strong>المهم:</strong> <code class="inline-code" dir="ltr">psql --version</code> يشتغل، وتقدر تتصل بالسيرفر المحلي.</p>
+<hr>
+<h2 id="6-docker-اختياري-في-الأول">6. <code class="inline-code" dir="ltr">Docker</code> (اختياري في الأول)</h2>
+<h3 id="هو-إيه">هو إيه</h3>
+<p><strong><code class="inline-code" dir="ltr">Docker</code></strong> بيشغّل برامج جوه <strong><code class="inline-code" dir="ltr">containers</code></strong> — حزم معزولة فيها التطبيق وكل اللي محتاجه. بعدين في الكورس هتستخدم <code class="inline-code" dir="ltr">Docker</code> عشان تشغّل <code class="inline-code" dir="ltr">PostgreSQL</code> وكمان عشان تحزم تطبيقك. هتتعلمه صح في <a href="../chapters/26-docker-and-containerization.html">فصل 26</a>.</p>
+<blockquote><p><code class="inline-code" dir="ltr">Docker</code> اختياري لحد فصل 26. وكمان هو طريقة مريحة تشغّل بيها <code class="inline-code" dir="ltr">PostgreSQL</code> من غير تثبيت محلي كامل.</p></blockquote>
+<h3 id="تجيبه-منين">تجيبه منين</h3>
+<ul><li><strong>الموقع الرسمي:</strong> <a href="https://www.docker.com/" target="_blank" rel="noopener">https://www.docker.com/</a></li><li><strong><code class="inline-code" dir="ltr">Docker</code> Desktop:</strong> <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">https://www.docker.com/products/docker-desktop/</a></li></ul>
+<h3 id="ملاحظات-التثبيت">ملاحظات التثبيت</h3>
+<ul><li><strong><code class="inline-code" dir="ltr">Windows</code>:</strong> <code class="inline-code" dir="ltr">Docker</code> Desktop محتاج <code class="inline-code" dir="ltr">WSL</code> 2 (<code class="inline-code" dir="ltr">Windows</code> Subsystem for <code class="inline-code" dir="ltr">Linux</code>) في أغلب الإعدادات. الـ installer بتاع <code class="inline-code" dir="ltr">Docker</code> Desktop هيمشي معاك في ده.</li><li><strong><code class="inline-code" dir="ltr">macOS</code>:</strong> نزّل <code class="inline-code" dir="ltr">Docker</code> Desktop المناسب لنوع جهازك (Apple Silicon أو Intel).</li><li><strong><code class="inline-code" dir="ltr">Linux</code>:</strong> تقدر تثبّت <code class="inline-code" dir="ltr">Docker</code> Engine باتباع التعليمات الرسمية على <a href="https://docs.docker.com/engine/install/" target="_blank" rel="noopener">https://docs.docker.com/engine/install/</a>.</li></ul>
+<p>لازم <code class="inline-code" dir="ltr">Docker</code> Desktop يكون شغال عشان أوامر <code class="inline-code" dir="ltr">docker</code> تشتغل.</p>
+<h3 id="تحقق">تحقق</h3>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">docker --version</code></pre></div>
+<p>ناتج متوقع:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Docker version 27.4.0, build bde2b89</code></pre></div>
+<p>اختبار أعمق اختياري (بينزّل <code class="inline-code" dir="ltr">image</code> اختبار صغيرة ويشغّلها):</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">docker run --rm hello-world</code></pre></div>
+<p><strong>المهم:</strong> <code class="inline-code" dir="ltr">docker --version</code> يشتغل. ولو شغّلت <code class="inline-code" dir="ltr">hello-world</code> المفروض تشوف رسالة "Hello from <code class="inline-code" dir="ltr">Docker</code>!".</p>
+<hr>
+<h2 id="7-أداة-اختبار-api">7. أداة اختبار <code class="inline-code" dir="ltr">API</code></h2>
+<h3 id="هي-إيه">هي إيه</h3>
+<p>أداة اختبار <code class="inline-code" dir="ltr">API</code> بتخلّيك تبعت <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">requests</code> (زي <code class="inline-code" dir="ltr">GET</code> و<code class="inline-code" dir="ltr">POST</code>) لسيرفر وتشوف الـ <code class="inline-code" dir="ltr">response</code> الخام. لما تبني <code class="inline-code" dir="ltr">REST API</code>، دي الطريقة اللي هتختبر بيها بإيدك.</p>
+<h3 id="الخيار-a-postman">الخيار A — <code class="inline-code" dir="ltr">Postman</code></h3>
+<ul><li><strong>الموقع الرسمي:</strong> <a href="https://www.postman.com/downloads/" target="_blank" rel="noopener">https://www.postman.com/downloads/</a></li><li>مجاني للميزات الأساسية اللي محتاجها في الكورس ده.</li><li>ثبّته واعمل حساب مجاني لو طلب منك.</li></ul>
+<h3 id="الخيار-b-امتداد-vs-code-rest-client">الخيار B — امتداد <code class="inline-code" dir="ltr">VS Code</code> <code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">Client</code></h3>
+<ul><li>لو بتستخدم <code class="inline-code" dir="ltr">VS Code</code>، امتداد <strong><code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">Client</code></strong> بيخلّيك تكتب <code class="inline-code" dir="ltr">requests</code> في ملف <code class="inline-code" dir="ltr">.http</code> عادي وتبعتها من جوه الـ editor.</li><li>ثبّته من شاشة Extensions في <code class="inline-code" dir="ltr">VS Code</code> (دوّر على "<code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">Client</code>" بتاع Huachao Mao).</li></ul>
+<h3 id="تحقق">تحقق</h3>
+<ul><li><code class="inline-code" dir="ltr">Postman</code>: تقدر تفتحه وتعمل <code class="inline-code" dir="ltr">request</code> جديد.</li><li><code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">Client</code>: تقدر تعمل ملف اسمه <code class="inline-code" dir="ltr">test.http</code> وتشوف اختيار "Send <code class="inline-code" dir="ltr">Request</code>" فوق سطر الـ <code class="inline-code" dir="ltr">request</code>.</li></ul>
+<p>هتستخدم الأداة دي من <a href="../chapters/12-http-and-rest-api-fundamentals.html">فصل 12 — أساسيات undefined وundefined</a>.</p>
+<hr>
+<h2 id="اعمل-فولدر-التدريب-بتاعك">اعمل فولدر التدريب بتاعك</h2>
+<p>مساحة شغل مرتبة بتمنع لخبطة كتير.</p>
+<ol><li>اعمل فولدر للكورس، مثلاً:</li></ol>
+<ul><li><code class="inline-code" dir="ltr">Windows</code>: <code class="inline-code" dir="ltr">C:\Users\&lt;you&gt;\java-course</code></li><li><code class="inline-code" dir="ltr">macOS</code>/<code class="inline-code" dir="ltr">Linux</code>: <code class="inline-code" dir="ltr">~/java-course</code></li></ul>
+<ol><li>جواه، اعمل فولدر لأول تجاربك: <code class="inline-code" dir="ltr">chapter-02</code>.</li><li>خلّي لكل فصل أو مشروع فولدر خاص بيه وأنت ماشي.</li></ol>
+<p><strong>نصيحة:</strong> تجنّب المسافات والرموز الغريبة في أسماء الفولدرات وأنت لسه بتبدأ. استخدم <code class="inline-code" dir="ltr">java-course</code> مش <code class="inline-code" dir="ltr">My Java Course!!!</code>.</p>
+<h3 id="إزاي-تفتح-terminal-في-فولدر-التدريب">إزاي تفتح <code class="inline-code" dir="ltr">terminal</code> في فولدر التدريب</h3>
+<ul><li><strong><code class="inline-code" dir="ltr">Windows</code> (<code class="inline-code" dir="ltr">File</code> Explorer):</strong> افتح الفولدر، دوس على شريط العنوان، اكتب <code class="inline-code" dir="ltr">powershell</code>، واضغط Enter. أو دوس كليك يمين جوه الفولدر واختار "Open in <code class="inline-code" dir="ltr">Terminal</code>" (<code class="inline-code" dir="ltr">Windows</code> 11).</li><li><strong><code class="inline-code" dir="ltr">macOS</code> (Finder):</strong> افتح <code class="inline-code" dir="ltr">Terminal</code>، وبعدين اكتب <code class="inline-code" dir="ltr">cd </code> (وبعدها مسافة) واسحب الفولدر على نافذة <code class="inline-code" dir="ltr">Terminal</code>، وبعدين Enter.</li><li><strong><code class="inline-code" dir="ltr">Linux</code>:</strong> كليك يمين في <code class="inline-code" dir="ltr">file</code> manager واختار "Open in <code class="inline-code" dir="ltr">Terminal</code>"، أو استخدم <code class="inline-code" dir="ltr">cd</code> للتنقل.</li><li><strong><code class="inline-code" dir="ltr">IntelliJ IDEA</code> / <code class="inline-code" dir="ltr">VS Code</code>:</strong> الاتنين فيهم <code class="inline-code" dir="ltr">terminal</code> مدمج بيفتح في فولدر المشروع.</li></ul>
+<p>تقدر تتأكد أنت فين بالأمر ده:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">pwd</code></pre></div>
+<p>(على <code class="inline-code" dir="ltr">Windows</code> <code class="inline-code" dir="ltr">PowerShell</code>، <code class="inline-code" dir="ltr">pwd</code> شغال برضه؛ و<code class="inline-code" dir="ltr">cd</code> من غير <code class="inline-code" dir="ltr">arguments</code> في Command Prompt بيورّي المكان الحالي.)</p>
+<hr>
+<h2 id="أول-compile-وrun-ليك-تجربة-سريعة">أول <code class="inline-code" dir="ltr">compile</code> وrun ليك (تجربة سريعة)</h2>
+<p>دي تجربة دخان سريعة (smoke <code class="inline-code" dir="ltr">test</code>). <a href="../chapters/02-your-first-steps-with-programming.html">فصل 02</a> بيشرح كل تفصيلة.</p>
+<ol><li>في فولدر <code class="inline-code" dir="ltr">chapter-02</code>، اعمل ملف اسمه <code class="inline-code" dir="ltr">HelloWorld.java</code> بالمحتوى ده:</li></ol>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println(&quot;Hello, Java!&quot;);
+    }
+}</code></pre></div>
+<ol><li>اعمله <code class="inline-code" dir="ltr">compile</code> (حوّل الـ <code class="inline-code" dir="ltr">source code</code> لـ <code class="inline-code" dir="ltr">bytecode</code>):</li></ol>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac HelloWorld.java</code></pre></div>
+<ol><li>شغّله:</li></ol>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">java HelloWorld</code></pre></div>
+<p><strong>الناتج المتوقع:</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Hello, Java!</code></pre></div>
+<p>لو شوفت السطر ده، يبقى الـ <code class="inline-code" dir="ltr">JDK</code> شغال. لو لأ، بص على قسم حل المشاكل تحت.</p>
+<blockquote><p><strong>ملحوظة:</strong> الأمر هو <code class="inline-code" dir="ltr">java HelloWorld</code> (من غير <code class="inline-code" dir="ltr">.java</code> ومن غير <code class="inline-code" dir="ltr">.class</code>). اسم الملف واسم الـ <code class="inline-code" dir="ltr">class</code> لازم يكونوا نفس بعض بالظبط، حتى الحروف الكبيرة/الصغيرة.</p></blockquote>
+<hr>
+<h2 id="حل-المشاكل-troubleshooting">حل المشاكل (Troubleshooting)</h2>
+<h3 id="java-javac-mvn-git-psql-docker-مش-معروف-أو-not-found">"java" / "javac" / "mvn" / "git" / "psql" / "docker" مش معروف أو not found</h3>
+<ul><li><strong>السبب:</strong> الأداة مش على الـ <code class="inline-code" dir="ltr">PATH</code>، أو أنت فتحت الـ <code class="inline-code" dir="ltr">terminal</code> قبل التثبيت.</li><li><strong>الحل:</strong> اقفل وافتح الـ <code class="inline-code" dir="ltr">terminal</code> من تاني. لو لسه مش شغال، دور على فولدر <code class="inline-code" dir="ltr">bin</code> بتاع الأداة وضيفه للـ <code class="inline-code" dir="ltr">PATH</code>. على <code class="inline-code" dir="ltr">Windows</code>، شيك <code class="inline-code" dir="ltr">Environment</code> <code class="inline-code" dir="ltr">Variables</code>. على <code class="inline-code" dir="ltr">macOS</code>/<code class="inline-code" dir="ltr">Linux</code>، شيك shell <code class="inline-code" dir="ltr">profile</code> بتاعك (<code class="inline-code" dir="ltr">~/.zshrc</code> أو <code class="inline-code" dir="ltr">~/.bashrc</code>).</li><li><strong>اتأكد:</strong> شغّل <code class="inline-code" dir="ltr">echo $PATH</code> (<code class="inline-code" dir="ltr">macOS</code>/<code class="inline-code" dir="ltr">Linux</code>/<code class="inline-code" dir="ltr">Git</code> Bash) أو <code class="inline-code" dir="ltr">$env:Path</code> (<code class="inline-code" dir="ltr">PowerShell</code>) ودور على فولدر الأداة.</li></ul>
+<h3 id="إصدار-java-غلط">إصدار <code class="inline-code" dir="ltr">Java</code> غلط</h3>
+<ul><li><strong>العَرَض:</strong> <code class="inline-code" dir="ltr">java -version</code> بيطلع <code class="inline-code" dir="ltr">Java</code> 8 أو 11 أو 17 أو حاجة مش متوقعة.</li><li><strong>السبب:</strong> في <code class="inline-code" dir="ltr">JDK</code> تاني متثبت وبيظهر قبل المطلوب في الـ <code class="inline-code" dir="ltr">PATH</code>.</li><li><strong>الحل:</strong> خلّي فولدر <code class="inline-code" dir="ltr">bin</code> بتاع <code class="inline-code" dir="ltr">Java</code> 25 (أو 21) ييجي الأول في الـ <code class="inline-code" dir="ltr">PATH</code>، أو اضبط <code class="inline-code" dir="ltr">JAVA_HOME</code> على الـ <code class="inline-code" dir="ltr">JDK</code> الصح واستخدمه في الـ <code class="inline-code" dir="ltr">PATH</code>. على <code class="inline-code" dir="ltr">Linux</code>، استخدم <code class="inline-code" dir="ltr">update-alternatives</code> لو متاح.</li></ul>
+<h3 id="javac-شغال-بس-java-لأ-أو-العكس"><code class="inline-code" dir="ltr">javac</code> شغال بس <code class="inline-code" dir="ltr">java</code> لأ (أو العكس)</h3>
+<ul><li><strong>السبب:</strong> تثبيتات <code class="inline-code" dir="ltr">JDK</code>/<code class="inline-code" dir="ltr">JRE</code> متلخبطة.</li><li><strong>الحل:</strong> ثبّت <code class="inline-code" dir="ltr">JDK</code> كامل وخلي الأمرين يشاوروا على نفس التثبيت.</li></ul>
+<h3 id="الـ-port-8080-مستخدم-بعدين-لما-تشغل-spring-boot">الـ <code class="inline-code" dir="ltr">port</code> 8080 مستخدم (بعدين لما تشغّل <code class="inline-code" dir="ltr">Spring Boot</code>)</h3>
+<ul><li><strong>العَرَض:</strong> <code class="inline-code" dir="ltr">error</code> زي "<code class="inline-code" dir="ltr">Port</code> 8080 was already in use".</li><li><strong>السبب:</strong> برنامج تاني سامع على <code class="inline-code" dir="ltr">port</code> 8080.</li><li><strong>الحل:</strong> وقف البرنامج التاني، أو شغّل تطبيقك على <code class="inline-code" dir="ltr">port</code> مختلف (مثلاً بضبط <code class="inline-code" dir="ltr">server.port=8081</code>). هتتعلم ده في فصول <code class="inline-code" dir="ltr">Spring Boot</code>.</li></ul>
+<h3 id="نسيت-باسورد-postgresql">نسيت باسورد <code class="inline-code" dir="ltr">PostgreSQL</code></h3>
+<ul><li><strong>الحل:</strong> على جهاز تعلّم محلي، تقدر تعيد ضبط الباسورد عن طريق تعديل <code class="inline-code" dir="ltr">pg_hba.conf</code> بتاع <code class="inline-code" dir="ltr">PostgreSQL</code> للسماح بـ local trust authentication مؤقتًا، وبعدين تعيد تشغيل <code class="inline-code" dir="ltr">PostgreSQL</code>، وتضبط باسورد جديد بـ <code class="inline-code" dir="ltr">psql</code>، وبعدين ترجع <code class="inline-code" dir="ltr">pg_hba.conf</code> زي ما كان. اتبع الـ <code class="inline-code" dir="ltr">PostgreSQL</code> documentation الرسمية حسب نظام التشغيل بتاعك. على <code class="inline-code" dir="ltr">Windows</code>، الـ installer برضه بيساعدك تدير الخدمة.</li><li><strong>وقاية:</strong> اكتب الباسورد في نوت شخصية آمنة وقت الإعداد.</li></ul>
+<h3 id="الـ-ide-مش-شايف-الـ-jdk">الـ <code class="inline-code" dir="ltr">IDE</code> مش شايف الـ <code class="inline-code" dir="ltr">JDK</code></h3>
+<ul><li><strong><code class="inline-code" dir="ltr">IntelliJ IDEA</code>:</strong> <code class="inline-code" dir="ltr">File</code> ← Project Structure ← <code class="inline-code" dir="ltr">SDKs/Project</code> <code class="inline-code" dir="ltr">SDK</code> — ضيف فولدر الـ <code class="inline-code" dir="ltr">JDK</code> الرئيسي (الفولدر اللي جواه <code class="inline-code" dir="ltr">bin</code> و<code class="inline-code" dir="ltr">lib</code> إلخ).</li><li><strong><code class="inline-code" dir="ltr">VS Code</code>:</strong> اضبط <code class="inline-code" dir="ltr">java.configuration.runtimes</code> في settings أو خلّي امتداد <code class="inline-code" dir="ltr">Java</code> يكتشف الـ <code class="inline-code" dir="ltr">JDK</code>؛ واتأكد إن <code class="inline-code" dir="ltr">JAVA_HOME</code> مضبوط.</li></ul>
+<h3 id="helloworldjava-عمل-compile-بس-java-helloworld-بيقول-could-not-find-or-load-main-class"><code class="inline-code" dir="ltr">HelloWorld.java</code> عمل <code class="inline-code" dir="ltr">compile</code> بس <code class="inline-code" dir="ltr">java HelloWorld</code> بيقول "Could not find or load main <code class="inline-code" dir="ltr">class</code>"</h3>
+<ul><li><strong>السبب:</strong> أنت شغّلت الأمر من فولدر غلط، أو اسم الـ <code class="inline-code" dir="ltr">class</code> مش مطابق لاسم الملف.</li><li><strong>الحل:</strong> شغّل <code class="inline-code" dir="ltr">ls</code> / <code class="inline-code" dir="ltr">dir</code> واتأكد إن <code class="inline-code" dir="ltr">HelloWorld.class</code> موجود في الفولدر الحالي. شغّل <code class="inline-code" dir="ltr">java HelloWorld</code> (من غير <code class="inline-code" dir="ltr">.class</code>). اتأكد إن الملف اسمه <code class="inline-code" dir="ltr">HelloWorld.java</code> بالظبط والـ <code class="inline-code" dir="ltr">class</code> اسمه <code class="inline-code" dir="ltr">public class HelloWorld</code>.</li></ul>
+<h3 id="لسه-متعلق">لسه متعلق؟</h3>
+<ul><li>اقرأ رسالة الخطأ بالظبط وبهدوء — غالبًا بتقولك المشكلة إيه.</li><li>دوّر في الـ documentation الرسمية للأداة.</li><li>اسأل وابعَت الأمر اللي شغّلته بالظبط، والرسالة بالظبط، ونظام التشغيل بتاعك، وناتج أمر <code class="inline-code" dir="ltr">--version</code> المناسب. شوف <a href="../exercises/exercise-solutions-policy.html">سياسة حلول التمارين</a> عشان تعرف تسأل سؤال كويس.</li></ul>
+<hr>
+<h2 id="checklist-التحقق-النهائي">Checklist التحقق النهائي</h2>
+<p>علّم على كل بند لما الأمر يشتغل على جهازك.</p>
+<ul><li>[ ] <code class="inline-code" dir="ltr">java -version</code> بيطبع <code class="inline-code" dir="ltr">Java</code> 25 (أو 21) والأمر بيخلص بنجاح.</li><li>[ ] <code class="inline-code" dir="ltr">javac -version</code> بيطبع إصدار <code class="inline-code" dir="ltr">Java</code> مطابق.</li><li>[ ] أقدر أعمل <code class="inline-code" dir="ltr">compile</code> وrun لـ <code class="inline-code" dir="ltr">HelloWorld.java</code> وأشوف <code class="inline-code" dir="ltr">Hello, Java!</code>.</li><li>[ ] أنا عارف فولدر التدريب بتاعي فين وأقدر أفتح <code class="inline-code" dir="ltr">terminal</code> جواه.</li><li>[ ] الـ <code class="inline-code" dir="ltr">IDE</code> بتاعي (<code class="inline-code" dir="ltr">IntelliJ IDEA</code> Community أو <code class="inline-code" dir="ltr">VS Code</code>) بيفتح وبيشوف الـ <code class="inline-code" dir="ltr">JDK</code>.</li><li>[ ] <code class="inline-code" dir="ltr">git --version</code> بيطبع إصدار (مطلوب قبل فصل 10).</li><li>[ ] <code class="inline-code" dir="ltr">mvn -version</code> بيطبع إصدار وبيورّي إصدار <code class="inline-code" dir="ltr">Java</code> الصح (مطلوب قبل فصل 16).</li><li>[ ] <code class="inline-code" dir="ltr">psql --version</code> بيطبع إصدار وأقدر أتصل بسيرفر <code class="inline-code" dir="ltr">PostgreSQL</code> المحلي (مطلوب قبل فصل 13).</li><li>[ ] <code class="inline-code" dir="ltr">docker --version</code> بيطبع إصدار (مطلوب قبل فصل 26).</li><li>[ ] معايا <code class="inline-code" dir="ltr">Postman</code> متثبت أو امتداد <code class="inline-code" dir="ltr">VS Code</code> <code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">Client</code> جاهز (مطلوب قبل فصل 12).</li></ul>
+<p>لو أول خمس حاجات متعلّم عليهم، يبقى أنت جاهز تبدأ <a href="../chapters/02-your-first-steps-with-programming.html">فصل 02 — أول خطواتك في البرمجة</a>.</p>
+<hr>
+<h2 id="التنقل">التنقل</h2>
+<ul><li><a href="index.html">نظرة على قسم الإعداد</a></li><li><a href="../index.html">صفحة الكورس الرئيسية</a></li><li><a href="../chapters/02-your-first-steps-with-programming.html">فصل 02 — أول خطواتك في البرمجة</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="index.html"><span class="pager-label">السابق</span><span class="pager-title">دليل الإعداد</span></a>
+            <a class="pager-link next" href="../chapters/00-how-to-use-this-course.html"><span class="pager-label">التالي</span><span class="pager-title">00 — إزاي تستخدم الكورس ده</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#يعني-إيه-تثبيت-وpath">يعني إيه &quot;تثبيت&quot; وPATH؟</a>
+<a class="toc-link toc-l2" href="#الأدوات">الأدوات</a>
+<a class="toc-link toc-l2" href="#1-jdk-java-development-kit">1. JDK (Java Development Kit)</a>
+<a class="toc-link toc-l3" href="#هو-إيه">هو إيه</a>
+<a class="toc-link toc-l3" href="#jdk-مقابل-jre-مقابل-jvm-بشكل-سريع">JDK مقابل JRE مقابل JVM (بشكل سريع)</a>
+<a class="toc-link toc-l3" href="#أنهي-إصدار">أنهي إصدار؟</a>
+<a class="toc-link toc-l3" href="#تجيبه-منين-مصادر-رسمية-بس">تجيبه منين (مصادر رسمية بس)</a>
+<a class="toc-link toc-l3" href="#ملاحظات-التثبيت">ملاحظات التثبيت</a>
+<a class="toc-link toc-l4" href="#windows">Windows</a>
+<a class="toc-link toc-l4" href="#macos">macOS</a>
+<a class="toc-link toc-l4" href="#linux">Linux</a>
+<a class="toc-link toc-l3" href="#تحقق">تحقق</a>
+<a class="toc-link toc-l2" href="#2-intellij-idea-community-edition-أو-vs-code">2. IntelliJ IDEA Community Edition أو VS Code</a>
+<a class="toc-link toc-l3" href="#هو-إيه">هو إيه</a>
+<a class="toc-link toc-l3" href="#الخيار-a-intellij-idea-community-edition-مقترح">الخيار A — IntelliJ IDEA Community Edition (مقترح)</a>
+<a class="toc-link toc-l3" href="#الخيار-b-visual-studio-code-بديل">الخيار B — Visual Studio Code (بديل)</a>
+<a class="toc-link toc-l3" href="#تحقق">تحقق</a>
+<a class="toc-link toc-l2" href="#3-maven">3. Maven</a>
+<a class="toc-link toc-l3" href="#هو-إيه">هو إيه</a>
+<a class="toc-link toc-l3" href="#تجيبه-منين">تجيبه منين</a>
+<a class="toc-link toc-l3" href="#ملاحظات-التثبيت">ملاحظات التثبيت</a>
+<a class="toc-link toc-l4" href="#windows">Windows</a>
+<a class="toc-link toc-l4" href="#macos">macOS</a>
+<a class="toc-link toc-l4" href="#linux">Linux</a>
+<a class="toc-link toc-l3" href="#تحقق">تحقق</a>
+<a class="toc-link toc-l2" href="#4-git">4. Git</a>
+<a class="toc-link toc-l3" href="#هو-إيه">هو إيه</a>
+<a class="toc-link toc-l3" href="#تجيبه-منين">تجيبه منين</a>
+<a class="toc-link toc-l3" href="#ملاحظات-التثبيت">ملاحظات التثبيت</a>
+<a class="toc-link toc-l4" href="#windows">Windows</a>
+<a class="toc-link toc-l4" href="#macos">macOS</a>
+<a class="toc-link toc-l4" href="#linux">Linux</a>
+<a class="toc-link toc-l3" href="#تحقق">تحقق</a>
+<a class="toc-link toc-l2" href="#5-postgresql">5. PostgreSQL</a>
+<a class="toc-link toc-l3" href="#هو-إيه">هو إيه</a>
+<a class="toc-link toc-l3" href="#تجيبه-منين">تجيبه منين</a>
+<a class="toc-link toc-l3" href="#ملاحظات-التثبيت">ملاحظات التثبيت</a>
+<a class="toc-link toc-l4" href="#windows">Windows</a>
+<a class="toc-link toc-l4" href="#macos">macOS</a>
+<a class="toc-link toc-l4" href="#linux">Linux</a>
+<a class="toc-link toc-l3" href="#تحقق">تحقق</a>
+<a class="toc-link toc-l2" href="#6-docker-اختياري-في-الأول">6. Docker (اختياري في الأول)</a>
+<a class="toc-link toc-l3" href="#هو-إيه">هو إيه</a>
+<a class="toc-link toc-l3" href="#تجيبه-منين">تجيبه منين</a>
+<a class="toc-link toc-l3" href="#ملاحظات-التثبيت">ملاحظات التثبيت</a>
+<a class="toc-link toc-l3" href="#تحقق">تحقق</a>
+<a class="toc-link toc-l2" href="#7-أداة-اختبار-api">7. أداة اختبار API</a>
+<a class="toc-link toc-l3" href="#هي-إيه">هي إيه</a>
+<a class="toc-link toc-l3" href="#الخيار-a-postman">الخيار A — Postman</a>
+<a class="toc-link toc-l3" href="#الخيار-b-امتداد-vs-code-rest-client">الخيار B — امتداد VS Code REST Client</a>
+<a class="toc-link toc-l3" href="#تحقق">تحقق</a>
+<a class="toc-link toc-l2" href="#اعمل-فولدر-التدريب-بتاعك">اعمل فولدر التدريب بتاعك</a>
+<a class="toc-link toc-l3" href="#إزاي-تفتح-terminal-في-فولدر-التدريب">إزاي تفتح terminal في فولدر التدريب</a>
+<a class="toc-link toc-l2" href="#أول-compile-وrun-ليك-تجربة-سريعة">أول compile وrun ليك (تجربة سريعة)</a>
+<a class="toc-link toc-l2" href="#حل-المشاكل-troubleshooting">حل المشاكل (Troubleshooting)</a>
+<a class="toc-link toc-l3" href="#java-javac-mvn-git-psql-docker-مش-معروف-أو-not-found">&quot;java&quot; / &quot;javac&quot; / &quot;mvn&quot; / &quot;git&quot; / &quot;psql&quot; / &quot;docker&quot; مش معروف أو not found</a>
+<a class="toc-link toc-l3" href="#إصدار-java-غلط">إصدار Java غلط</a>
+<a class="toc-link toc-l3" href="#javac-شغال-بس-java-لأ-أو-العكس">javac شغال بس java لأ (أو العكس)</a>
+<a class="toc-link toc-l3" href="#الـ-port-8080-مستخدم-بعدين-لما-تشغل-spring-boot">الـ port 8080 مستخدم (بعدين لما تشغّل Spring Boot)</a>
+<a class="toc-link toc-l3" href="#نسيت-باسورد-postgresql">نسيت باسورد PostgreSQL</a>
+<a class="toc-link toc-l3" href="#الـ-ide-مش-شايف-الـ-jdk">الـ IDE مش شايف الـ JDK</a>
+<a class="toc-link toc-l3" href="#helloworldjava-عمل-compile-بس-java-helloworld-بيقول-could-not-find-or-load-main-class">HelloWorld.java عمل compile بس java HelloWorld بيقول &quot;Could not find or load main class&quot;</a>
+<a class="toc-link toc-l3" href="#لسه-متعلق">لسه متعلق؟</a>
+<a class="toc-link toc-l2" href="#checklist-التحقق-النهائي">Checklist التحقق النهائي</a>
+<a class="toc-link toc-l2" href="#التنقل">التنقل</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

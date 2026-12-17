@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11 — إزاي الإنترنت والويب بيشتغلوا — Java Backend From Zero</title>
+  <meta name="description" content="11 — إزاي الإنترنت والويب بيشتغلوا - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="../setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item active" href="11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="../projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="../projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="../projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="../projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="../exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">11 — إزاي الإنترنت والويب بيشتغلوا</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="chapters/11-how-the-internet-and-web-work.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>الفصول</span>
+          </div>
+          <h1 id="فصل-11-إزاي-الإنترنت-والويب-بيشتغلوا">فصل 11 — إزاي الإنترنت والويب بيشتغلوا</h1>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>مستوى الصعوبة</strong></td><td>مبتدئ</td></tr><tr><td><strong>الوقت المتوقع</strong></td><td>3–4 ساعات (تقدير مش وعد)</td></tr><tr><td><strong>المتطلبات قبل الفصل</strong></td><td><a href="10-git-and-github-fundamentals.html">فصل 10 — أساسيات undefined وundefined</a></td></tr><tr><td><strong>بعد الفصل ده هتقدر</strong></td><td>تشرح إزاي browser يوصل لـ <code class="inline-code" dir="ltr">server</code>، و<code class="inline-code" dir="ltr">DNS</code>/<code class="inline-code" dir="ltr">IP</code>/ports/<code class="inline-code" dir="ltr">HTTPS</code> بيعملوا إيه، وكود الـ <code class="inline-code" dir="ltr">back-end</code> مكانه فين في الويب.</td></tr></tbody></table></div>
+<h2 id="ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</h2>
+<p>شغل الـ <code class="inline-code" dir="ltr">back-end</code> أغلبه إنك تبني software برامج تانية بتكلمه عبر شبكة. لو مش فاهم يعني إيه <code class="inline-code" dir="ltr">client</code> و<code class="inline-code" dir="ltr">server</code> و<code class="inline-code" dir="ltr">IP</code> address و<code class="inline-code" dir="ltr">port</code> أو اتصال <code class="inline-code" dir="ltr">HTTPS</code>، الفصول اللي جاية عن <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">APIs</code> و<code class="inline-code" dir="ltr">Spring Boot</code> وdeployment وsecurity هتحس إنها سحر.</p>
+<p>الفصل ده هيديك الخريطة. مش هتبقى خبير شبكات، بس هتفهم الرحلة اللي الـ <code class="inline-code" dir="ltr">request</code> بيمشيها من browser لسيرفر ويرجع تاني. الـ mental <code class="inline-code" dir="ltr">model</code> ده هيساعدك تحل مشاكل حقيقية زي "<code class="inline-code" dir="ltr">port</code> غلط" أو "<code class="inline-code" dir="ltr">DNS</code> not found" أو "الموقع مش secure".</p>
+<p>الفصل ده بيستخدم diagrams وأمثلة <code class="inline-code" dir="ltr">terminal</code> بدل كود <code class="inline-code" dir="ltr">Java</code> لأن الهدف إنك تفهم مفاهيم البنية التحتية للويب.</p>
+<h2 id="أهداف-التعلم">أهداف التعلم</h2>
+<p>بنهاية الفصل ده هتقدر:</p>
+<ol><li>تشرح الـ <code class="inline-code" dir="ltr">client</code>-<code class="inline-code" dir="ltr">server</code> <code class="inline-code" dir="ltr">model</code> والفرق بين front end وback end.</li><li>توصف <code class="inline-code" dir="ltr">DNS</code> بيعمل إيه وإزاي domain <code class="inline-code" dir="ltr">name</code> بيتحوّل لـ <code class="inline-code" dir="ltr">IP</code> address.</li><li>تشرح <code class="inline-code" dir="ltr">IP</code> addresses و<code class="inline-code" dir="ltr">ports</code> على مستوى مبتدئ، بما فيها 80 و443 و8080.</li><li>توصف خطوة بخطوة اللي بيحصل لما browser يفتح <code class="inline-code" dir="ltr">URL</code>.</li><li>تشرح <code class="inline-code" dir="ltr">HTTPS</code>/<code class="inline-code" dir="ltr">TLS</code> على مستوى مبتدئ وليه الـ certificates مهمة.</li><li>تفرق بين static وdynamic content وتشرح فكرة الـ hosting بشكل بسيط.</li></ol>
+<h2 id="الدروس">الدروس</h2>
+<h3 id="الدرس-111-الـ-clients-والـ-servers-وكود-الـ-back-end-عايش-فين">الدرس 11.1 — الـ <code class="inline-code" dir="ltr">clients</code> والـ <code class="inline-code" dir="ltr">servers</code> وكود الـ <code class="inline-code" dir="ltr">back-end</code> عايش فين</h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> قبل ما تتعلم <code class="inline-code" dir="ltr">HTTP</code> و<code class="inline-code" dir="ltr">APIs</code>، لازم تعرف أنهي جهاز بيطلب الحاجة وأنهي جهاز بيرد.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>الـ <strong><code class="inline-code" dir="ltr">client</code></strong> هو برنامج بيطلب حاجة. المتصفح <code class="inline-code" dir="ltr">client</code> شائع.</li><li>الـ <strong><code class="inline-code" dir="ltr">server</code></strong> هو برنامج (شغال على جهاز) بيستنى <code class="inline-code" dir="ltr">requests</code> ويرد بـ <code class="inline-code" dir="ltr">responses</code>.</li><li>الـ <strong>front end</strong> هو الجزء اللي المستخدم بيتعامل معاه مباشرة (صفحة ويب، <code class="inline-code" dir="ltr">UI</code> بتاع mobile app).</li><li>الـ <strong>back end</strong> هو الجزء اللي بيتعامل مع business rules، والوصول للبيانات، والـ authentication، والـ <code class="inline-code" dir="ltr">responses</code>.</li><li>جهاز واحد فعليًا ممكن يشغّل برامج <code class="inline-code" dir="ltr">server</code> كتير. واللي بيفرق بينهم هو <strong><code class="inline-code" dir="ltr">ports</code></strong>.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">Client</code></strong> — برنامج بيبعت <code class="inline-code" dir="ltr">request</code>.</li><li><strong><code class="inline-code" dir="ltr">Server</code></strong> — برنامج بيستقبل <code class="inline-code" dir="ltr">requests</code> ويرجع <code class="inline-code" dir="ltr">responses</code>.</li><li><strong>Front end</strong> — كود الواجهة اللي المستخدم بيشوفها.</li><li><strong>Back end</strong> — منطق التطبيق من ناحية السيرفر والتعامل مع البيانات.</li><li><strong>Host</strong> — كمبيوتر أو جهاز متوصل بشبكة.</li></ul>
+<p><strong>مثال — flow حقيقي</strong></p>
+<p>لما تفتح موقع بنك:</p>
+<ul><li>المتصفح بتاعك (<code class="inline-code" dir="ltr">client</code>) بيعرض الصفحة وبيبعت <code class="inline-code" dir="ltr">requests</code>.</li><li>كود الـ front end بيشتغل جوه المتصفح وبيعرض الأزرار والفورم.</li><li>سيرفر الـ <code class="inline-code" dir="ltr">back-end</code> بيستقبل <code class="inline-code" dir="ltr">requests</code> زي "<code class="inline-code" dir="ltr">log</code> in" أو "list <code class="inline-code" dir="ltr">transactions</code>"، ويفحص القواعد، ويقرأ بيانات من <code class="inline-code" dir="ltr">database</code>، ويرجع <code class="inline-code" dir="ltr">response</code>.</li></ul>
+<p><strong>تفكيك <code class="inline-code" dir="ltr">URL</code> كمثال:</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">https://api.example.com:443/products/42?sort=price
+\___/   \_____________/ \_/ \_________/ \________/
+scheme  host/domain     port path        query</code></pre></div>
+<ul><li><strong>Scheme</strong> (<code class="inline-code" dir="ltr">https</code>) — أنهي protocol هيتستخدم.</li><li><strong><code class="inline-code" dir="ltr">Host/domain</code></strong> (<code class="inline-code" dir="ltr">api.example.com</code>) — اسم السيرفر اللي هنتواصل معاه.</li><li><strong><code class="inline-code" dir="ltr">Port</code></strong> (<code class="inline-code" dir="ltr">443</code>) — أنهي باب/خدمة على الـ host ده.</li><li><strong><code class="inline-code" dir="ltr">Path</code></strong> (<code class="inline-code" dir="ltr">/products/42</code>) — أنهي <code class="inline-code" dir="ltr">resource/route.</code></li><li><strong><code class="inline-code" dir="ltr">Query</code></strong> (<code class="inline-code" dir="ltr">?sort=price</code>) — <code class="inline-code" dir="ltr">parameters</code> زيادة.</li></ul>
+<p><strong>أخطاء مبتدئين شائعة.</strong></p>
+<ul><li>تفتكر إن "<code class="inline-code" dir="ltr">server</code>" يعني بس كمبيوتر ضخم في <code class="inline-code" dir="ltr">data</code> center. الـ <code class="inline-code" dir="ltr">server</code> هو software بيخدم <code class="inline-code" dir="ltr">requests</code>؛ وممكن يشتغل على لابتوب عادي.</li><li>تفتكر إن front end وback end لازم يبقوا أجهزة مختلفة بس. هم مسؤوليات مختلفة؛ ممكن يتستضافوا منفصلين أو مع بعض.</li></ul>
+<p><strong>تشبيه من الواقع.</strong> المطعم: الصالة والمنيو شبه الـ front end، والزبون هو الـ <code class="inline-code" dir="ltr">client</code>، والمطبخ شبه الـ back end. المطبخ بيستقبل الطلبات، يطبّق القواعد/الوصفات، ويرجع النتيجة.</p>
+<p><strong>متى الـ <code class="inline-code" dir="ltr">back-end</code> developer يستخدم ده.</strong> أي <code class="inline-code" dir="ltr">API</code> بتبنيه هو برنامج <code class="inline-code" dir="ltr">server</code>-side العملاء بينادوه. فهم دور <code class="inline-code" dir="ltr">client</code>/<code class="inline-code" dir="ltr">server</code> بيساعدك تقرر إيه اللي ينتمي للـ <code class="inline-code" dir="ltr">API</code> وإيه اللي ينتمي للـ <code class="inline-code" dir="ltr">UI</code>.</p>
+<h3 id="الدرس-112-dns-وip-addresses-وports-والـ-routing">الدرس 11.2 — <code class="inline-code" dir="ltr">DNS</code> و<code class="inline-code" dir="ltr">IP</code> addresses و<code class="inline-code" dir="ltr">ports</code> والـ routing</h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> الناس بتحب أسماء زي <code class="inline-code" dir="ltr">example.com</code>؛ لكن الشبكات محتاجة عناوين رقمية و<code class="inline-code" dir="ltr">ports</code>.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>أنت بتكتب domain <code class="inline-code" dir="ltr">name</code> في المتصفح.</li><li>النظام بيسأل <strong><code class="inline-code" dir="ltr">DNS</code> resolver</strong> (غالبًا بتاع الـ <code class="inline-code" dir="ltr">ISP</code> أو الشبكة) عن <code class="inline-code" dir="ltr">IP</code> address الخاص بالـ domain ده.</li><li><code class="inline-code" dir="ltr">DNS</code> بيرجع <strong><code class="inline-code" dir="ltr">IP</code> address</strong>.</li><li>المتصفح بيتصل بالـ <code class="inline-code" dir="ltr">IP</code> address ده على <strong><code class="inline-code" dir="ltr">port</code></strong> معين.</li><li>البيانات بتتنقل عبر الشبكات في حتت صغيرة اسمها <strong>packets</strong>. والـ routers بتمرر الـ packets ناحية وجهتها.</li><li><strong><code class="inline-code" dir="ltr">TCP</code></strong> و<strong><code class="inline-code" dir="ltr">UDP</code></strong> هما transport protocols. <code class="inline-code" dir="ltr">TCP</code> بيعتمد على connection وموثوق؛ <code class="inline-code" dir="ltr">UDP</code> أخف وبيتستخدم لما السرعة/قلة الـ overhead تبقى أهم. دي مجرد إشارة دلوقتي.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">DNS</code></strong> (Domain <code class="inline-code" dir="ltr">Name</code> System) — النظام اللي بيترجم أسماء الـ domains لعناوين <code class="inline-code" dir="ltr">IP</code>.</li><li><strong><code class="inline-code" dir="ltr">IP</code> address</strong> — عنوان رقمي لجهاز على شبكة.</li><li><strong>IPv4</strong> — شكل <code class="inline-code" dir="ltr">IP</code> أقدم زي <code class="inline-code" dir="ltr">93.184.216.34</code>.</li><li><strong>IPv6</strong> — شكل <code class="inline-code" dir="ltr">IP</code> أحدث وأطول زي <code class="inline-code" dir="ltr">2606:2800:220:1:248:1893:25c8:1946</code>.</li><li><strong><code class="inline-code" dir="ltr">Port</code></strong> — نقطة رقمية على host خدمة معينة بتستخدمها.</li><li><strong>Packet</strong> — حتة صغيرة من البيانات بتتبعت على الشبكة.</li></ul>
+<p><strong><code class="inline-code" dir="ltr">ports</code> شائعة (على مستوى مبتدئ):</strong></p>
+<div class="table-wrap"><table><thead><tr><th><code class="inline-code" dir="ltr">Port</code></th><th>Typical use</th></tr></thead><tbody><tr><td>80</td><td><code class="inline-code" dir="ltr">HTTP</code> (unencrypted web traffic)</td></tr><tr><td>443</td><td><code class="inline-code" dir="ltr">HTTPS</code> (encrypted web traffic)</td></tr><tr><td>8080</td><td>Common <code class="inline-code" dir="ltr">local/dev</code> <code class="inline-code" dir="ltr">back-end</code> <code class="inline-code" dir="ltr">server</code> <code class="inline-code" dir="ltr">port</code></td></tr></tbody></table></div>
+<p><strong>مثال — افحص بـ <code class="inline-code" dir="ltr">curl</code> (لو متوفر)</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">curl -I https://example.com</code></pre></div>
+<p><strong>الخرج المتوقع (مثال مختصر).</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">HTTP/2 200
+content-type: text/html
+...</code></pre></div>
+<p>ممكن كمان تشوف redirects (<code class="inline-code" dir="ltr">301</code>/<code class="inline-code" dir="ltr">302</code>) حسب الموقع. الملاحظة المهمة هنا: أنت فعلاً استلمت <code class="inline-code" dir="ltr">response</code> من <code class="inline-code" dir="ltr">server</code> بعيد.</p>
+<p><strong>أخطاء مبتدئين شائعة.</strong></p>
+<ul><li>تخلط بين domain <code class="inline-code" dir="ltr">name</code> و<code class="inline-code" dir="ltr">IP</code> address. الـ domain هو الاسم البشري؛ و<code class="inline-code" dir="ltr">DNS</code> بيساعد يوصل للـ <code class="inline-code" dir="ltr">IP</code>.</li><li>تنسى الـ <code class="inline-code" dir="ltr">port</code>. <code class="inline-code" dir="ltr">localhost:3000</code> و<code class="inline-code" dir="ltr">localhost:8080</code> دول خدمتين مختلفتين على نفس الجهاز.</li></ul>
+<p><strong>متى الـ <code class="inline-code" dir="ltr">back-end</code> developer يستخدم ده.</strong> لما التطبيق ما يعرفش يتصل، بتراجع <code class="inline-code" dir="ltr">DNS</code> والـ host والـ <code class="inline-code" dir="ltr">port</code> وإعدادات <code class="inline-code" dir="ltr">firewall/network.</code> تعارض الـ <code class="inline-code" dir="ltr">ports</code> كمان حاجة شائعة جدًا أثناء التطوير المحلي.</p>
+<h3 id="الدرس-113-https-ورحلة-الـ-request-والـ-hosting">الدرس 11.3 — <code class="inline-code" dir="ltr">HTTPS</code> ورحلة الـ <code class="inline-code" dir="ltr">request</code> والـ hosting</h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> محتاج تعرف البيانات بتوصل للسيرفر إزاي بأمان، وإيه نوع المحتوى اللي بيرجع.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>المتصفح بيحل اسم الـ domain عن طريق <code class="inline-code" dir="ltr">DNS</code>.</li><li>بيفتح connection مع <code class="inline-code" dir="ltr">IP</code> السيرفر والـ <code class="inline-code" dir="ltr">port</code>.</li><li>في حالة <code class="inline-code" dir="ltr">HTTPS</code>، المتصفح والسيرفر بيعملوا <strong><code class="inline-code" dir="ltr">TLS</code> handshake</strong> عشان يتفقوا على التشفير ويتأكدوا من certificate السيرفر.</li><li>المتصفح بيبعت <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">request</code>.</li><li>السيرفر بيعالجه ويرجع <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">response</code>.</li><li>المتصفح بيعرض الـ <code class="inline-code" dir="ltr">response</code>. وممكن يعمل <code class="inline-code" dir="ltr">requests</code> تانية لملفات <code class="inline-code" dir="ltr">CSS</code> أو <code class="inline-code" dir="ltr">JS</code> أو <code class="inline-code" dir="ltr">images</code> أو بيانات <code class="inline-code" dir="ltr">API</code>.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">HTTPS</code></strong> — <code class="inline-code" dir="ltr">HTTP</code> فوق <code class="inline-code" dir="ltr">TLS</code>، يعني الاتصال متشفّر.</li><li><strong><code class="inline-code" dir="ltr">TLS</code></strong> — بروتوكول أمان بيشفّر حركة الشبكة.</li><li><strong>Certificate</strong> — مستند رقمي بيساعد يثبت هوية السيرفر.</li><li><strong>Static content</strong> — ملفات بتتقدم زي ما هي (<code class="inline-code" dir="ltr">HTML</code>, <code class="inline-code" dir="ltr">images</code>, <code class="inline-code" dir="ltr">CSS</code>).</li><li><strong>Dynamic content</strong> — محتوى بيتولّد أو بيتجمّع بالكود وقت الطلب.</li><li><strong>Hosting</strong> — تشغيل تطبيقك/ملفاتك على جهاز المستخدمين يقدروا يوصلوله.</li></ul>
+<p><strong>مثال — local vs hosted</strong></p>
+<p>تطبيق <code class="inline-code" dir="ltr">Spring Boot</code> شغال على اللابتوب بتاعك على <code class="inline-code" dir="ltr">http://localhost:8080</code> ده <code class="inline-code" dir="ltr">server</code>. هو محلي لجهازك بس (إلا لو فتحته للعالم). أما الـ hosting فمعناه تحطه على جهاز/إعداد شبكة المستخدمين المقصودين يقدروا يوصلوله.</p>
+<p><strong>أخطاء مبتدئين شائعة.</strong></p>
+<ul><li>تفتكر إن <code class="inline-code" dir="ltr">HTTPS</code> معناها "الموقع آمن من كل حاجة". <code class="inline-code" dir="ltr">HTTPS</code> بتحمي الاتصال؛ لكن التطبيق نفسه لسه ممكن يبقى فيه bugs أو مشاكل أمان.</li><li>تفترض إن الصفحة البطيئة معناها "السيرفر بطيء". ممكن السبب يبقى <code class="inline-code" dir="ltr">DNS</code> أو <code class="inline-code" dir="ltr">TLS</code> أو معالجة الـ <code class="inline-code" dir="ltr">back-end</code> أو <code class="inline-code" dir="ltr">database</code> أو ملفات <code class="inline-code" dir="ltr">front-end</code> كبيرة.</li></ul>
+<p><strong>متى الـ <code class="inline-code" dir="ltr">back-end</code> developer يستخدم ده.</strong> مطورين الـ <code class="inline-code" dir="ltr">back-end</code> بيظبطوا <code class="inline-code" dir="ltr">ports</code> و<code class="inline-code" dir="ltr">TLS</code> certificates وreverse proxies و<code class="inline-code" dir="ltr">environments</code>. وكمان بيستخدموا Network tools في المتصفح عشان يشوفوا الـ <code class="inline-code" dir="ltr">request</code> وقع فين.</p>
+<h2 id="شرح-بصري">شرح بصري</h2>
+<figure class="diagram-block"><div class="diagram-label">مخطط <span dir="ltr">Mermaid</span></div><pre class="code-block mermaid-source" dir="ltr"><code>sequenceDiagram
+    participant U as User
+    participant B as Browser (client)
+    participant D as DNS resolver
+    participant S as Web server
+
+    U-&gt;&gt;B: Enter https://example.com
+    B-&gt;&gt;D: What is the IP for example.com?
+    D--&gt;&gt;B: IP address
+    B-&gt;&gt;S: Connect to IP on port 443
+    B-&gt;&gt;S: TLS handshake (verify certificate, set up encryption)
+    S--&gt;&gt;B: Secure connection ready
+    B-&gt;&gt;S: HTTP request (GET /)
+    S--&gt;&gt;B: HTTP response (HTML/content)
+    B--&gt;&gt;U: Render page</code></pre></figure>
+<p>الرسم ده بيورّي الخطوات الأساسية. الأول الاسم بيتحوّل لـ <code class="inline-code" dir="ltr">IP</code> address. بعدين المتصفح يتصل بالـ <code class="inline-code" dir="ltr">server</code> <code class="inline-code" dir="ltr">port</code>. في حالة <code class="inline-code" dir="ltr">HTTPS</code> بيعمل إعداد للتشفير قبل ما يبعت <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">request</code>. وفي الآخر السيرفر بيرد والمتصفح يعرض الصفحة.</p>
+<p>نظرة نصية بسيطة لنفس الفكرة:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">URL -&gt; DNS lookup -&gt; TCP/TLS connection -&gt; HTTP request -&gt; server logic -&gt; HTTP response -&gt; browser render</code></pre></div>
+<h2 id="lab-عملي-تتبع-request-حقيقي">Lab عملي — تتبّع <code class="inline-code" dir="ltr">request</code> حقيقي</h2>
+<p><strong>الهدف.</strong> تلاحظ web <code class="inline-code" dir="ltr">request</code> حقيقي وتحدد أجزاؤه المهمة.</p>
+<p><strong>المتطلبات.</strong></p>
+<ul><li>اختار موقع عام (مثلًا <code class="inline-code" dir="ltr">https://example.com</code>).</li><li>استخدم يا إما Network tab في <code class="inline-code" dir="ltr">DevTools</code> في المتصفح أو <code class="inline-code" dir="ltr">curl -I</code>.</li><li>سجّل: <code class="inline-code" dir="ltr">URL</code> وscheme وdomain و<code class="inline-code" dir="ltr">status code</code> و<code class="inline-code" dir="ltr">header</code> واحد من الـ <code class="inline-code" dir="ltr">response</code>.</li><li>لو بتستخدم <code class="inline-code" dir="ltr">DevTools</code>، سجّل كمان <code class="inline-code" dir="ltr">request</code> <code class="inline-code" dir="ltr">method</code> وهل اتطلبت ملفات زيادة.</li></ul>
+<p><strong>الخطوات.</strong></p>
+<ol><li>افتح <code class="inline-code" dir="ltr">DevTools</code> في المتصفح (غالبًا F12) وادخل على تبويب Network.</li><li>زور الموقع ودوس على أول document <code class="inline-code" dir="ltr">request</code>.</li><li>دور على <code class="inline-code" dir="ltr">Request</code> <code class="inline-code" dir="ltr">URL</code> و<code class="inline-code" dir="ltr">Method</code> و<code class="inline-code" dir="ltr">Status</code> Code وremote address (لو ظاهر).</li><li>أو شغّل <code class="inline-code" dir="ltr">curl -I https://example.com</code> في <code class="inline-code" dir="ltr">terminal</code>.</li><li>اكتب الأجزاء دي في نوت صغيرة.</li></ol>
+<p><strong>إزاي تشغّل وتتحقق.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">curl -I https://example.com</code></pre></div>
+<p><strong>السلوك أو الخرج المتوقع.</strong> تبقى قادر تشير للـ domain والـ protocol والـ <code class="inline-code" dir="ltr">status code</code> وعلى الأقل <code class="inline-code" dir="ltr">header</code> واحد. ولو ظهر redirect فده طبيعي.</p>
+<details class="content-details"><summary>تلميح 1</summary><div class="details-body"><p>في <code class="inline-code" dir="ltr">DevTools</code>، فلتر بـ "Doc" أو "<code class="inline-code" dir="ltr">HTML</code>" عشان تلاقي <code class="inline-code" dir="ltr">request</code> الصفحة الأساسية.</p></div></details>
+<details class="content-details"><summary>تلميح 2</summary><div class="details-body"><p>لو شوفت <code class="inline-code" dir="ltr">301</code> أو <code class="inline-code" dir="ltr">302</code>، بص على <code class="inline-code" dir="ltr">header</code> اسمه <code class="inline-code" dir="ltr">Location</code>. هو اللي بيقول للمتصفح يروح فين بعد كده.</p></div></details>
+<details class="content-details"><summary>تلميح 3</summary><div class="details-body"><p>لو <code class="inline-code" dir="ltr">curl</code> مش متثبت، استخدم Network tab في المتصفح. الهدف إنك تلاحظ وتفهم، مش الأداة نفسها.</p></div></details>
+<h2 id="تمارين">تمارين</h2>
+<p>جرّب التمارين دي قبل ما تقرأ أي إجابات. مفيش حلول متضمنة في الفصل ده (شوف <code class="inline-code" dir="ltr">../exercises/exercise-solutions-policy.md</code>).</p>
+<h3 id="سهل-وصل-المصطلح-بمعناه">سهل — وصّل المصطلح بمعناه</h3>
+<p>وصّل المصطلحات دي بمعناها: <code class="inline-code" dir="ltr">DNS</code>، <code class="inline-code" dir="ltr">IP</code> address، <code class="inline-code" dir="ltr">port</code>، <code class="inline-code" dir="ltr">HTTPS</code>.</p>
+<p><strong>السلوك المتوقع:</strong> تقدر تعرّف كل واحد في جملة بسيطة.</p>
+<h3 id="متوسط-توقع-اللي-هيحصل">متوسط — توقّع اللي هيحصل</h3>
+<p>مستخدم كتب <code class="inline-code" dir="ltr">http://localhost:8080/api/products</code> في المتصفح. أنهي أجزاء هي الـ scheme والـ host والـ <code class="inline-code" dir="ltr">port</code> والـ <code class="inline-code" dir="ltr">path</code>؟</p>
+<p><strong>السلوك المتوقع:</strong> تحدد الأربع أجزاء صح.</p>
+<h3 id="تحدي-فسر-ليه-صفحة-بطيئة">تحدّي — فسّر ليه صفحة بطيئة</h3>
+<p>صفحة بتاخد 5 ثواني عشان تفتح. اذكر على الأقل 4 أماكن ممكن يحصل فيهم تأخير في رحلة الـ <code class="inline-code" dir="ltr">request</code>.</p>
+<p><strong>السلوك المتوقع:</strong> إجابتك تشمل أكتر من "السيرفر بطيء" (مثلًا <code class="inline-code" dir="ltr">DNS</code>، <code class="inline-code" dir="ltr">TLS</code>، معالجة <code class="inline-code" dir="ltr">back-end</code>، <code class="inline-code" dir="ltr">database</code>، ملفات <code class="inline-code" dir="ltr">front-end</code> كبيرة).</p>
+<h3 id="مراجعة-مفاهيم-git-فصل-10">مراجعة — مفاهيم <code class="inline-code" dir="ltr">Git</code> (فصل 10)</h3>
+<p>ليه مفيد تعمل <code class="inline-code" dir="ltr">commit</code> لكود الـ <code class="inline-code" dir="ltr">back-end</code> قبل ما تغيّر إعدادات deployment أو <code class="inline-code" dir="ltr">configuration</code>؟</p>
+<p><strong>السلوك المتوقع:</strong> تربط version control بالتجربة الآمنة والرجوع لورا (rollback).</p>
+<h2 id="اختبار-سريع">اختبار سريع</h2>
+<p>جاوب على كل الأسئلة قبل ما تفتح الإجابات.</p>
+<ol><li>إيه الفرق بين <code class="inline-code" dir="ltr">client</code> و<code class="inline-code" dir="ltr">server</code>؟</li><li><code class="inline-code" dir="ltr">DNS</code> بيعمل إيه؟</li><li>توقّع: أنهي <code class="inline-code" dir="ltr">port</code> بيستخدم عادةً مع <code class="inline-code" dir="ltr">HTTPS</code>؟</li><li>دور على اللبس: "التطبيق شغال على <code class="inline-code" dir="ltr">localhost:8080</code> بس مش شغال على <code class="inline-code" dir="ltr">localhost:3000</code> يبقى الإنترنت بايظ." إيه التفسير الأحسن؟</li><li>إيه الفرق بين static content وdynamic content؟</li><li>ليه <code class="inline-code" dir="ltr">HTTPS</code> بيستخدم certificate؟</li><li>في الـ <code class="inline-code" dir="ltr">URL</code> ده <code class="inline-code" dir="ltr">https://shop.example.com/orders?status=paid</code>، إيه هو الـ host وإيه هو الـ <code class="inline-code" dir="ltr">query</code>؟</li><li>هل <code class="inline-code" dir="ltr">HTTPS</code> بيضمن إن التطبيق ما فيهوش bugs أمنية؟ ليه أو ليه لأ؟</li></ol>
+<details class="content-details"><summary>الإجابات</summary><div class="details-body"><ol><li>الـ <code class="inline-code" dir="ltr">client</code> بيطلب حاجة؛ والـ <code class="inline-code" dir="ltr">server</code> بيستقبل <code class="inline-code" dir="ltr">requests</code> ويرجع <code class="inline-code" dir="ltr">responses</code>.</li><li><code class="inline-code" dir="ltr">DNS</code> بيترجم domain <code class="inline-code" dir="ltr">name</code> لـ <code class="inline-code" dir="ltr">IP</code> address.</li><li><code class="inline-code" dir="ltr">Port</code> 443 هو اللي بيستخدم عادةً مع <code class="inline-code" dir="ltr">HTTPS</code>.</li><li>غالبًا التطبيق سامع على <code class="inline-code" dir="ltr">port</code> 8080 مش 3000. <code class="inline-code" dir="ltr">ports</code> مختلفة معناها <code class="inline-code" dir="ltr">services/endpoints</code> مختلفة على نفس الـ host.</li><li>الـ static content بيتقدم كملفات محفوظة زي ما هي؛ أما dynamic content فبيتولّد أو بيتجمّع بالكود بناءً على بيانات أو logic أو الطلب نفسه.</li><li>الـ certificate بيساعد المتصفح يتأكد من هوية السيرفر ويدعم إنشاء اتصال <code class="inline-code" dir="ltr">TLS</code> مشفّر.</li><li>الـ host هو <code class="inline-code" dir="ltr">shop.example.com</code>. والـ <code class="inline-code" dir="ltr">query</code> هو <code class="inline-code" dir="ltr">?status=paid</code> (<code class="inline-code" dir="ltr">parameter</code> اسمه <code class="inline-code" dir="ltr">status=paid</code>).</li><li>لأ. <code class="inline-code" dir="ltr">HTTPS</code> بتحمي الاتصال أثناء النقل، لكن التطبيق لسه ممكن يبقى فيه bugs زي broken access control أو injection vulnerabilities.</li></ol></div></details>
+<h2 id="ملخص-الفصل">ملخص الفصل</h2>
+<ul><li>الويب شغال بنموذج <code class="inline-code" dir="ltr">client</code>-<code class="inline-code" dir="ltr">server</code>: <code class="inline-code" dir="ltr">clients</code> بتطلب و<code class="inline-code" dir="ltr">servers</code> بترد.</li><li><code class="inline-code" dir="ltr">DNS</code> بيحوّل أسماء الـ domains لعناوين <code class="inline-code" dir="ltr">IP</code>؛ والـ <code class="inline-code" dir="ltr">ports</code> بتحدد خدمات معينة على host.</li><li><code class="inline-code" dir="ltr">HTTPS</code> بيضيف تشفير <code class="inline-code" dir="ltr">TLS</code> وفحص هوية معتمد على certificate.</li><li>فتح <code class="inline-code" dir="ltr">URL</code> بيشمل <code class="inline-code" dir="ltr">DNS</code>، ثم connection/<code class="inline-code" dir="ltr">TLS</code>، ثم <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">request/response</code>، ثم rendering.</li><li>الـ static content بيتقدم زي ما هو؛ والـ dynamic content بيتبني بمنطق الـ <code class="inline-code" dir="ltr">back-end</code>.</li><li>الـ hosting بيخلّي السيرفر متاح لناس غير جهازك أنت.</li></ul>
+<h2 id="checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</h2>
+<ul><li>[ ] أقدر أشرح <code class="inline-code" dir="ltr">client</code> و<code class="inline-code" dir="ltr">server</code> وfront end وback end بمثال واضح.</li><li>[ ] أقدر أفكك <code class="inline-code" dir="ltr">URL</code> لـ scheme وhost و<code class="inline-code" dir="ltr">port</code> و<code class="inline-code" dir="ltr">path</code> و<code class="inline-code" dir="ltr">query</code>.</li><li>[ ] أقدر أشرح <code class="inline-code" dir="ltr">DNS</code> و<code class="inline-code" dir="ltr">IP</code> addresses بيعملوا إيه.</li><li>[ ] أقدر أوصف ليه <code class="inline-code" dir="ltr">ports</code> زي 80 و443 و8080 مهمة.</li><li>[ ] أقدر أشرح الفكرة الأساسية لـ <code class="inline-code" dir="ltr">HTTPS</code>/<code class="inline-code" dir="ltr">TLS</code>/certificate.</li><li>[ ] أقدر أتتبع الخطوات الأساسية لفتح <code class="inline-code" dir="ltr">URL</code> في المتصفح.</li><li>[ ] أقدر أفرق بين static وdynamic content.</li></ul>
+<h2 id="الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</h2>
+<p>دلوقتي أنت فهمت إزاي الـ <code class="inline-code" dir="ltr">clients</code> توصل للـ <code class="inline-code" dir="ltr">servers</code>. الخطوة اللي بعدها إنك تفهم اللغة اللي بيتكلموا بيها: <code class="inline-code" dir="ltr">HTTP</code>. في <a href="12-http-and-rest-api-fundamentals.html">فصل 12 — أساسيات undefined والـ undefined</a> هتتعلم <code class="inline-code" dir="ltr">requests</code> و<code class="inline-code" dir="ltr">responses</code> و<code class="inline-code" dir="ltr">methods</code> و<code class="inline-code" dir="ltr">status</code> codes و<code class="inline-code" dir="ltr">JSON</code>، وإزاي تصمم <code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">APIs</code> بسيطة.</p>
+<h2 id="مصادر-إضافية">مصادر إضافية</h2>
+<ul><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works" target="_blank" rel="noopener">undefined: How the Web works</a> — شرح مبسط لمسار طلب الويب.</li><li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL" target="_blank" rel="noopener">undefined: What is a undefined?</a> — دليل رسمي لأجزاء الـ <code class="inline-code" dir="ltr">URL</code>.</li><li><a href="https://www.cloudflare.com/learning/dns/what-is-dns/" target="_blank" rel="noopener">Cloudflare Learning: What is undefined?</a> — شرح واضح لـ <code class="inline-code" dir="ltr">DNS</code>.</li><li><a href="https://www.cloudflare.com/learning/ssl/what-is-https/" target="_blank" rel="noopener">Cloudflare Learning: What is undefined?</a> — نظرة مبسطة على <code class="inline-code" dir="ltr">HTTPS</code>/<code class="inline-code" dir="ltr">TLS</code>.</li></ul>
+<hr>
+<h2 id="navigation">Navigation</h2>
+<ul><li><a href="10-git-and-github-fundamentals.html">السابق: فصل 10 — أساسيات undefined وundefined</a></li><li><a href="../index.html">صفحة الكورس الرئيسية</a></li><li><a href="12-http-and-rest-api-fundamentals.html">التالي: فصل 12 — أساسيات undefined والـ undefined →</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="10-git-and-github-fundamentals.html"><span class="pager-label">السابق</span><span class="pager-title">10 — أساسيات Git وGitHub</span></a>
+            <a class="pager-link next" href="12-http-and-rest-api-fundamentals.html"><span class="pager-label">التالي</span><span class="pager-title">12 — أساسيات HTTP والـ REST API</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</a>
+<a class="toc-link toc-l2" href="#أهداف-التعلم">أهداف التعلم</a>
+<a class="toc-link toc-l2" href="#الدروس">الدروس</a>
+<a class="toc-link toc-l3" href="#الدرس-111-الـ-clients-والـ-servers-وكود-الـ-back-end-عايش-فين">الدرس 11.1 — الـ clients والـ servers وكود الـ back-end عايش فين</a>
+<a class="toc-link toc-l3" href="#الدرس-112-dns-وip-addresses-وports-والـ-routing">الدرس 11.2 — DNS وIP addresses وports والـ routing</a>
+<a class="toc-link toc-l3" href="#الدرس-113-https-ورحلة-الـ-request-والـ-hosting">الدرس 11.3 — HTTPS ورحلة الـ request والـ hosting</a>
+<a class="toc-link toc-l2" href="#شرح-بصري">شرح بصري</a>
+<a class="toc-link toc-l2" href="#lab-عملي-تتبع-request-حقيقي">Lab عملي — تتبّع request حقيقي</a>
+<a class="toc-link toc-l2" href="#تمارين">تمارين</a>
+<a class="toc-link toc-l3" href="#سهل-وصل-المصطلح-بمعناه">سهل — وصّل المصطلح بمعناه</a>
+<a class="toc-link toc-l3" href="#متوسط-توقع-اللي-هيحصل">متوسط — توقّع اللي هيحصل</a>
+<a class="toc-link toc-l3" href="#تحدي-فسر-ليه-صفحة-بطيئة">تحدّي — فسّر ليه صفحة بطيئة</a>
+<a class="toc-link toc-l3" href="#مراجعة-مفاهيم-git-فصل-10">مراجعة — مفاهيم Git (فصل 10)</a>
+<a class="toc-link toc-l2" href="#اختبار-سريع">اختبار سريع</a>
+<a class="toc-link toc-l2" href="#ملخص-الفصل">ملخص الفصل</a>
+<a class="toc-link toc-l2" href="#checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</a>
+<a class="toc-link toc-l2" href="#الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</a>
+<a class="toc-link toc-l2" href="#مصادر-إضافية">مصادر إضافية</a>
+<a class="toc-link toc-l2" href="#navigation">Navigation</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

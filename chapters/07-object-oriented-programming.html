@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>07 — Object-Oriented Programming — Java Backend From Zero</title>
+  <meta name="description" content="07 — Object-Oriented Programming - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="../setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item active" href="07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="../projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="../projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="../projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="../projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="../exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">07 — Object-Oriented Programming</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="chapters/07-object-oriented-programming.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>الفصول</span>
+          </div>
+          <h1 id="فصل-07-object-oriented-programming">فصل 07 — <code class="inline-code" dir="ltr">Object-Oriented Programming</code></h1>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>مستوى الصعوبة</strong></td><td>مبتدئ</td></tr><tr><td><strong>الوقت المتوقع</strong></td><td>8–10 ساعات (تقدير تقريبي مش وعد)</td></tr><tr><td><strong>المتطلبات قبل الفصل</strong></td><td><a href="06-arrays-strings-and-basic-data-structures.html">فصل 06 — undefined و undefined وهياكل البيانات الأساسية</a></td></tr><tr><td><strong>بعد الفصل ده هتقدر</strong></td><td>هتقدر تمثّل حاجات من الواقع كـ <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">classes</code> و <code class="inline-code" dir="ltr">objects</code>، وتستخدم encapsulation و inheritance و <code class="inline-code" dir="ltr">interfaces</code> و polymorphism علشان تبني برنامج صغير بشكل أوضح.</td></tr></tbody></table></div>
+<h2 id="ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</h2>
+<p>لحد دلوقتي برامجك غالبًا كانت بتخزن الـ <code class="inline-code" dir="ltr">data</code> في <code class="inline-code" dir="ltr">variables</code> منفصلة وتشتغل عليها بـ <code class="inline-code" dir="ltr">methods</code>. ده شغال في المهام الصغيرة، لكن أنظمة الـ <code class="inline-code" dir="ltr">back-end</code> الحقيقية بتدير قطع <code class="inline-code" dir="ltr">data</code> كتير مرتبطة ببعض في نفس الوقت: customers، orders، products، payments، messages. لما تسيب كل ده في <code class="inline-code" dir="ltr">variables</code> متبعترة الموضوع بسرعة يبقى ملخبط ومعرض للأخطاء.</p>
+<p><strong><code class="inline-code" dir="ltr">Object-Oriented Programming</code></strong> (وغالبًا بنختصرها <strong><code class="inline-code" dir="ltr">OOP</code></strong>) هي طريقة لتنظيم الكود حوالين "حاجات" ليها <code class="inline-code" dir="ltr">data</code> وليها <code class="inline-code" dir="ltr">behavior</code>. يعني <code class="inline-code" dir="ltr">Product</code> ممكن يعرف اسمه وسعره، وكمان يقدر يحسب label للعرض. الأسلوب ده قريب من طريقة تفكير مطوري الـ <code class="inline-code" dir="ltr">back-end</code> في الـ domain <code class="inline-code" dir="ltr">models</code> (المفاهيم الحقيقية اللي النظام بيديرها).</p>
+<p>مش لازم تستخدم كل ميزة من <code class="inline-code" dir="ltr">OOP</code> في كل برنامج. هدف الفصل ده إنك تبني mental <code class="inline-code" dir="ltr">model</code> واضح: يعني إيه <code class="inline-code" dir="ltr">classes</code> و <code class="inline-code" dir="ltr">objects</code>، إزاي نحمي الـ <code class="inline-code" dir="ltr">data</code>، إزاي الأنواع تبقى مرتبطة ببعض، وإزاي تختار تصميم بسيط. الأفكار دي هتشوفها في أي <code class="inline-code" dir="ltr">Java</code> codebase تقريبًا.</p>
+<h2 id="أهداف-التعلم">أهداف التعلم</h2>
+<p>بنهاية الفصل ده هتكون قادر إنك:</p>
+<ol><li>تشرح الفرق بين <strong><code class="inline-code" dir="ltr">class</code></strong> و <strong><code class="inline-code" dir="ltr">object</code></strong> وتعمل <code class="inline-code" dir="ltr">objects</code> باستخدام <code class="inline-code" dir="ltr">new</code>.</li><li>تعرّف <code class="inline-code" dir="ltr">fields</code> و <code class="inline-code" dir="ltr">methods</code> و <code class="inline-code" dir="ltr">constructors</code> (بما فيها overloaded <code class="inline-code" dir="ltr">constructors</code>) وتستخدم <code class="inline-code" dir="ltr">this</code> صح.</li><li>تطبق <strong>encapsulation</strong> عن طريق جعل الـ <code class="inline-code" dir="ltr">fields</code> private وتوفير وصول متحكم فيه بـ <code class="inline-code" dir="ltr">getters</code> و <code class="inline-code" dir="ltr">setters</code>.</li><li>تفرق بين <strong>static</strong> members و <strong><code class="inline-code" dir="ltr">instance</code></strong> members وتستخدم <code class="inline-code" dir="ltr">static final</code> للـ <code class="inline-code" dir="ltr">constants</code>.</li><li>تستخدم <strong>inheritance</strong> بـ <code class="inline-code" dir="ltr">extends</code> و <code class="inline-code" dir="ltr">super</code>، وتشرح الفرق بين <code class="inline-code" dir="ltr">overriding</code> و <code class="inline-code" dir="ltr">overloading</code>.</li><li>توضح <strong>polymorphism</strong> عن طريق استخدام <code class="inline-code" dir="ltr">variable</code> من نوع <code class="inline-code" dir="ltr">supertype</code> يشير لأكثر من <code class="inline-code" dir="ltr">subtype</code> <code class="inline-code" dir="ltr">object</code>.</li><li>تختار بشكل مناسب بين <strong>abstract <code class="inline-code" dir="ltr">classes</code></strong> و <strong><code class="inline-code" dir="ltr">interfaces</code></strong> و <strong><code class="inline-code" dir="ltr">enums</code></strong> و <strong><code class="inline-code" dir="ltr">records</code></strong> لمهام modeling بسيطة.</li><li>تنظم الـ <code class="inline-code" dir="ltr">classes</code> باستخدام <strong><code class="inline-code" dir="ltr">packages</code></strong> و <code class="inline-code" dir="ltr">import</code> و access modifiers.</li></ol>
+<h2 id="الدروس">الدروس</h2>
+<h3 id="الدرس-071-classes-و-objects-و-fields-و-constructors">الدرس 07.1 — <code class="inline-code" dir="ltr">Classes</code> و <code class="inline-code" dir="ltr">Objects</code> و <code class="inline-code" dir="ltr">Fields</code> و <code class="inline-code" dir="ltr">Constructors</code></h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> لما <code class="inline-code" dir="ltr">data</code> تبقى مرتبطة ببعض (منتج له اسم وسعر و <code class="inline-code" dir="ltr">id</code>)، يبقى <code class="inline-code" dir="ltr">variables</code> منفصلة زي <code class="inline-code" dir="ltr">productName</code> و <code class="inline-code" dir="ltr">productPrice</code> و <code class="inline-code" dir="ltr">productId</code> صعبة في الإدارة. الـ <code class="inline-code" dir="ltr">class</code> بتجمع الـ <code class="inline-code" dir="ltr">data</code> والـ <code class="inline-code" dir="ltr">behavior</code> المرتبطين في <code class="inline-code" dir="ltr">type</code> واحد.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>بتعرّف <strong><code class="inline-code" dir="ltr">class</code></strong> — وهي <code class="inline-code" dir="ltr">blueprint</code> بتوصف أنهي <code class="inline-code" dir="ltr">data</code> (<code class="inline-code" dir="ltr">fields</code>) وأنهي actions (<code class="inline-code" dir="ltr">methods</code>) تبع النوع ده.</li><li>بتعمل <strong><code class="inline-code" dir="ltr">object</code></strong> — <code class="inline-code" dir="ltr">instance</code> حقيقية مبنية من الـ <code class="inline-code" dir="ltr">blueprint</code> — باستخدام كلمة <code class="inline-code" dir="ltr">new</code>.</li><li>كل <code class="inline-code" dir="ltr">object</code> ليه نسخة خاصة بيه من <strong><code class="inline-code" dir="ltr">instance</code> <code class="inline-code" dir="ltr">fields</code></strong>.</li><li>الـ <strong><code class="inline-code" dir="ltr">constructor</code></strong> بلوك خاص شبه <code class="inline-code" dir="ltr">method</code> بيشتغل لما <code class="inline-code" dir="ltr">object</code> يتعمل. اسمه نفس اسم الـ <code class="inline-code" dir="ltr">class</code> ومافيهوش return <code class="inline-code" dir="ltr">type</code>.</li><li>لو ما كتبتش أي <code class="inline-code" dir="ltr">constructor</code>، <code class="inline-code" dir="ltr">Java</code> بتوفر default <code class="inline-code" dir="ltr">no-argument</code> <code class="inline-code" dir="ltr">constructor</code>. لكن لو كتبت أي <code class="inline-code" dir="ltr">constructor</code>، <code class="inline-code" dir="ltr">Java</code> مش هتوفر الافتراضي ده تلقائيًا.</li><li><code class="inline-code" dir="ltr">this</code> بتشير إلى "الـ <code class="inline-code" dir="ltr">object</code> الحالي". ودي مفيدة لما اسم الـ <code class="inline-code" dir="ltr">parameter</code> يبقى نفس اسم الـ <code class="inline-code" dir="ltr">field</code>.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">Class</code></strong> — <code class="inline-code" dir="ltr">blueprint</code> بتعرّف الـ <code class="inline-code" dir="ltr">fields</code> والـ <code class="inline-code" dir="ltr">methods</code> اللي نوع <code class="inline-code" dir="ltr">object</code> معين بيملكها.</li><li><strong><code class="inline-code" dir="ltr">Object</code></strong> — <code class="inline-code" dir="ltr">instance</code> محددة اتعملت من <code class="inline-code" dir="ltr">class</code>.</li><li><strong><code class="inline-code" dir="ltr">Field</code></strong> — <code class="inline-code" dir="ltr">variable</code> تبع <code class="inline-code" dir="ltr">object</code> (أو تبع <code class="inline-code" dir="ltr">class</code> لو static).</li><li><strong><code class="inline-code" dir="ltr">Constructor</code></strong> — كود بيشتغل وقت إنشاء الـ <code class="inline-code" dir="ltr">object</code> علشان يجهزه.</li><li><strong><code class="inline-code" dir="ltr">this</code></strong> — <code class="inline-code" dir="ltr">reference</code> للـ <code class="inline-code" dir="ltr">object</code> الحالي.</li><li><strong><code class="inline-code" dir="ltr">Instance</code></strong> — <code class="inline-code" dir="ltr">object</code> ملموس واحد معمول من <code class="inline-code" dir="ltr">class</code>.</li></ul>
+<p><strong>مثال — <code class="inline-code" dir="ltr">ProductDemo.java</code></strong></p>
+<p>احفظه باسم <code class="inline-code" dir="ltr">ProductDemo.java</code>.</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">class Product {
+    String name;
+    double price;
+    int stock;
+
+    Product() {
+        this(&quot;Unnamed&quot;, 0.0, 0);
+    }
+
+    Product(String name, double price, int stock) {
+        this.name = name;
+        this.price = price;
+        this.stock = stock;
+    }
+
+    String label() {
+        return name + &quot; costs $&quot; + price + &quot; (&quot; + stock + &quot; in stock)&quot;;
+    }
+}
+
+public class ProductDemo {
+    public static void main(String[] args) {
+        Product p1 = new Product(&quot;Notebook&quot;, 4.99, 30);
+        Product p2 = new Product();
+
+        System.out.println(p1.label());
+        System.out.println(p2.label());
+        System.out.println(p1.name);
+    }
+}</code></pre></div>
+<p><strong>تشغّله إزاي.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac ProductDemo.java
+java ProductDemo</code></pre></div>
+<p><strong>الـ <code class="inline-code" dir="ltr">output</code> المتوقع.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Notebook costs $4.99 (30 in stock)
+Unnamed costs $0.0 (0 in stock)
+Notebook</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">class Product { ... }</code> — بيعرّف الـ <code class="inline-code" dir="ltr">blueprint</code>. مش <code class="inline-code" dir="ltr">public</code> هنا لأن ملف <code class="inline-code" dir="ltr">.java</code> واحد ممكن يحتوي على public <code class="inline-code" dir="ltr">class</code> واحدة بنفس اسم الملف وكمان <code class="inline-code" dir="ltr">classes</code> تانية غير public.</li><li><code class="inline-code" dir="ltr">String name; double price; int stock;</code> — <code class="inline-code" dir="ltr">instance</code> <code class="inline-code" dir="ltr">fields</code>. كل <code class="inline-code" dir="ltr">object</code> من <code class="inline-code" dir="ltr">Product</code> بياخد قيمه الخاصة.</li><li><code class="inline-code" dir="ltr">Product() { this(&quot;Unnamed&quot;, 0.0, 0); }</code> — <code class="inline-code" dir="ltr">no-argument</code> <code class="inline-code" dir="ltr">constructor</code> بينادي الـ <code class="inline-code" dir="ltr">constructor</code> التاني. ده بيمنع تكرار كود التهيئة.</li><li><code class="inline-code" dir="ltr">Product(String name, double price, int stock) { ... }</code> — parameterized <code class="inline-code" dir="ltr">constructor</code>. ده اسمه <strong><code class="inline-code" dir="ltr">constructor</code> <code class="inline-code" dir="ltr">overloading</code></strong> (نفس الاسم، قائمة <code class="inline-code" dir="ltr">parameters</code> مختلفة).</li><li><code class="inline-code" dir="ltr">this.name = name;</code> — بيحط قيمة الـ <code class="inline-code" dir="ltr">parameter</code> في <code class="inline-code" dir="ltr">field</code> الـ <code class="inline-code" dir="ltr">object</code>. من غير <code class="inline-code" dir="ltr">this</code>، السطر <code class="inline-code" dir="ltr">name = name</code> كان هيعيّن الـ <code class="inline-code" dir="ltr">parameter</code> لنفسه.</li><li><code class="inline-code" dir="ltr">String label() { ... }</code> — <code class="inline-code" dir="ltr">instance</code> <code class="inline-code" dir="ltr">method</code> بتستخدم <code class="inline-code" dir="ltr">data</code> الـ <code class="inline-code" dir="ltr">object</code> نفسه.</li><li><code class="inline-code" dir="ltr">new Product(&quot;Notebook&quot;, 4.99, 30)</code> — بتعمل <code class="inline-code" dir="ltr">object</code> وتشغّل الـ <code class="inline-code" dir="ltr">constructor</code> المناسب.</li><li><code class="inline-code" dir="ltr">p1.name</code> — بيوصل للـ <code class="inline-code" dir="ltr">field</code> مباشرة (هنحسّن ده بالـ encapsulation بعد شوية).</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>تنسى <code class="inline-code" dir="ltr">new</code> وتكتب <code class="inline-code" dir="ltr">Product p1 = Product(...);</code> — الـ <code class="inline-code" dir="ltr">constructors</code> بتتنادى بـ <code class="inline-code" dir="ltr">new</code>. من غيرها الكود مش هيتعمله <code class="inline-code" dir="ltr">compile</code>.</li><li>تكتب return <code class="inline-code" dir="ltr">type</code> على <code class="inline-code" dir="ltr">constructor</code> زي <code class="inline-code" dir="ltr">void Product()</code> — كده بتتحول لـ <code class="inline-code" dir="ltr">method</code> عادية، مش <code class="inline-code" dir="ltr">constructor</code>.</li></ul>
+<p><strong>تشبيه من الحياة.</strong> الـ <code class="inline-code" dir="ltr">class</code> زي <code class="inline-code" dir="ltr">blueprint</code> لبيت. الـ <code class="inline-code" dir="ltr">blueprint</code> مش بيت تعيش فيه؛ هو بس بيوصف البيت هيبقى فيه إيه. كل <code class="inline-code" dir="ltr">object</code> هو بيت حقيقي اتبنى من الـ <code class="inline-code" dir="ltr">blueprint</code> ده، وليه لونه وأثاثه الخاص.</p>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> بيستخدم ده.</strong> كود الـ <code class="inline-code" dir="ltr">back-end</code> بيمثل مفاهيم الـ domain كـ <code class="inline-code" dir="ltr">classes</code>: <code class="inline-code" dir="ltr">User</code>, <code class="inline-code" dir="ltr">Order</code>, <code class="inline-code" dir="ltr">Invoice</code>, <code class="inline-code" dir="ltr">PaymentRequest</code>. كل <code class="inline-code" dir="ltr">object</code> بيشيل <code class="inline-code" dir="ltr">data</code> سجل حقيقي واحد بيتعالج.</p>
+<h3 id="الدرس-072-encapsulation-و-static-members-و-enumsrecords">الدرس 07.2 — <code class="inline-code" dir="ltr">Encapsulation</code> و Static members و <code class="inline-code" dir="ltr">Enums</code>/<code class="inline-code" dir="ltr">Records</code></h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> لو أي كود يقدر يغيّر أي <code class="inline-code" dir="ltr">field</code> مباشرة، <code class="inline-code" dir="ltr">data</code> غلط هتدخل بسهولة (<code class="inline-code" dir="ltr">price = -100</code>). الـ encapsulation بتحمي <code class="inline-code" dir="ltr">data</code> الـ <code class="inline-code" dir="ltr">object</code> وبتديك مكان واحد تفرض فيه القواعد.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>خلّي الـ <code class="inline-code" dir="ltr">fields</code> <code class="inline-code" dir="ltr">private</code> عشان الكود اللي جوه نفس الـ <code class="inline-code" dir="ltr">class</code> بس هو اللي يوصلها مباشرة.</li><li>وفّر <strong><code class="inline-code" dir="ltr">getters</code></strong> (<code class="inline-code" dir="ltr">methods</code> بترجع قيمة) و <strong><code class="inline-code" dir="ltr">setters</code></strong> (<code class="inline-code" dir="ltr">methods</code> بتتحقق وتضبط قيمة) لما تحتاج وصول من بره.</li><li>أعضاء <strong><code class="inline-code" dir="ltr">static</code></strong> بتبقى تبع الـ <code class="inline-code" dir="ltr">class</code> نفسها، مش تبع <code class="inline-code" dir="ltr">object</code> واحد. كل الـ <code class="inline-code" dir="ltr">objects</code> بتشترك في static <code class="inline-code" dir="ltr">field</code> واحدة.</li><li><strong><code class="inline-code" dir="ltr">static final</code></strong> <code class="inline-code" dir="ltr">field</code> هو <code class="inline-code" dir="ltr">constant</code>: قيمة مشتركة واحدة ما تتغيرش.</li><li><strong><code class="inline-code" dir="ltr">enum</code></strong> بيعرف مجموعة ثابتة من قيم ليها أسماء (زي الحالات/statuses).</li><li><strong><code class="inline-code" dir="ltr">record</code></strong> (من <code class="inline-code" dir="ltr">Java</code> 16+) هو نوع مختصر لـ immutable <code class="inline-code" dir="ltr">data</code> carrier. الـ <code class="inline-code" dir="ltr">compiler</code> بيولّد لك الـ <code class="inline-code" dir="ltr">constructor</code> والـ accessors و <code class="inline-code" dir="ltr">equals</code> و <code class="inline-code" dir="ltr">hashCode</code> و <code class="inline-code" dir="ltr">toString</code>.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">Encapsulation</code></strong> — إخفاء الـ <code class="inline-code" dir="ltr">data</code> الداخلية وكشف عمليات متحكم فيها.</li><li><strong><code class="inline-code" dir="ltr">Getter</code> / <code class="inline-code" dir="ltr">setter</code></strong> — <code class="inline-code" dir="ltr">methods</code> لقراءة أو تحديث <code class="inline-code" dir="ltr">field</code> private.</li><li><strong>Static member</strong> — <code class="inline-code" dir="ltr">field</code> أو <code class="inline-code" dir="ltr">method</code> تبع الـ <code class="inline-code" dir="ltr">class</code>، مش <code class="inline-code" dir="ltr">object</code> واحد.</li><li><strong><code class="inline-code" dir="ltr">Constant</code></strong> — قيمة ما تتغيرش، وغالبًا بتتعلن كـ <code class="inline-code" dir="ltr">static final</code>.</li><li><strong><code class="inline-code" dir="ltr">Enum</code></strong> — <code class="inline-code" dir="ltr">type</code> فيه قائمة ثابتة من <code class="inline-code" dir="ltr">constants</code> بأسماء.</li><li><strong><code class="inline-code" dir="ltr">Record</code></strong> — نوع <code class="inline-code" dir="ltr">Java</code> مختصر لـ immutable <code class="inline-code" dir="ltr">data</code> (<code class="inline-code" dir="ltr">data</code> مش المفروض تتغير بعد الإنشاء).</li></ul>
+<p><strong>مثال — <code class="inline-code" dir="ltr">AccountDemo.java</code></strong></p>
+<p>احفظه باسم <code class="inline-code" dir="ltr">AccountDemo.java</code>.</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">enum AccountStatus {
+    ACTIVE, SUSPENDED
+}
+
+record Money(String currency, double amount) { }
+
+class Account {
+    private static int nextId = 1;
+    public static final String BANK_NAME = &quot;Example Bank&quot;;
+
+    private final int id;
+    private String owner;
+    private double balance;
+    private AccountStatus status;
+
+    Account(String owner, double balance) {
+        this.id = nextId++;
+        this.owner = owner;
+        setBalance(balance);
+        this.status = AccountStatus.ACTIVE;
+    }
+
+    public int getId() { return id; }
+    public String getOwner() { return owner; }
+    public double getBalance() { return balance; }
+    public AccountStatus getStatus() { return status; }
+
+    public void setBalance(double balance) {
+        if (balance &lt; 0) {
+            throw new IllegalArgumentException(&quot;Balance cannot be negative&quot;);
+        }
+        this.balance = balance;
+    }
+
+    public void deposit(double amount) {
+        if (amount &lt;= 0) {
+            throw new IllegalArgumentException(&quot;Deposit must be positive&quot;);
+        }
+        balance += amount;
+    }
+}
+
+public class AccountDemo {
+    public static void main(String[] args) {
+        Account a = new Account(&quot;Mina&quot;, 100.0);
+        Account b = new Account(&quot;Omar&quot;, 50.0);
+        a.deposit(25.0);
+
+        Money m = new Money(&quot;USD&quot;, a.getBalance());
+        System.out.println(BANK_NAME_PREFIX() + a.getId() + &quot; &quot; + a.getOwner());
+        System.out.println(&quot;Balance: &quot; + m.amount() + &quot; &quot; + m.currency());
+        System.out.println(&quot;Second id: &quot; + b.getId());
+        System.out.println(&quot;Status: &quot; + a.getStatus());
+    }
+
+    static String BANK_NAME_PREFIX() {
+        return Account.BANK_NAME + &quot; - Account &quot;;
+    }
+}</code></pre></div>
+<p><strong>تشغّله إزاي.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac AccountDemo.java
+java AccountDemo</code></pre></div>
+<p><strong>الـ <code class="inline-code" dir="ltr">output</code> المتوقع.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Example Bank - Account 1 Mina
+Balance: 125.0 USD
+Second id: 2
+Status: ACTIVE</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">enum AccountStatus { ACTIVE, SUSPENDED }</code> — بيحدد الحالة لقيم معروفة. مش هتقدر بالغلط تحط <code class="inline-code" dir="ltr">&quot;actve&quot;</code>.</li><li><code class="inline-code" dir="ltr">record Money(String currency, double amount) { }</code> — بيعمل immutable <code class="inline-code" dir="ltr">data</code> carrier. <code class="inline-code" dir="ltr">m.amount()</code> ده accessor <code class="inline-code" dir="ltr">method</code> اتولد لك.</li><li><code class="inline-code" dir="ltr">private static int nextId = 1;</code> — عداد مشترك لكل <code class="inline-code" dir="ltr">objects</code> الـ <code class="inline-code" dir="ltr">Account</code>.</li><li><code class="inline-code" dir="ltr">public static final String BANK_NAME = &quot;Example Bank&quot;;</code> — <code class="inline-code" dir="ltr">constant</code>. <code class="inline-code" dir="ltr">final</code> معناها ما تتعملهاش reassignment.</li><li><code class="inline-code" dir="ltr">private final int id;</code> — <code class="inline-code" dir="ltr">final</code> معناها إن الـ <code class="inline-code" dir="ltr">id</code> بيتحدد مرة واحدة ومش بيتغير.</li><li><code class="inline-code" dir="ltr">setBalance</code> بتتحقق من الـ <code class="inline-code" dir="ltr">input</code> وبتعمل throw لـ <code class="inline-code" dir="ltr">exception</code> لو الـ <code class="inline-code" dir="ltr">data</code> غلط (الـ <code class="inline-code" dir="ltr">exceptions</code> هنتكلم عنها بعمق في فصل 09).</li><li><code class="inline-code" dir="ltr">nextId++</code> بيدي كل account رقم <code class="inline-code" dir="ltr">id</code> مميز.</li><li><code class="inline-code" dir="ltr">m.amount()</code> / <code class="inline-code" dir="ltr">m.currency()</code> — accessors بتوع الـ <code class="inline-code" dir="ltr">record</code> (خد بالك: مش <code class="inline-code" dir="ltr">getAmount()</code>).</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>تخلي كل <code class="inline-code" dir="ltr">field</code> <code class="inline-code" dir="ltr">public</code> "علشان أسهل" — ده بيشيل التحكم وبيخلّي الـ bugs أصعب في التتبع.</li><li>تستخدم static <code class="inline-code" dir="ltr">field</code> وإنت تقصد <code class="inline-code" dir="ltr">instance</code> <code class="inline-code" dir="ltr">field</code> — لو <code class="inline-code" dir="ltr">balance</code> كانت static كان كل حساب هيشترك في نفس الرصيد.</li></ul>
+<p><strong>تشبيه من الحياة.</strong> الـ <code class="inline-code" dir="ltr">ATM</code> بيسمحلك تودع أو تسحب من خلال أزرار (<code class="inline-code" dir="ltr">methods</code>) لكنه مش بيسيبك تفتح الماكينة وتكتب الرصيد بإيدك مباشرة. الـ encapsulation نفس الفكرة.</p>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> بيستخدم ده.</strong> الـ <code class="inline-code" dir="ltr">entities</code> ونماذج <code class="inline-code" dir="ltr">request/response</code> بتستخدم private <code class="inline-code" dir="ltr">fields</code> و <code class="inline-code" dir="ltr">constructors</code> متحكم فيها. الـ <code class="inline-code" dir="ltr">enums</code> بتمثل حالات زي <code class="inline-code" dir="ltr">ORDER_PENDING</code>/<code class="inline-code" dir="ltr">ORDER_PAID</code>. والـ <code class="inline-code" dir="ltr">records</code> بتستخدم كتير لـ <code class="inline-code" dir="ltr">DTO</code>-like carriers بسيطة (هتقابل <code class="inline-code" dir="ltr">DTOs</code> في فصل 18).</p>
+<h3 id="الدرس-073-inheritance-و-polymorphism-و-interfaces-و-packages">الدرس 07.3 — <code class="inline-code" dir="ltr">Inheritance</code> و <code class="inline-code" dir="ltr">Polymorphism</code> و <code class="inline-code" dir="ltr">Interfaces</code> و <code class="inline-code" dir="ltr">Packages</code></h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> بعض الأنواع هي نسخ متخصصة من أنواع تانية. <code class="inline-code" dir="ltr">DigitalProduct</code> هو نوع من <code class="inline-code" dir="ltr">Product</code> بس عنده download <code class="inline-code" dir="ltr">URL</code>. الـ inheritance والـ <code class="inline-code" dir="ltr">interfaces</code> بيسمحوا لك تعيد استخدام هيكل مشترك وفي نفس الوقت تمثل الاختلافات.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>الـ <strong>subclass</strong> بيستخدم <code class="inline-code" dir="ltr">extends</code> علشان يورث <code class="inline-code" dir="ltr">fields</code> و <code class="inline-code" dir="ltr">methods</code> من <strong>superclass</strong>.</li><li><code class="inline-code" dir="ltr">super(...)</code> بينادي <code class="inline-code" dir="ltr">constructor</code> الـ superclass؛ و <code class="inline-code" dir="ltr">super.method()</code> بينادي <code class="inline-code" dir="ltr">method</code> من الـ superclass.</li><li><strong><code class="inline-code" dir="ltr">Overriding</code></strong> معناها إن subclass تقدم تنفيذ جديد لـ <code class="inline-code" dir="ltr">method</code> بنفس الـ signature. أما <strong><code class="inline-code" dir="ltr">Overloading</code></strong> فمعناها نفس الاسم لكن <code class="inline-code" dir="ltr">parameters</code> مختلفة (<code class="inline-code" dir="ltr">method</code> مختلفة).</li><li><strong><code class="inline-code" dir="ltr">Polymorphism</code></strong> معناها إن الكود يقدر يشتغل مع <code class="inline-code" dir="ltr">reference</code> من نوع <code class="inline-code" dir="ltr">supertype</code> (أو <code class="inline-code" dir="ltr">interface</code>) بينما الـ <code class="inline-code" dir="ltr">object</code> الفعلي ممكن يكون <code class="inline-code" dir="ltr">subtype</code>. والـ overridden <code class="inline-code" dir="ltr">method</code> الصح بتشتغل وقت التشغيل.</li><li><strong>abstract <code class="inline-code" dir="ltr">class</code></strong> ما ينفعش يتعمل منها <code class="inline-code" dir="ltr">object</code> مباشرة وممكن تحتوي على abstract <code class="inline-code" dir="ltr">methods</code> (<code class="inline-code" dir="ltr">methods</code> من غير <code class="inline-code" dir="ltr">body</code>) لازم الـ subclasses تنفذها.</li><li><strong><code class="inline-code" dir="ltr">interface</code></strong> بيعرف <code class="inline-code" dir="ltr">capability/contract.</code> الـ <code class="inline-code" dir="ltr">class</code> بتعمل <code class="inline-code" dir="ltr">implements</code> للـ <code class="inline-code" dir="ltr">interface</code>. في <code class="inline-code" dir="ltr">Java</code> 8+ الـ <code class="inline-code" dir="ltr">interfaces</code> ممكن يكون فيها <code class="inline-code" dir="ltr">default</code> و <code class="inline-code" dir="ltr">static</code> <code class="inline-code" dir="ltr">methods</code> كمان (مفيدة، بس ما تفرطش في defaults وإنت بتتعلم).</li><li><strong><code class="inline-code" dir="ltr">Packages</code></strong> بتجمّع <code class="inline-code" dir="ltr">classes</code> مرتبطة. <code class="inline-code" dir="ltr">import</code> بيسمحلك تستخدم <code class="inline-code" dir="ltr">class</code> من <code class="inline-code" dir="ltr">package</code> تانية. والـ access modifiers بتتحكم في الرؤية: <code class="inline-code" dir="ltr">public</code> (في كل مكان)، <code class="inline-code" dir="ltr">protected</code> (نفس الـ <code class="inline-code" dir="ltr">package</code> + الـ subclasses)، <code class="inline-code" dir="ltr">package-private</code> (من غير modifier، نفس الـ <code class="inline-code" dir="ltr">package</code> بس)، <code class="inline-code" dir="ltr">private</code> (نفس الـ <code class="inline-code" dir="ltr">class</code> بس).</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">Inheritance</code></strong> — علاقة subclass بيعيد فيها استخدام/يمد superclass.</li><li><strong>Override</strong> — استبدال سلوك <code class="inline-code" dir="ltr">method</code> موروثة داخل subclass.</li><li><strong><code class="inline-code" dir="ltr">Polymorphism</code></strong> — <code class="inline-code" dir="ltr">interface/supertype</code> واحد، وسلوكيات <code class="inline-code" dir="ltr">objects</code> متعددة ممكنة.</li><li><strong>Abstract <code class="inline-code" dir="ltr">class</code></strong> — <code class="inline-code" dir="ltr">class</code> ما ينفعش يتعمل منها <code class="inline-code" dir="ltr">object</code> مباشرة وممكن تجبر subclasses تنفذ <code class="inline-code" dir="ltr">methods</code>.</li><li><strong><code class="inline-code" dir="ltr">Interface</code></strong> — contract من <code class="inline-code" dir="ltr">methods</code> الـ <code class="inline-code" dir="ltr">class</code> بتوعد إنها توفرها.</li><li><strong><code class="inline-code" dir="ltr">Package</code></strong> — <code class="inline-code" dir="ltr">namespace/folder</code> grouping ليه اسم بيجمع <code class="inline-code" dir="ltr">classes</code>.</li></ul>
+<p><strong>مثال — <code class="inline-code" dir="ltr">StoreDemo.java</code></strong></p>
+<p>احفظه باسم <code class="inline-code" dir="ltr">StoreDemo.java</code>.</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">interface Sellable {
+    double finalPrice();
+
+    default String currency() {
+        return &quot;USD&quot;;
+    }
+}
+
+abstract class ProductBase implements Sellable {
+    private String name;
+    private double basePrice;
+
+    ProductBase(String name, double basePrice) {
+        this.name = name;
+        this.basePrice = basePrice;
+    }
+
+    public String getName() { return name; }
+    public double getBasePrice() { return basePrice; }
+
+    public String summary() {
+        return name + &quot; - &quot; + finalPrice() + &quot; &quot; + currency();
+    }
+}
+
+class PhysicalProduct extends ProductBase {
+    private double shippingFee;
+
+    PhysicalProduct(String name, double basePrice, double shippingFee) {
+        super(name, basePrice);
+        this.shippingFee = shippingFee;
+    }
+
+    @Override
+    public double finalPrice() {
+        return getBasePrice() + shippingFee;
+    }
+}
+
+class DigitalProduct extends ProductBase {
+    private String downloadUrl;
+
+    DigitalProduct(String name, double basePrice, String downloadUrl) {
+        super(name, basePrice);
+        this.downloadUrl = downloadUrl;
+    }
+
+    public String getDownloadUrl() { return downloadUrl; }
+
+    @Override
+    public double finalPrice() {
+        return getBasePrice();
+    }
+}
+
+public class StoreDemo {
+    public static void main(String[] args) {
+        Sellable[] items = new Sellable[2];
+        items[0] = new PhysicalProduct(&quot;Keyboard&quot;, 30.0, 5.0);
+        items[1] = new DigitalProduct(&quot;E-book&quot;, 12.0, &quot;https://example.com/book&quot;);
+
+        for (Sellable item : items) {
+            ProductBase product = (ProductBase) item;
+            System.out.println(product.summary());
+        }
+
+        DigitalProduct ebook = (DigitalProduct) items[1];
+        System.out.println(&quot;Download: &quot; + ebook.getDownloadUrl());
+    }
+}</code></pre></div>
+<p><strong>تشغّله إزاي.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac StoreDemo.java
+java StoreDemo</code></pre></div>
+<p><strong>الـ <code class="inline-code" dir="ltr">output</code> المتوقع.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Keyboard - 35.0 USD
+E-book - 12.0 USD
+Download: https://example.com/book</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">interface Sellable</code> — contract: أي حاجة قابلة للبيع لازم توفر <code class="inline-code" dir="ltr">finalPrice()</code>. والـ <code class="inline-code" dir="ltr">default</code> <code class="inline-code" dir="ltr">method</code> بتدي تنفيذ مشترك.</li><li><code class="inline-code" dir="ltr">abstract class ProductBase implements Sellable</code> — ما ينفعش يتعمل منها <code class="inline-code" dir="ltr">object</code> مباشرة؛ بتخزن <code class="inline-code" dir="ltr">data</code> مشتركة وبتنفذ <code class="inline-code" dir="ltr">summary()</code>.</li><li><code class="inline-code" dir="ltr">private</code> <code class="inline-code" dir="ltr">fields</code> + <code class="inline-code" dir="ltr">getters</code> — الـ encapsulation لسه مستخدمة جوه الـ hierarchy.</li><li><code class="inline-code" dir="ltr">super(name, basePrice);</code> — بينادي <code class="inline-code" dir="ltr">constructor</code> الـ superclass قبل ما الـ subclass يضبط <code class="inline-code" dir="ltr">fields</code> بتاعته.</li><li><code class="inline-code" dir="ltr">@Override</code> — بيطلب من الـ <code class="inline-code" dir="ltr">compiler</code> يتأكد إنك فعلًا بتعمل override لـ <code class="inline-code" dir="ltr">method</code> من الأب. ده بيمسك أخطاء الكتابة.</li><li><code class="inline-code" dir="ltr">Sellable[] items = ...</code> — polymorphism: نوع الـ <code class="inline-code" dir="ltr">array</code> هو الـ <code class="inline-code" dir="ltr">interface</code>، لكن كل عنصر هو <code class="inline-code" dir="ltr">subtype</code> فعلي.</li><li><code class="inline-code" dir="ltr">product.summary()</code> بتنادي <code class="inline-code" dir="ltr">finalPrice()</code> — وقت التشغيل <code class="inline-code" dir="ltr">Java</code> بتختار النسخة الصح (<code class="inline-code" dir="ltr">PhysicalProduct</code> أو <code class="inline-code" dir="ltr">DigitalProduct</code>).</li><li>الـ cast لـ <code class="inline-code" dir="ltr">DigitalProduct</code> مطلوب علشان توصل لـ <code class="inline-code" dir="ltr">getDownloadUrl()</code> اللي مش جزء من <code class="inline-code" dir="ltr">Sellable</code>.</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>تخلط بين <code class="inline-code" dir="ltr">overriding</code> و <code class="inline-code" dir="ltr">overloading</code>: <code class="inline-code" dir="ltr">overriding</code> ليه نفس الـ <code class="inline-code" dir="ltr">method</code> signature في <code class="inline-code" dir="ltr">class</code> ابنة؛ أما <code class="inline-code" dir="ltr">overloading</code> فله نفس الاسم بس <code class="inline-code" dir="ltr">parameters</code> مختلفة.</li><li>تستخدم inheritance لكل حاجة. استخدم inheritance بس لما تكون العلاقة فعلًا "<code class="inline-code" dir="ltr">is-a</code>" (<code class="inline-code" dir="ltr">DigitalProduct</code> is a <code class="inline-code" dir="ltr">ProductBase</code>). وللقدرات من نوع "<code class="inline-code" dir="ltr">can-do</code>"، فضّل <code class="inline-code" dir="ltr">interfaces</code>.</li></ul>
+<p><strong>تشبيه من الحياة.</strong> فيشة الكهرباء شبه <code class="inline-code" dir="ltr">interface</code>: أجهزة كتير تقدر تتوصل لو ماشية على نفس الشكل/contract. وكل جهاز بيتصرف بشكل مختلف لما ياخد كهربا.</p>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> بيستخدم ده.</strong> الـ <code class="inline-code" dir="ltr">services</code> كتير بتعتمد على <code class="inline-code" dir="ltr">interfaces</code> (مثلًا <code class="inline-code" dir="ltr">interface</code> اسمها <code class="inline-code" dir="ltr">PaymentGateway</code>) علشان التنفيذ يتغير (gateway وهمي في <code class="inline-code" dir="ltr">tests</code>، وحقيقي في <code class="inline-code" dir="ltr">production</code>). الـ domain <code class="inline-code" dir="ltr">models</code> بتستخدم inheritance بحذر لكن بتستخدم polymorphism كتير.</p>
+<h2 id="شرح-بصري">شرح بصري</h2>
+<figure class="diagram-block"><div class="diagram-label">مخطط <span dir="ltr">Mermaid</span></div><pre class="code-block mermaid-source" dir="ltr"><code>classDiagram
+    class Sellable {
+        &lt;&lt;interface&gt;&gt;
+        +finalPrice() double
+        +currency() String
+    }
+    class ProductBase {
+        &lt;&lt;abstract&gt;&gt;
+        -String name
+        -double basePrice
+        +getName() String
+        +getBasePrice() double
+        +summary() String
+    }
+    class PhysicalProduct {
+        -double shippingFee
+        +finalPrice() double
+    }
+    class DigitalProduct {
+        -String downloadUrl
+        +getDownloadUrl() String
+        +finalPrice() double
+    }
+
+    Sellable &lt;|.. ProductBase
+    ProductBase &lt;|-- PhysicalProduct
+    ProductBase &lt;|-- DigitalProduct</code></pre></figure>
+<p>الرسمة بتوضح نفس الهيكل اللي في الكود. <code class="inline-code" dir="ltr">Sellable</code> هي <code class="inline-code" dir="ltr">interface</code> (contract). <code class="inline-code" dir="ltr">ProductBase</code> هي abstract <code class="inline-code" dir="ltr">class</code> بتنفيذ الـ contract وبتخزن <code class="inline-code" dir="ltr">data</code> مشتركة. <code class="inline-code" dir="ltr">PhysicalProduct</code> و <code class="inline-code" dir="ltr">DigitalProduct</code> بيورثوا من <code class="inline-code" dir="ltr">ProductBase</code> وكل واحد بيقدم سلوك <code class="inline-code" dir="ltr">finalPrice()</code> الخاص بيه. متغير نوعه <code class="inline-code" dir="ltr">Sellable</code> يقدر يشاور على أي منتج ملموس من الاتنين.</p>
+<h2 id="lab-عملي-نمذجة-متجر-صغير">Lab عملي — نمذجة متجر صغير</h2>
+<p><strong>الهدف.</strong> تبني <code class="inline-code" dir="ltr">model</code> بسيط في console فيه <code class="inline-code" dir="ltr">classes</code> اسمها <code class="inline-code" dir="ltr">Customer</code> و <code class="inline-code" dir="ltr">Order</code> وتستخدم encapsulation وتطبع ملخص واضح.</p>
+<p><strong>المتطلبات.</strong></p>
+<ul><li>اعمل <code class="inline-code" dir="ltr">class</code> اسمها <code class="inline-code" dir="ltr">Customer</code> فيها private <code class="inline-code" dir="ltr">fields</code> (على الأقل <code class="inline-code" dir="ltr">id</code>, <code class="inline-code" dir="ltr">name</code>, email).</li><li>اعمل <code class="inline-code" dir="ltr">class</code> اسمها <code class="inline-code" dir="ltr">Order</code> فيها private <code class="inline-code" dir="ltr">fields</code> (على الأقل <code class="inline-code" dir="ltr">id</code>, customer, total, <code class="inline-code" dir="ltr">status</code>).</li><li>استخدم <code class="inline-code" dir="ltr">enum</code> لحالة الطلب.</li><li>استخدم <code class="inline-code" dir="ltr">constructors</code> و <code class="inline-code" dir="ltr">getters</code>؛ واعمل validation لقيمة واحدة على الأقل (مثلًا total ما ينفعش يبقى سالب).</li><li>في <code class="inline-code" dir="ltr">main</code> اعمل customers اتنين و orders اتنين، خزّن الـ orders في <code class="inline-code" dir="ltr">array</code>، واطبع ملخصات.</li></ul>
+<p><strong>الخطوات.</strong></p>
+<ol><li>اعمل ملف اسمه <code class="inline-code" dir="ltr">ShopLab.java</code>.</li><li>عرّف <code class="inline-code" dir="ltr">OrderStatus</code> <code class="inline-code" dir="ltr">enum</code> بقيم زي <code class="inline-code" dir="ltr">NEW</code>, <code class="inline-code" dir="ltr">PAID</code>, <code class="inline-code" dir="ltr">CANCELLED</code>.</li><li>عرّف <code class="inline-code" dir="ltr">Customer</code> بـ private <code class="inline-code" dir="ltr">fields</code> و <code class="inline-code" dir="ltr">constructor</code> و <code class="inline-code" dir="ltr">getters</code>.</li><li>عرّف <code class="inline-code" dir="ltr">Order</code> بـ private <code class="inline-code" dir="ltr">fields</code> و <code class="inline-code" dir="ltr">constructor</code> و <code class="inline-code" dir="ltr">getters</code> و <code class="inline-code" dir="ltr">method</code> اسمها <code class="inline-code" dir="ltr">summary()</code>.</li><li>في <code class="inline-code" dir="ltr">main</code> اعمل <code class="inline-code" dir="ltr">objects</code> وحطهم في <code class="inline-code" dir="ltr">Order[]</code>.</li><li>لف على الـ <code class="inline-code" dir="ltr">array</code> واطبع كل summary.</li></ol>
+<p><strong>إزاي تشغّل وتتأكد.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac ShopLab.java
+java ShopLab</code></pre></div>
+<p><strong>السلوك أو النتيجة المتوقعة.</strong> البرنامج يطبع سطر واحد لكل order، يوضح اسم العميل والإجمالي والحالة. القيم غير الصحيحة للإجمالي لازم validation بتاعك يرفضها.</p>
+<details class="content-details"><summary>Hint 1</summary><div class="details-body"><p>ابدأ بالـ <code class="inline-code" dir="ltr">data</code> بس. خلّي الـ <code class="inline-code" dir="ltr">classes</code> تتعملها <code class="inline-code" dir="ltr">compile</code> قبل ما تضيف validation أو formatting.</p></div></details>
+<details class="content-details"><summary>Hint 2</summary><div class="details-body"><p>الـ <code class="inline-code" dir="ltr">constructor</code> بتاع <code class="inline-code" dir="ltr">Order</code> يقدر يستقبل <code class="inline-code" dir="ltr">object</code> من نوع <code class="inline-code" dir="ltr">Customer</code>: <code class="inline-code" dir="ltr">Order(int id, Customer customer, double total, OrderStatus status)</code>.</p></div></details>
+<details class="content-details"><summary>Hint 3</summary><div class="details-body"><p>للطباعة، <code class="inline-code" dir="ltr">method</code> زي <code class="inline-code" dir="ltr">return &quot;Order #&quot; + id + &quot; for &quot; + customer.getName() + &quot;: &quot; + total + &quot; (&quot; + status + &quot;)&quot;;</code> بتخلّي <code class="inline-code" dir="ltr">main</code> بسيطة.</p></div></details>
+<h2 id="تمارين">تمارين</h2>
+<p>جرّب دول قبل ما تبص على أي إجابات. الحلول مش متضمنة في الفصل ده (شوف <code class="inline-code" dir="ltr">../exercises/exercise-solutions-policy.md</code>).</p>
+<h3 id="سهل-اعمل-object-واستخدمه">سهل — اعمل <code class="inline-code" dir="ltr">object</code> واستخدمه</h3>
+<p>اعمل <code class="inline-code" dir="ltr">class</code> اسمها <code class="inline-code" dir="ltr">Book</code> فيها <code class="inline-code" dir="ltr">fields</code> اسمها <code class="inline-code" dir="ltr">title</code> و <code class="inline-code" dir="ltr">author</code>، وكمان <code class="inline-code" dir="ltr">constructor</code> و <code class="inline-code" dir="ltr">method</code> اسمها <code class="inline-code" dir="ltr">describe()</code>. في <code class="inline-code" dir="ltr">main</code> اعمل كتابين واطبع وصفهم. <strong>السلوك المتوقع:</strong> يتطبع سطرين، سطر لكل كتاب، فيه العنوان والمؤلف.</p>
+<h3 id="متوسط-توقع-polymorphism">متوسط — توقّع polymorphism</h3>
+<p>بص على مثال <code class="inline-code" dir="ltr">StoreDemo</code> وتوقّع هيحصل إيه لو ضفت <code class="inline-code" dir="ltr">class</code> جديدة اسمها <code class="inline-code" dir="ltr">FreeSample</code> بترث من <code class="inline-code" dir="ltr">ProductBase</code> وترجع <code class="inline-code" dir="ltr">0.0</code> من <code class="inline-code" dir="ltr">finalPrice()</code>. بعدين نفّذها. <strong>السلوك المتوقع:</strong> العنصر الجديد يتطبع من خلال نفس الـ <code class="inline-code" dir="ltr">loop</code> من غير ما تغيّر كود الـ <code class="inline-code" dir="ltr">loop</code>.</p>
+<h3 id="تحدي-صمم-hierarchy-صغيرة">تحدي — صمّم hierarchy صغيرة</h3>
+<p>صمّم <code class="inline-code" dir="ltr">interface</code> اسمها <code class="inline-code" dir="ltr">Notification</code> فيها <code class="inline-code" dir="ltr">method</code> <code class="inline-code" dir="ltr">send(String message)</code>. اعمل <code class="inline-code" dir="ltr">classes</code> اسمها <code class="inline-code" dir="ltr">EmailNotification</code> و <code class="inline-code" dir="ltr">SmsNotification</code>. خزّنهم في <code class="inline-code" dir="ltr">Notification[]</code> وابعت رسالة واحدة من خلال كل واحد. <strong>السلوك المتوقع:</strong> كل تنفيذ يطبع سطر تسليم مختلف، لكن <code class="inline-code" dir="ltr">main</code> تعتمد على نوع الـ <code class="inline-code" dir="ltr">interface</code>.</p>
+<h3 id="مراجعة-arrays-of-objects-فصل-06">مراجعة — <code class="inline-code" dir="ltr">Arrays</code> of <code class="inline-code" dir="ltr">objects</code> (فصل 06)</h3>
+<p>اعمل <code class="inline-code" dir="ltr">array</code> فيها 3 <code class="inline-code" dir="ltr">objects</code> من <code class="inline-code" dir="ltr">Product</code> (بنفس أسلوب الدرس 07.1)، لف عليها، واطبع بس المنتجات اللي <code class="inline-code" dir="ltr">stock &gt; 0</code>. <strong>السلوك المتوقع:</strong> المنتجات المتاحة بس هي اللي تتطبع؛ والـ <code class="inline-code" dir="ltr">loop</code> يستخدم <code class="inline-code" dir="ltr">indexing/iteration</code> اللي اتعلمته قبل كده.</p>
+<h2 id="اختبار-سريع">اختبار سريع</h2>
+<p>حاول تجاوب على كل الأسئلة قبل ما تفتح الإجابات.</p>
+<ol><li>إيه الفرق بين <code class="inline-code" dir="ltr">class</code> و <code class="inline-code" dir="ltr">object</code>؟</li><li>توقّع الـ <code class="inline-code" dir="ltr">output</code>:</li></ol>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">class Counter {
+    static int total = 0;
+    int value = 0;
+    Counter() { total++; value++; }
+}
+public class Q2 {
+    public static void main(String[] args) {
+        Counter a = new Counter();
+        Counter b = new Counter();
+        System.out.println(a.value + &quot; &quot; + b.value + &quot; &quot; + Counter.total);
+    }
+}</code></pre></div>
+<ol><li>دور على الـ bug:</li></ol>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">class User {
+    private String name;
+    User(String name) { name = name; }
+    public String getName() { return name; }
+}</code></pre></div>
+<ol><li>إمتى تختار <code class="inline-code" dir="ltr">interface</code> بدل abstract <code class="inline-code" dir="ltr">class</code>؟</li><li><code class="inline-code" dir="ltr">@Override</code> بيساعدك تمسك إيه؟</li><li>زميلك خلّى كل الـ <code class="inline-code" dir="ltr">fields</code> public "علشان يوفر وقت". ادّي مشكلة واحدة محددة ده ممكن يسببها.</li><li>إيه الفرق بين <code class="inline-code" dir="ltr">overloading</code> و <code class="inline-code" dir="ltr">overriding</code>؟</li><li>ليه <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">record</code> مفيد للـ <code class="inline-code" dir="ltr">data</code> carriers البسيطة؟</li></ol>
+<details class="content-details"><summary>الإجابات</summary><div class="details-body"><ol><li>الـ <code class="inline-code" dir="ltr">class</code> هي blueprint/تعريف؛ الـ <code class="inline-code" dir="ltr">object</code> هي <code class="inline-code" dir="ltr">instance</code> ملموسة بتتعمل من الـ <code class="inline-code" dir="ltr">blueprint</code> دي وقت التشغيل.</li><li>الـ <code class="inline-code" dir="ltr">output</code>: <code class="inline-code" dir="ltr">1 1 2</code>. كل <code class="inline-code" dir="ltr">object</code> ليه <code class="inline-code" dir="ltr">value</code> الخاص بيه (بقى 1)، لكن <code class="inline-code" dir="ltr">total</code> static ومشترك، فاستدعاء <code class="inline-code" dir="ltr">constructor</code> مرتين يخليها 2.</li><li><code class="inline-code" dir="ltr">name = name</code> بتعيّن الـ <code class="inline-code" dir="ltr">parameter</code> لنفسه. الـ <code class="inline-code" dir="ltr">field</code> بيفضل <code class="inline-code" dir="ltr">null</code>. الإصلاح: <code class="inline-code" dir="ltr">this.name = name;</code>.</li><li>استخدم <code class="inline-code" dir="ltr">interface</code> لقدرة/contract أكتر من <code class="inline-code" dir="ltr">class</code> غير مرتبطة ممكن تنفذها، أو لما تحب تبرمج ضد contract. استخدم abstract <code class="inline-code" dir="ltr">class</code> لما يكون فيه علاقة "<code class="inline-code" dir="ltr">is-a</code>" حقيقية وحالة/تنفيذ مشترك.</li><li>بيمسك الحالات اللي إنت فاكر فيها إنك بتعمل override لـ <code class="inline-code" dir="ltr">method</code> من الأب لكن الـ signature مش مطابق فعلًا (مثلًا typo أو نوع <code class="inline-code" dir="ltr">parameter</code> غلط).</li><li>أي كود يقدر يحط قيم غير صحيحة (زي سعر سالب أو <code class="inline-code" dir="ltr">status</code> بـ null) من غير validation، وده بيخلّي الـ bugs أصعب في الاكتشاف والقواعد مستحيل تتفرض في مكان واحد.</li><li><code class="inline-code" dir="ltr">Overloading</code>: نفس اسم الـ <code class="inline-code" dir="ltr">method</code> لكن قائمة <code class="inline-code" dir="ltr">parameters</code> مختلفة، وبيتحدد وقت الـ <code class="inline-code" dir="ltr">compile</code>. <code class="inline-code" dir="ltr">Overriding</code>: الـ subclass بتقدم تنفيذ جديد لـ <code class="inline-code" dir="ltr">method</code> موروثة بنفس الـ signature، وبيتختار وقت التشغيل.</li><li>الـ <code class="inline-code" dir="ltr">record</code> بيديك <code class="inline-code" dir="ltr">data</code> carrier مختصر و immutable ومعاه <code class="inline-code" dir="ltr">constructor</code> و accessors و <code class="inline-code" dir="ltr">equals</code> و <code class="inline-code" dir="ltr">hashCode</code> و <code class="inline-code" dir="ltr">toString</code> متولدين تلقائيًا، فبيقلل boilerplate للـ <code class="inline-code" dir="ltr">data</code> البسيطة الشبيهة بالقيم.</li></ol></div></details>
+<h2 id="ملخص-الفصل">ملخص الفصل</h2>
+<ul><li><strong><code class="inline-code" dir="ltr">class</code></strong> بتعرّف <code class="inline-code" dir="ltr">blueprint</code>؛ و <strong><code class="inline-code" dir="ltr">object</code></strong> هي <code class="inline-code" dir="ltr">instance</code> بتتعمل بـ <code class="inline-code" dir="ltr">new</code>.</li><li>الـ <code class="inline-code" dir="ltr">constructors</code> بتهيّئ الـ <code class="inline-code" dir="ltr">objects</code>؛ و <code class="inline-code" dir="ltr">this</code> بتشير للـ <code class="inline-code" dir="ltr">object</code> الحالي.</li><li>الـ encapsulation بتحمي الـ <code class="inline-code" dir="ltr">data</code> بـ <code class="inline-code" dir="ltr">private</code> <code class="inline-code" dir="ltr">fields</code> و <code class="inline-code" dir="ltr">methods</code> متحكم فيها.</li><li>أعضاء <code class="inline-code" dir="ltr">static</code> بتبقى تبع الـ <code class="inline-code" dir="ltr">class</code>؛ و <code class="inline-code" dir="ltr">static final</code> بتعرّف <code class="inline-code" dir="ltr">constants</code>.</li><li><code class="inline-code" dir="ltr">Inheritance</code> (<code class="inline-code" dir="ltr">extends</code>) بيمثل علاقة "<code class="inline-code" dir="ltr">is-a</code>"؛ والـ <code class="inline-code" dir="ltr">interfaces</code> بتمثل capabilities.</li><li><code class="inline-code" dir="ltr">Polymorphism</code> بيخلّي الكود يستخدم <code class="inline-code" dir="ltr">supertype</code> أو <code class="inline-code" dir="ltr">interface</code> وبينادي السلوك الصح للـ <code class="inline-code" dir="ltr">subtype</code> وقت التشغيل.</li><li><code class="inline-code" dir="ltr">enum</code> بيمثل مجموعة قيم ثابتة؛ و <code class="inline-code" dir="ltr">record</code> بيمثل <code class="inline-code" dir="ltr">data</code> carrier صغير immutable.</li><li>الـ <code class="inline-code" dir="ltr">packages</code> والـ access modifiers بيتحكموا في التنظيم والرؤية.</li></ul>
+<h2 id="checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</h2>
+<ul><li>[ ] أقدر أشرح الفرق بين <code class="inline-code" dir="ltr">class</code> و <code class="inline-code" dir="ltr">object</code> وأعمل <code class="inline-code" dir="ltr">objects</code> بـ <code class="inline-code" dir="ltr">new</code>.</li><li>[ ] أقدر أكتب <code class="inline-code" dir="ltr">constructors</code> وأستخدم <code class="inline-code" dir="ltr">this</code> وأعمل overload لـ <code class="inline-code" dir="ltr">constructors</code> من غير نسخ.</li><li>[ ] أقدر أعمل encapsulation للـ <code class="inline-code" dir="ltr">fields</code> بـ private access و <code class="inline-code" dir="ltr">getters/setters</code> يفرضوا قواعد بسيطة.</li><li>[ ] أقدر أشرح static مقابل <code class="inline-code" dir="ltr">instance</code> members وأستخدم <code class="inline-code" dir="ltr">static final</code> ل<code class="inline-code" dir="ltr">constant</code>.</li><li>[ ] أقدر أستخدم <code class="inline-code" dir="ltr">extends</code> و <code class="inline-code" dir="ltr">super</code> و <code class="inline-code" dir="ltr">@Override</code>، وأشرح <code class="inline-code" dir="ltr">overriding</code> مقابل <code class="inline-code" dir="ltr">overloading</code>.</li><li>[ ] أقدر أكتب مثال polymorphic صغير باستخدام <code class="inline-code" dir="ltr">reference</code> من <code class="inline-code" dir="ltr">supertype</code> أو <code class="inline-code" dir="ltr">interface</code>.</li><li>[ ] أقدر أختار استخدام أساسي مناسب لـ abstract <code class="inline-code" dir="ltr">class</code> أو <code class="inline-code" dir="ltr">interface</code> أو <code class="inline-code" dir="ltr">enum</code> أو <code class="inline-code" dir="ltr">record</code>.</li><li>[ ] أقدر أحط <code class="inline-code" dir="ltr">classes</code> في <code class="inline-code" dir="ltr">packages</code> واختار access modifier مناسب.</li></ul>
+<h2 id="الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</h2>
+<p>دلوقتي وإنت عارف تمثّل الـ <code class="inline-code" dir="ltr">data</code> بـ <code class="inline-code" dir="ltr">classes</code> و <code class="inline-code" dir="ltr">objects</code>، المشكلة اللي بعدها هي إدارة <code class="inline-code" dir="ltr">objects</code> كتير مرة واحدة. في <a href="08-core-java-and-the-collections-framework.html">فصل 08 — Core undefined و undefined undefined</a> هتستخدم collections الجاهزة في <code class="inline-code" dir="ltr">Java</code> زي <code class="inline-code" dir="ltr">List</code> و <code class="inline-code" dir="ltr">Set</code> و <code class="inline-code" dir="ltr">Map</code> علشان تخزن وتلاقي وتنظم مجموعات من الـ <code class="inline-code" dir="ltr">objects</code> بأمان.</p>
+<h2 id="مصادر-إضافية">مصادر إضافية</h2>
+<ul><li><a href="https://docs.oracle.com/javase/tutorial/java/javaOO/index.html" target="_blank" rel="noopener">The undefined Tutorials: undefined and undefined</a> — مقدمة Oracle الرسمية للـ <code class="inline-code" dir="ltr">classes</code> والـ <code class="inline-code" dir="ltr">objects</code> والـ <code class="inline-code" dir="ltr">constructors</code> وغيرها.</li><li><a href="https://docs.oracle.com/javase/tutorial/java/IandI/index.html" target="_blank" rel="noopener">The undefined Tutorials: undefined and undefined</a> — الدليل الرسمي للـ <code class="inline-code" dir="ltr">interfaces</code> والـ inheritance والـ polymorphism.</li><li><a href="https://openjdk.org/jeps/395" target="_blank" rel="noopener">undefined 395: undefined</a> — الوصف الرسمي لميزة <code class="inline-code" dir="ltr">records</code> في <code class="inline-code" dir="ltr">Java</code>.</li><li><a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-7.html" target="_blank" rel="noopener">undefined Language Specification: undefined and undefined</a> — المرجع الرسمي للـ <code class="inline-code" dir="ltr">packages</code> وقواعد الوصول.</li></ul>
+<hr>
+<h2 id="التنقل">التنقل</h2>
+<ul><li><a href="06-arrays-strings-and-basic-data-structures.html">← السابق: فصل 06 — undefined و undefined وهياكل البيانات الأساسية</a></li><li><a href="../index.html">صفحة الكورس الرئيسية</a></li><li><a href="08-core-java-and-the-collections-framework.html">التالي: فصل 08 — Core undefined و undefined undefined →</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="06-arrays-strings-and-basic-data-structures.html"><span class="pager-label">السابق</span><span class="pager-title">06 — Arrays وStrings وData Structures الأساسية</span></a>
+            <a class="pager-link next" href="08-core-java-and-the-collections-framework.html"><span class="pager-label">التالي</span><span class="pager-title">08 — Core Java والـ Collections Framework</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</a>
+<a class="toc-link toc-l2" href="#أهداف-التعلم">أهداف التعلم</a>
+<a class="toc-link toc-l2" href="#الدروس">الدروس</a>
+<a class="toc-link toc-l3" href="#الدرس-071-classes-و-objects-و-fields-و-constructors">الدرس 07.1 — Classes و Objects و Fields و Constructors</a>
+<a class="toc-link toc-l3" href="#الدرس-072-encapsulation-و-static-members-و-enumsrecords">الدرس 07.2 — Encapsulation و Static members و Enums/Records</a>
+<a class="toc-link toc-l3" href="#الدرس-073-inheritance-و-polymorphism-و-interfaces-و-packages">الدرس 07.3 — Inheritance و Polymorphism و Interfaces و Packages</a>
+<a class="toc-link toc-l2" href="#شرح-بصري">شرح بصري</a>
+<a class="toc-link toc-l2" href="#lab-عملي-نمذجة-متجر-صغير">Lab عملي — نمذجة متجر صغير</a>
+<a class="toc-link toc-l2" href="#تمارين">تمارين</a>
+<a class="toc-link toc-l3" href="#سهل-اعمل-object-واستخدمه">سهل — اعمل object واستخدمه</a>
+<a class="toc-link toc-l3" href="#متوسط-توقع-polymorphism">متوسط — توقّع polymorphism</a>
+<a class="toc-link toc-l3" href="#تحدي-صمم-hierarchy-صغيرة">تحدي — صمّم hierarchy صغيرة</a>
+<a class="toc-link toc-l3" href="#مراجعة-arrays-of-objects-فصل-06">مراجعة — Arrays of objects (فصل 06)</a>
+<a class="toc-link toc-l2" href="#اختبار-سريع">اختبار سريع</a>
+<a class="toc-link toc-l2" href="#ملخص-الفصل">ملخص الفصل</a>
+<a class="toc-link toc-l2" href="#checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</a>
+<a class="toc-link toc-l2" href="#الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</a>
+<a class="toc-link toc-l2" href="#مصادر-إضافية">مصادر إضافية</a>
+<a class="toc-link toc-l2" href="#التنقل">التنقل</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12 — أساسيات HTTP والـ REST API — Java Backend From Zero</title>
+  <meta name="description" content="12 — أساسيات HTTP والـ REST API - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="../setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item active" href="12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="../projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="../projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="../projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="../projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="../exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">12 — أساسيات HTTP والـ REST API</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="chapters/12-http-and-rest-api-fundamentals.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>الفصول</span>
+          </div>
+          <h1 id="فصل-12-أساسيات-http-والـ-rest-api">فصل 12 — أساسيات <code class="inline-code" dir="ltr">HTTP</code> والـ <code class="inline-code" dir="ltr">REST API</code></h1>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>مستوى الصعوبة</strong></td><td>مبتدئ</td></tr><tr><td><strong>الوقت المتوقع</strong></td><td>5–7 ساعات (تقدير مش وعد)</td></tr><tr><td><strong>المتطلبات قبل الفصل</strong></td><td><a href="11-how-the-internet-and-web-work.html">فصل 11 — إزاي الإنترنت والويب بيشتغلوا</a></td></tr><tr><td><strong>بعد الفصل ده هتقدر</strong></td><td>تقرأ <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">requests/responses</code>، وتفهم الـ <code class="inline-code" dir="ltr">methods</code> والـ <code class="inline-code" dir="ltr">status</code> codes الشائعة، وتقرأ <code class="inline-code" dir="ltr">JSON</code>، وتصمم <code class="inline-code" dir="ltr">REST</code>-style <code class="inline-code" dir="ltr">API</code> <code class="inline-code" dir="ltr">endpoints</code> بسيطة.</td></tr></tbody></table></div>
+<h2 id="ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</h2>
+<p>في فصل 11 اتعلمت إزاي <code class="inline-code" dir="ltr">client</code> يوصل لـ <code class="inline-code" dir="ltr">server</code>. دلوقتي محتاجين اللغة اللي بيتكلموا بيها: <strong><code class="inline-code" dir="ltr">HTTP</code></strong>. تقريبًا أي web أو mobile back end هتبنيه هيستقبل <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">requests</code> ويرجع <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">responses</code>.</p>
+<p>وأنت شغال كـ <code class="inline-code" dir="ltr">back-end</code> developer، هتصمم <code class="inline-code" dir="ltr">endpoints</code>، وتختار <code class="inline-code" dir="ltr">status</code> codes، وتقرأ <code class="inline-code" dir="ltr">headers</code>، وتفك <code class="inline-code" dir="ltr">JSON</code> bodies، وتعمل debug لـ <code class="inline-code" dir="ltr">API</code> calls فاشلة. لو خلطت بين <code class="inline-code" dir="ltr">path</code> <code class="inline-code" dir="ltr">parameter</code> و<code class="inline-code" dir="ltr">query</code> <code class="inline-code" dir="ltr">parameter</code>، أو رجّعت <code class="inline-code" dir="ltr">200</code> على أي <code class="inline-code" dir="ltr">error</code>، الـ <code class="inline-code" dir="ltr">clients</code> هتبقى صعبة في البناء والـ bugs هتبقى أصعب في التشخيص.</p>
+<p>الفصل ده بيقدّم أساسيات <code class="inline-code" dir="ltr">HTTP</code> و<code class="inline-code" dir="ltr">REST</code> وكمان بيديك أول مثال <code class="inline-code" dir="ltr">Java</code> networking صغير. مثال <code class="inline-code" dir="ltr">Java</code> ده بيستخدم <code class="inline-code" dir="ltr">JDK</code> <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">client</code> القياسي وبيحتاج اتصال بالإنترنت.</p>
+<h2 id="أهداف-التعلم">أهداف التعلم</h2>
+<p>بنهاية الفصل ده هتقدر:</p>
+<ol><li>توصف شكل <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">request</code> و<code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">response</code>.</li><li>تختار <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">methods</code> المناسبة (<code class="inline-code" dir="ltr">GET</code>, <code class="inline-code" dir="ltr">POST</code>, <code class="inline-code" dir="ltr">PUT</code>, <code class="inline-code" dir="ltr">PATCH</code>, <code class="inline-code" dir="ltr">DELETE</code>) وتشرح <code class="inline-code" dir="ltr">idempotency</code>/safety على مستوى بسيط.</li><li>تفسّر <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">status</code> codes الشائعة.</li><li>تشرح <code class="inline-code" dir="ltr">headers</code> و<code class="inline-code" dir="ltr">path</code> params و<code class="inline-code" dir="ltr">query</code> params و<code class="inline-code" dir="ltr">request</code> bodies.</li><li>تقرأ وتكتب <code class="inline-code" dir="ltr">JSON</code> بسيط.</li><li>تصمم <code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">endpoints</code> بسيطة مبنية على resources وتختبرها بـ <code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">client</code>.</li><li>تشرح <code class="inline-code" dir="ltr">CORS</code> على مستوى تمهيدي.</li></ol>
+<h2 id="الدروس">الدروس</h2>
+<h3 id="الدرس-121-http-requests-وresponses">الدرس 12.1 — <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">requests</code> و<code class="inline-code" dir="ltr">responses</code></h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> الـ <code class="inline-code" dir="ltr">clients</code> والـ <code class="inline-code" dir="ltr">servers</code> محتاجين شكل رسالة موحّد عشان يفهموا بعض.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>الـ <code class="inline-code" dir="ltr">client</code> بيبعت <code class="inline-code" dir="ltr">HTTP</code> <strong><code class="inline-code" dir="ltr">request</code></strong>.</li><li>الـ <code class="inline-code" dir="ltr">request</code> فيه <code class="inline-code" dir="ltr">request</code> line (<code class="inline-code" dir="ltr">method</code>, <code class="inline-code" dir="ltr">path</code>, version)، و<code class="inline-code" dir="ltr">headers</code>، وسطر فاضي، وبعدين <code class="inline-code" dir="ltr">body</code> اختياري.</li><li>الـ <code class="inline-code" dir="ltr">server</code> بيرجع <code class="inline-code" dir="ltr">HTTP</code> <strong><code class="inline-code" dir="ltr">response</code></strong>.</li><li>الـ <code class="inline-code" dir="ltr">response</code> فيه <code class="inline-code" dir="ltr">status</code> line (version, <code class="inline-code" dir="ltr">status code</code>, reason)، و<code class="inline-code" dir="ltr">headers</code>، وسطر فاضي، وبعدين <code class="inline-code" dir="ltr">body</code> اختياري.</li><li>الـ <code class="inline-code" dir="ltr">headers</code> شايلة <code class="inline-code" dir="ltr">metadata</code> (زي content <code class="inline-code" dir="ltr">type</code>). والـ <code class="inline-code" dir="ltr">body</code> شايل البيانات نفسها (زي <code class="inline-code" dir="ltr">HTML</code> أو <code class="inline-code" dir="ltr">JSON</code>).</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">HTTP</code></strong> — <code class="inline-code" dir="ltr">HyperText</code> Transfer Protocol، بروتوكول <code class="inline-code" dir="ltr">request/response</code> مستخدم على الويب.</li><li><strong><code class="inline-code" dir="ltr">Request</code></strong> — الرسالة اللي الـ <code class="inline-code" dir="ltr">client</code> بيبعتها.</li><li><strong><code class="inline-code" dir="ltr">Response</code></strong> — الرسالة اللي السيرفر بيرجعها.</li><li><strong><code class="inline-code" dir="ltr">Header</code></strong> — سطر <code class="inline-code" dir="ltr">metadata</code> بصيغة <code class="inline-code" dir="ltr">name/value</code> جوه رسالة <code class="inline-code" dir="ltr">HTTP</code>.</li><li><strong><code class="inline-code" dir="ltr">Body</code></strong> — المحتوى الأساسي في <code class="inline-code" dir="ltr">request</code> أو <code class="inline-code" dir="ltr">response</code>.</li></ul>
+<p><strong>مثال — شكل <code class="inline-code" dir="ltr">HTTP</code> خام (نص، مش <code class="inline-code" dir="ltr">Java</code>)</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">http</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-http">GET /products/42?sort=price HTTP/1.1
+Host: api.example.com
+Accept: application/json
+User-Agent: ExampleClient/1.0
+</code></pre></div>
+<p>رد محتمل:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">http</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-http">HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 52
+
+{&quot;id&quot;:42,&quot;name&quot;:&quot;Notebook&quot;,&quot;price&quot;:4.99}</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">GET /products/42?sort=price HTTP/1.1</code> — <code class="inline-code" dir="ltr">request</code> line: فيها الـ <code class="inline-code" dir="ltr">method</code> والـ <code class="inline-code" dir="ltr">path</code>+<code class="inline-code" dir="ltr">query</code> ونسخة البروتوكول.</li><li><code class="inline-code" dir="ltr">Host</code>, <code class="inline-code" dir="ltr">Accept</code>, <code class="inline-code" dir="ltr">User-Agent</code> — دول <code class="inline-code" dir="ltr">headers</code>. <code class="inline-code" dir="ltr">Host</code> بيحدد الـ host المستهدف.</li><li>السطر الفاضي بيفصل الـ <code class="inline-code" dir="ltr">headers</code> عن الـ <code class="inline-code" dir="ltr">body</code>. الـ <code class="inline-code" dir="ltr">GET</code> ده ما فيهوش <code class="inline-code" dir="ltr">body</code>.</li><li><code class="inline-code" dir="ltr">HTTP/1.1 200 OK</code> — ده <code class="inline-code" dir="ltr">status</code> line.</li><li><code class="inline-code" dir="ltr">Content-Type: application/json</code> بيقول للـ <code class="inline-code" dir="ltr">client</code> يفسر الـ <code class="inline-code" dir="ltr">body</code> إزاي.</li><li>الـ <code class="inline-code" dir="ltr">JSON</code> <code class="inline-code" dir="ltr">object</code> هو <code class="inline-code" dir="ltr">response</code> <code class="inline-code" dir="ltr">body</code>.</li></ul>
+<p><strong>أخطاء مبتدئين شائعة.</strong></p>
+<ul><li>تنسى السطر الفاضي بين <code class="inline-code" dir="ltr">headers</code> والـ <code class="inline-code" dir="ltr">body</code>. في <code class="inline-code" dir="ltr">HTTP</code> الخام الفاصل ده مهم.</li><li>تحط بيانات حساسة في <code class="inline-code" dir="ltr">URLs/query</code> params. الـ URLs ممكن تتسجل في المتصفح أو السيرفر أو الـ proxies.</li></ul>
+<p><strong>متى الـ <code class="inline-code" dir="ltr">back-end</code> developer يستخدم ده.</strong> لما تعمل debug لـ <code class="inline-code" dir="ltr">APIs</code> غالبًا هتبص على تفاصيل <code class="inline-code" dir="ltr">request/response</code> الخام في browser <code class="inline-code" dir="ltr">DevTools</code> أو <code class="inline-code" dir="ltr">Postman</code> أو <code class="inline-code" dir="ltr">logs</code> أو خرج <code class="inline-code" dir="ltr">curl</code>.</p>
+<h3 id="الدرس-122-الـ-methods-والـ-status-codes-والـ-json">الدرس 12.2 — الـ <code class="inline-code" dir="ltr">Methods</code> والـ <code class="inline-code" dir="ltr">Status</code> codes والـ <code class="inline-code" dir="ltr">JSON</code></h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> الـ <code class="inline-code" dir="ltr">APIs</code> محتاجة قواعد ثابتة: إيه العملية المطلوبة، نجحت ولا لأ، والبيانات متنسقة إزاي.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>الـ <code class="inline-code" dir="ltr">HTTP</code> <strong><code class="inline-code" dir="ltr">method</code></strong> بتقول للسيرفر إيه نوع العملية المقصودة.</li><li>الـ <strong><code class="inline-code" dir="ltr">status code</code></strong> بيقول للـ <code class="inline-code" dir="ltr">client</code> إيه النتيجة.</li><li><code class="inline-code" dir="ltr">JSON</code> هو format شائع لأجسام الـ <code class="inline-code" dir="ltr">API</code>.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Idempotent</strong> — إنك تبعت نفس الـ <code class="inline-code" dir="ltr">request</code> تاني يبقى له نفس التأثير المقصود كأنك بعته مرة واحدة.</li><li><strong>Safe <code class="inline-code" dir="ltr">method</code></strong> — <code class="inline-code" dir="ltr">method</code> هدفها تقرأ بيانات، مش تغيّر حالة السيرفر (<code class="inline-code" dir="ltr">GET</code> هي الأساسية).</li><li><strong><code class="inline-code" dir="ltr">JSON</code></strong> (<code class="inline-code" dir="ltr">JavaScript</code> <code class="inline-code" dir="ltr">Object</code> Notation) — format نصي لبيانات منظمة مكوّنة من <code class="inline-code" dir="ltr">objects</code> و<code class="inline-code" dir="ltr">arrays</code> و<code class="inline-code" dir="ltr">strings</code> وnumbers وbooleans و<code class="inline-code" dir="ltr">null</code>.</li><li><strong>Resource</strong> — حاجة الـ <code class="inline-code" dir="ltr">API</code> بتعرضها، زي book أو author.</li></ul>
+<p><strong><code class="inline-code" dir="ltr">Methods</code> شائعة.</strong></p>
+<div class="table-wrap"><table><thead><tr><th><code class="inline-code" dir="ltr">Method</code></th><th>Purpose</th><th>Safe?</th><th>Idempotent? (typical)</th></tr></thead><tbody><tr><td><code class="inline-code" dir="ltr">GET</code></td><td>Read <code class="inline-code" dir="ltr">data</code></td><td>Yes</td><td>Yes</td></tr><tr><td><code class="inline-code" dir="ltr">POST</code></td><td>Create or trigger processing</td><td>No</td><td>No (usually)</td></tr><tr><td><code class="inline-code" dir="ltr">PUT</code></td><td>Replace a resource completely</td><td>No</td><td>Yes</td></tr><tr><td><code class="inline-code" dir="ltr">PATCH</code></td><td>Partially update a resource</td><td>No</td><td>Not guaranteed (<code class="inline-code" dir="ltr">design</code> carefully)</td></tr><tr><td><code class="inline-code" dir="ltr">DELETE</code></td><td>Remove a resource</td><td>No</td><td>Yes</td></tr></tbody></table></div>
+<p><strong><code class="inline-code" dir="ltr">Status</code> codes شائعة.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Meaning</th><th>Typical use</th></tr></thead><tbody><tr><td>200</td><td><code class="inline-code" dir="ltr">OK</code></td><td>Successful <code class="inline-code" dir="ltr">read/update</code></td></tr><tr><td>201</td><td>Created</td><td>Resource created</td></tr><tr><td>204</td><td>No Content</td><td>Success with no <code class="inline-code" dir="ltr">body</code> (often delete)</td></tr><tr><td>301/302</td><td>Redirect</td><td>Resource moved / temporary redirect</td></tr><tr><td>304</td><td>Not Modified</td><td>Cached version is still valid</td></tr><tr><td>400</td><td>Bad <code class="inline-code" dir="ltr">Request</code></td><td>Malformed <code class="inline-code" dir="ltr">request</code></td></tr><tr><td>401</td><td>Unauthorized</td><td><code class="inline-code" dir="ltr">Missing/invalid</code> authentication</td></tr><tr><td>403</td><td>Forbidden</td><td>Authenticated but not allowed</td></tr><tr><td>404</td><td>Not Found</td><td>Resource does not exist</td></tr><tr><td>409</td><td>Conflict</td><td><code class="inline-code" dir="ltr">State</code> conflict (duplicate, version conflict)</td></tr><tr><td>422</td><td>Unprocessable Content</td><td><code class="inline-code" dir="ltr">Well-formed</code> but semantically invalid <code class="inline-code" dir="ltr">data</code></td></tr><tr><td>500</td><td>Internal <code class="inline-code" dir="ltr">Server</code> <code class="inline-code" dir="ltr">Error</code></td><td>Unexpected <code class="inline-code" dir="ltr">server</code> failure</td></tr><tr><td>502</td><td>Bad Gateway</td><td>Bad upstream <code class="inline-code" dir="ltr">response</code></td></tr><tr><td>503</td><td><code class="inline-code" dir="ltr">Service</code> Unavailable</td><td><code class="inline-code" dir="ltr">Server</code> temporarily unavailable</td></tr></tbody></table></div>
+<p><strong>مثال <code class="inline-code" dir="ltr">JSON</code> (صحيح).</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">json</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-json">{
+  &quot;id&quot;: 42,
+  &quot;name&quot;: &quot;Notebook&quot;,
+  &quot;price&quot;: 4.99,
+  &quot;inStock&quot;: true,
+  &quot;tags&quot;: [&quot;stationery&quot;, &quot;paper&quot;],
+  &quot;supplier&quot;: null
+}</code></pre></div>
+<p>أنواع <code class="inline-code" dir="ltr">JSON</code> المستخدمة هنا: <code class="inline-code" dir="ltr">object</code>, <code class="inline-code" dir="ltr">string</code>, number, boolean, <code class="inline-code" dir="ltr">array</code>, null.</p>
+<p><strong>أخطاء مبتدئين شائعة.</strong></p>
+<ul><li>تستخدم <code class="inline-code" dir="ltr">GET</code> عشان تعمل تغييرات (زي حذف بيانات). <code class="inline-code" dir="ltr">GET</code> المفروض ما تغيّرش حالة السيرفر.</li><li>ترجع <code class="inline-code" dir="ltr">200 OK</code> ومعاها رسالة <code class="inline-code" dir="ltr">error</code> في الـ <code class="inline-code" dir="ltr">body</code>. استخدم <code class="inline-code" dir="ltr">status code</code> مناسب.</li></ul>
+<p><strong>متى الـ <code class="inline-code" dir="ltr">back-end</code> developer يستخدم ده.</strong> اختيارات الـ <code class="inline-code" dir="ltr">method</code> والـ <code class="inline-code" dir="ltr">status code</code> جزء من عقد الـ <code class="inline-code" dir="ltr">API</code> بتاعك. الاختيارات الكويسة بتخلّي الـ <code class="inline-code" dir="ltr">clients</code> أبسط والأخطاء أسهل في التعامل.</p>
+<h3 id="الدرس-123-تصميم-rest-وأدوات-الاختبار-وcors-وjava-http-client">الدرس 12.3 — تصميم <code class="inline-code" dir="ltr">REST</code>، وأدوات الاختبار، و<code class="inline-code" dir="ltr">CORS</code>، و<code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">client</code></h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> أنت محتاج طريقة عملية تصمم بيها <code class="inline-code" dir="ltr">endpoints</code>، وتختبرها، وتفهم قيود المتصفح.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li><strong><code class="inline-code" dir="ltr">REST</code></strong> (Representational <code class="inline-code" dir="ltr">State</code> Transfer) ده style للـ <code class="inline-code" dir="ltr">APIs</code> مبني على resources.</li><li>استخدم أسماء (nouns) للـ resources: <code class="inline-code" dir="ltr">/books</code>, <code class="inline-code" dir="ltr">/books/42</code>, <code class="inline-code" dir="ltr">/authors/7/books</code>.</li><li>استخدم <code class="inline-code" dir="ltr">methods</code> عشان تعبّر عن العملية: <code class="inline-code" dir="ltr">GET /books</code>, <code class="inline-code" dir="ltr">POST /books</code>, <code class="inline-code" dir="ltr">DELETE /books/42</code>.</li><li>حط البيانات في المكان الصح: <strong><code class="inline-code" dir="ltr">path</code> params</strong> بتحدد resource (<code class="inline-code" dir="ltr">/books/42</code>)، و<strong><code class="inline-code" dir="ltr">query</code> params</strong> بتفلتر/ترتب (<code class="inline-code" dir="ltr">?sort=title</code>)، والـ bodies بتشيل بيانات منظمة (غالبًا <code class="inline-code" dir="ltr">JSON</code>).</li><li>مبادئ <code class="inline-code" dir="ltr">REST</code> (على مستوى مبتدئ): resources، وrepresentations (زي <code class="inline-code" dir="ltr">JSON</code>)، وstatelessness (كل <code class="inline-code" dir="ltr">request</code> شايل السياق اللي محتاجه)، وuniform <code class="inline-code" dir="ltr">interface</code>. <code class="inline-code" dir="ltr">HATEOAS</code> فكرة <code class="inline-code" dir="ltr">REST</code> متقدمة — هنكتفي بذكرها بس.</li><li><strong><code class="inline-code" dir="ltr">API</code> versioning</strong> ممكن يتعمل في الـ <code class="inline-code" dir="ltr">URL</code> (<code class="inline-code" dir="ltr">/api/v1/books</code>) أو في <code class="inline-code" dir="ltr">headers</code>؛ هنقدمه بشكل خفيف ونستخدم <code class="inline-code" dir="ltr">paths</code> بسيطة زي <code class="inline-code" dir="ltr">/api/...</code> دلوقتي.</li><li><strong><code class="inline-code" dir="ltr">CORS</code></strong> (<code class="inline-code" dir="ltr">Cross-Origin</code> Resource Sharing) آلية أمان في المتصفح. المتصفحات بتطبّق <strong><code class="inline-code" dir="ltr">same-origin</code> policy</strong>. لو web app من origin معين نادى <code class="inline-code" dir="ltr">API</code> على origin تاني، المتصفح ممكن يمنعه إلا لو السيرفر سمح. بعض الطلبات بتعمل <strong>preflight</strong> <code class="inline-code" dir="ltr">request</code> من نوع <code class="inline-code" dir="ltr">OPTIONS</code>. التعامل الكامل معاه هييجي مع <code class="inline-code" dir="ltr">Spring</code> في فصول لاحقة.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">Path</code> <code class="inline-code" dir="ltr">parameter</code></strong> — قيمة جوه مسار الـ <code class="inline-code" dir="ltr">URL</code> بتحدد resource.</li><li><strong><code class="inline-code" dir="ltr">Query</code> <code class="inline-code" dir="ltr">parameter</code></strong> — <code class="inline-code" dir="ltr">key/value</code> بعد <code class="inline-code" dir="ltr">?</code> بتستخدم للفلترة أو الخيارات.</li><li><strong><code class="inline-code" dir="ltr">REST</code></strong> — style موجه بالـ resources لعمل web <code class="inline-code" dir="ltr">APIs</code>.</li><li><strong><code class="inline-code" dir="ltr">CORS</code></strong> — قواعد المتصفح لطلبات <code class="inline-code" dir="ltr">HTTP</code> عبر origins مختلفة.</li><li><strong>Preflight <code class="inline-code" dir="ltr">request</code></strong> — طلب <code class="inline-code" dir="ltr">OPTIONS</code> تلقائي المتصفح بيبعته قبل بعض <code class="inline-code" dir="ltr">cross-origin</code> <code class="inline-code" dir="ltr">requests</code>.</li></ul>
+<p><strong>مثال — ملف <code class="inline-code" dir="ltr">.http</code> لـ <code class="inline-code" dir="ltr">VS Code</code> <code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">Client</code></strong></p>
+<p>احفظه باسم <code class="inline-code" dir="ltr">library.http</code> (ده format نصي بتستخدمه أدوات <code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">Client</code>؛ مش <code class="inline-code" dir="ltr">Java</code>):</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">http</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-http">### List books
+GET https://example.com/api/books?sort=title
+Accept: application/json
+
+### Create a book
+POST https://example.com/api/books
+Content-Type: application/json
+
+{
+  &quot;title&quot;: &quot;Clean Code&quot;,
+  &quot;authorId&quot;: 7
+}</code></pre></div>
+<p><strong>مثال <code class="inline-code" dir="ltr">Java</code> — <code class="inline-code" dir="ltr">HttpGetDemo.java</code> (محتاج إنترنت)</strong></p>
+<p>ده أول كود networking في الكورس. بيستخدم <code class="inline-code" dir="ltr">java.net.http.HttpClient</code> المدمج في الـ <code class="inline-code" dir="ltr">JDK</code> عشان ينادي public <code class="inline-code" dir="ltr">test</code> <code class="inline-code" dir="ltr">API</code>.</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class HttpGetDemo {
+    public static void main(String[] args) throws Exception {
+        HttpClient client = HttpClient.newHttpClient();
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(&quot;https://httpbin.org/get&quot;))
+                .header(&quot;Accept&quot;, &quot;application/json&quot;)
+                .GET()
+                .build();
+
+        HttpResponse&lt;String&gt; response = client.send(
+                request,
+                HttpResponse.BodyHandlers.ofString()
+        );
+
+        System.out.println(&quot;Status: &quot; + response.statusCode());
+        System.out.println(&quot;Content-Type: &quot; + response.headers().firstValue(&quot;content-type&quot;).orElse(&quot;unknown&quot;));
+        System.out.println(&quot;Body:&quot;);
+        System.out.println(response.body());
+    }
+}</code></pre></div>
+<p><strong>إزاي تشغّله.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac HttpGetDemo.java
+java HttpGetDemo</code></pre></div>
+<p><strong>الخرج المتوقع (شكل تقريبي؛ البيانات الحية بتختلف).</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Status: 200
+Content-Type: application/json
+Body:
+{
+  &quot;args&quot;: {},
+  &quot;headers&quot;: {
+    &quot;Accept&quot;: &quot;application/json&quot;,
+    &quot;Host&quot;: &quot;httpbin.org&quot;,
+    ...
+  },
+  &quot;url&quot;: &quot;https://httpbin.org/get&quot;
+}</code></pre></div>
+<p>الـ <code class="inline-code" dir="ltr">headers</code>/body بالظبط ممكن يختلفوا لأن الخدمة بترجع تفاصيل الطلب.</p>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li>الكلاسات <code class="inline-code" dir="ltr">import java.net.http.*</code> جزء من الـ <code class="inline-code" dir="ltr">JDK</code> (من غير <code class="inline-code" dir="ltr">library</code> خارجية).</li><li><code class="inline-code" dir="ltr">HttpClient.newHttpClient()</code> بيعمل <code class="inline-code" dir="ltr">client</code> تقدر تعيد استخدامه.</li><li><code class="inline-code" dir="ltr">HttpRequest.newBuilder()</code> بيبني <code class="inline-code" dir="ltr">request</code> فيه <code class="inline-code" dir="ltr">URI</code> و<code class="inline-code" dir="ltr">header</code> و<code class="inline-code" dir="ltr">GET</code> <code class="inline-code" dir="ltr">method</code>.</li><li><code class="inline-code" dir="ltr">client.send(...)</code> بيبعت الطلب ويستنى لحد ما الـ <code class="inline-code" dir="ltr">response</code> يوصل.</li><li><code class="inline-code" dir="ltr">BodyHandlers.ofString()</code> بيقول لـ <code class="inline-code" dir="ltr">Java</code> يقرأ الـ <code class="inline-code" dir="ltr">response</code> <code class="inline-code" dir="ltr">body</code> كنص.</li><li><code class="inline-code" dir="ltr">response.statusCode()</code> بيديك <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">status code</code>.</li><li><code class="inline-code" dir="ltr">response.headers().firstValue(...)</code> بيقرأ <code class="inline-code" dir="ltr">header</code> بأمان.</li><li><code class="inline-code" dir="ltr">throws Exception</code> هنا اختصار بسيط للـ demo؛ في الكود الحقيقي تتعامل مع <code class="inline-code" dir="ltr">exceptions</code> بشكل أدق.</li></ul>
+<p><strong>أخطاء مبتدئين شائعة.</strong></p>
+<ul><li>تشغّل ده من غير إنترنت وتفتكر كود <code class="inline-code" dir="ltr">Java</code> غلط. network calls معتمدة على الاتصال.</li><li>تتجاهل <code class="inline-code" dir="ltr">status code</code> وتطبع الـ <code class="inline-code" dir="ltr">body</code> بس. الـ <code class="inline-code" dir="ltr">body</code> ممكن يكون فيه <code class="inline-code" dir="ltr">error</code> كمان؛ والـ <code class="inline-code" dir="ltr">status code</code> هو أول إشارة.</li><li>تخلط بين <code class="inline-code" dir="ltr">CORS</code> ونداءات <code class="inline-code" dir="ltr">server</code>-to-<code class="inline-code" dir="ltr">server</code>. <code class="inline-code" dir="ltr">CORS</code> أساسًا قاعدة متصفح؛ و<code class="inline-code" dir="ltr">HttpClient</code> بتاع <code class="inline-code" dir="ltr">Java</code> مش متصفح.</li></ul>
+<p><strong>متى الـ <code class="inline-code" dir="ltr">back-end</code> developer يستخدم ده.</strong> هتختبر <code class="inline-code" dir="ltr">APIs</code> بـ <code class="inline-code" dir="ltr">Postman</code>/<code class="inline-code" dir="ltr">curl</code>/<code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">Client</code> <code class="inline-code" dir="ltr">files</code> وكمان هتنادي <code class="inline-code" dir="ltr">services</code> تانية من كود <code class="inline-code" dir="ltr">Java</code>. و<code class="inline-code" dir="ltr">CORS</code> يهم لما front end شغال في المتصفح ينادي <code class="inline-code" dir="ltr">API</code> بتاعك من origin مختلف.</p>
+<h2 id="شرح-بصري">شرح بصري</h2>
+<figure class="diagram-block"><div class="diagram-label">مخطط <span dir="ltr">Mermaid</span></div><pre class="code-block mermaid-source" dir="ltr"><code>flowchart LR
+    A[Client\nbrowser / Postman / Java HttpClient] --&gt;|HTTP Request\nmethod + path + headers + body| B[Back-end API server]
+    B --&gt;|HTTP Response\nstatus + headers + JSON body| A</code></pre></figure>
+<p>الرسم ده بيورّي العقد الأساسي: <code class="inline-code" dir="ltr">client</code> يبعت <code class="inline-code" dir="ltr">request</code>، والسيرفر يرجّع <code class="inline-code" dir="ltr">response</code>. الشكل واحد سواء الـ <code class="inline-code" dir="ltr">client</code> متصفح أو <code class="inline-code" dir="ltr">Postman</code> أو برنامج <code class="inline-code" dir="ltr">Java</code> تاني. تصميم <code class="inline-code" dir="ltr">REST</code> هو إنك تختار URLs واضحة للـ resources، و<code class="inline-code" dir="ltr">methods</code>، و<code class="inline-code" dir="ltr">status</code> codes جوه العقد ده.</p>
+<h2 id="lab-عملي-صمم-واختبر-library-api-صغيرة">Lab عملي — صمّم واختبر <code class="inline-code" dir="ltr">library</code> <code class="inline-code" dir="ltr">API</code> صغيرة</h2>
+<p><strong>الهدف.</strong> تصمم <code class="inline-code" dir="ltr">REST API</code> صغيرة وتختبر public <code class="inline-code" dir="ltr">API</code> حقيقي.</p>
+<p><strong>المتطلبات.</strong></p>
+<ul><li>صمم <code class="inline-code" dir="ltr">endpoints</code> للكتب والمؤلفين (على الأقل 5 <code class="inline-code" dir="ltr">endpoints</code> إجمالي).</li><li>استخدم <code class="inline-code" dir="ltr">methods</code> و<code class="inline-code" dir="ltr">status</code> codes مناسبة.</li><li>ورّي <code class="inline-code" dir="ltr">request</code> <code class="inline-code" dir="ltr">body</code> واحد بصيغة <code class="inline-code" dir="ltr">JSON</code>.</li><li>اختبر على الأقل <code class="inline-code" dir="ltr">GET</code> <code class="inline-code" dir="ltr">endpoint</code> عام باستخدام <code class="inline-code" dir="ltr">Postman</code> أو ملف <code class="inline-code" dir="ltr">.http</code>.</li></ul>
+<p><strong>الخطوات.</strong></p>
+<ol><li>اكتب جدول صغير في نوت: <code class="inline-code" dir="ltr">method</code>, <code class="inline-code" dir="ltr">path</code>, purpose, success <code class="inline-code" dir="ltr">status</code>.</li><li>لازم يكون فيه على الأقل: list books, get one book, create a book, update a book, list books by author.</li><li>حدّد sample <code class="inline-code" dir="ltr">JSON</code> <code class="inline-code" dir="ltr">body</code> لإنشاء كتاب.</li><li>استخدم <code class="inline-code" dir="ltr">Postman</code> أو <code class="inline-code" dir="ltr">VS Code</code> <code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">Client</code> عشان تبعت <code class="inline-code" dir="ltr">GET</code> <code class="inline-code" dir="ltr">request</code> لـ <code class="inline-code" dir="ltr">https://httpbin.org/get</code> أو أي public <code class="inline-code" dir="ltr">test</code> <code class="inline-code" dir="ltr">API</code> تاني.</li><li>سجّل <code class="inline-code" dir="ltr">status code</code> و<code class="inline-code" dir="ltr">header</code> واحد.</li></ol>
+<p><strong>إزاي تشغّل وتتحقق.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash"># optional: run the Java example
+javac HttpGetDemo.java
+java HttpGetDemo</code></pre></div>
+<p><strong>السلوك أو الخرج المتوقع.</strong> تصميم الـ <code class="inline-code" dir="ltr">API</code> بتاعك يستخدم nouns و<code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">methods</code> منطقية. ونداء الاختبار يرجّع <code class="inline-code" dir="ltr">status code</code> و<code class="inline-code" dir="ltr">response</code> <code class="inline-code" dir="ltr">body</code> واضحين.</p>
+<details class="content-details"><summary>تلميح 1</summary><div class="details-body"><p>استخدم nouns بصيغة جمع: <code class="inline-code" dir="ltr">/api/books</code>، مش <code class="inline-code" dir="ltr">/api/getBooks</code>.</p></div></details>
+<details class="content-details"><summary>تلميح 2</summary><div class="details-body"><p>لـ "list books by author"، <code class="inline-code" dir="ltr">query</code> <code class="inline-code" dir="ltr">parameter</code> بسيطة ومناسبة: <code class="inline-code" dir="ltr">GET /api/books?authorId=7</code>.</p></div></details>
+<details class="content-details"><summary>تلميح 3</summary><div class="details-body"><p><code class="inline-code" dir="ltr">endpoint</code> كويس للإنشاء شكله كده: <code class="inline-code" dir="ltr">POST /api/books</code> ويرجع <code class="inline-code" dir="ltr">201 Created</code>.</p></div></details>
+<h2 id="تمارين">تمارين</h2>
+<p>جرّب التمارين دي قبل ما تقرأ أي إجابات. مفيش حلول متضمنة في الفصل ده (شوف <code class="inline-code" dir="ltr">../exercises/exercise-solutions-policy.md</code>).</p>
+<h3 id="سهل-وصل-status-code-بمعناه">سهل — وصّل <code class="inline-code" dir="ltr">status code</code> بمعناه</h3>
+<p>وصّل: 200, 201, 400, 401, 404, 500 بمعانيهم.</p>
+<p><strong>السلوك المتوقع:</strong> تقدر تشرح كل code بكلام بسيط.</p>
+<h3 id="متوسط-توقع-requestresponse">متوسط — توقّع <code class="inline-code" dir="ltr">request/response</code></h3>
+<p>إيه الغلط في تصميم الـ <code class="inline-code" dir="ltr">API</code> ده؟</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">http</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-http">GET /deleteBook?id=42</code></pre></div>
+<p><strong>السلوك المتوقع:</strong> تحدد مشكلة الـ method/<code class="inline-code" dir="ltr">URL</code> وتقترح <code class="inline-code" dir="ltr">endpoint</code> أحسن بأسلوب <code class="inline-code" dir="ltr">REST</code>.</p>
+<h3 id="تحدي-صمم-endpoints">تحدّي — صمّم <code class="inline-code" dir="ltr">endpoints</code></h3>
+<p>صمم <code class="inline-code" dir="ltr">endpoints</code> لـ "tasks" <code class="inline-code" dir="ltr">API</code> بسيطة: list tasks, create task, mark task complete, delete task. اكتب <code class="inline-code" dir="ltr">method</code>, <code class="inline-code" dir="ltr">path</code>, <code class="inline-code" dir="ltr">request</code> <code class="inline-code" dir="ltr">body</code> (لو فيه), وsuccess <code class="inline-code" dir="ltr">status</code>.</p>
+<p><strong>السلوك المتوقع:</strong> تصميم متناسق ومبني على resources.</p>
+<h3 id="مراجعة-dnsports-فصل-11">مراجعة — <code class="inline-code" dir="ltr">DNS</code>/ports (فصل 11)</h3>
+<p>لو <code class="inline-code" dir="ltr">http://localhost:8080</code> شغال بس <code class="inline-code" dir="ltr">http://localhost:8081</code> بيفشل بـ connection refused، ده غالبًا معناه إيه؟</p>
+<p><strong>السلوك المتوقع:</strong> تشرح إن مفيش حاجة سامعة على <code class="inline-code" dir="ltr">port</code> 8081.</p>
+<h2 id="اختبار-سريع">اختبار سريع</h2>
+<p>جاوب على كل الأسئلة قبل ما تفتح الإجابات.</p>
+<ol><li>إيه الأجزاء الأساسية في <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">request</code>؟</li><li>إيه الفرق بين <code class="inline-code" dir="ltr">path</code> <code class="inline-code" dir="ltr">parameter</code> و<code class="inline-code" dir="ltr">query</code> <code class="inline-code" dir="ltr">parameter</code>؟</li><li>توقّع أحسن <code class="inline-code" dir="ltr">status code</code>: <code class="inline-code" dir="ltr">client</code> طلب <code class="inline-code" dir="ltr">/books/999</code> ومش موجود.</li><li>دور على الـ bug: <code class="inline-code" dir="ltr">API</code> بترجع <code class="inline-code" dir="ltr">200 OK</code> لما <code class="inline-code" dir="ltr">JSON</code> يكون غلط والـ resource ما اتعملش.</li><li>هل <code class="inline-code" dir="ltr">POST</code> تعتبر idempotent بشكل افتراضي؟ اشرح ببساطة.</li><li>إيه هو <code class="inline-code" dir="ltr">JSON</code>؟</li><li>ليه <code class="inline-code" dir="ltr">CORS</code> ممكن يمنع <code class="inline-code" dir="ltr">request</code> من المتصفح لكن ما يمنعش <code class="inline-code" dir="ltr">request</code> من <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">HttpClient</code>؟</li><li><code class="inline-code" dir="ltr">Content-Type: application/json</code> بيقول للـ <code class="inline-code" dir="ltr">client</code> إيه؟</li></ol>
+<details class="content-details"><summary>الإجابات</summary><div class="details-body"><ol><li><code class="inline-code" dir="ltr">Request</code> line (<code class="inline-code" dir="ltr">method</code>, <code class="inline-code" dir="ltr">path</code>, version)، و<code class="inline-code" dir="ltr">headers</code>، وسطر فاضي، و<code class="inline-code" dir="ltr">body</code> اختياري.</li><li>الـ <code class="inline-code" dir="ltr">path</code> <code class="inline-code" dir="ltr">parameter</code> بيحدد resource معين جوه المسار (<code class="inline-code" dir="ltr">/books/42</code>)؛ أما <code class="inline-code" dir="ltr">query</code> <code class="inline-code" dir="ltr">parameter</code> فبيضيف فلترة/اختيارات بعد <code class="inline-code" dir="ltr">?</code> (<code class="inline-code" dir="ltr">?sort=title</code>).</li><li><code class="inline-code" dir="ltr">404 Not Found</code>.</li><li>المفروض يرجع <code class="inline-code" dir="ltr">client</code> <code class="inline-code" dir="ltr">error</code> <code class="inline-code" dir="ltr">status</code> زي <code class="inline-code" dir="ltr">400 Bad Request</code> أو <code class="inline-code" dir="ltr">422 Unprocessable Content</code>، مش <code class="inline-code" dir="ltr">200 OK</code>.</li><li>غالبًا لا. إرسال نفس <code class="inline-code" dir="ltr">POST</code> مرتين ممكن يعمل resourceين أو يشغّل العملية مرتين.</li><li><code class="inline-code" dir="ltr">JSON</code> هو format نصي لبيانات منظمة باستخدام <code class="inline-code" dir="ltr">objects</code> و<code class="inline-code" dir="ltr">arrays</code> و<code class="inline-code" dir="ltr">strings</code> وnumbers وbooleans وnull.</li><li><code class="inline-code" dir="ltr">CORS</code> بيطبقه المتصفح كقاعدة أمان. أما <code class="inline-code" dir="ltr">HttpClient</code> فمش متصفح ومش بيطبّق قواعد <code class="inline-code" dir="ltr">same-origin</code>/<code class="inline-code" dir="ltr">CORS</code> بنفس الطريقة.</li><li>بيقول للـ <code class="inline-code" dir="ltr">client</code> إن الـ <code class="inline-code" dir="ltr">body</code> <code class="inline-code" dir="ltr">JSON</code> عشان يتعامل معاه/يفكّه صح.</li></ol></div></details>
+<h2 id="ملخص-الفصل">ملخص الفصل</h2>
+<ul><li><code class="inline-code" dir="ltr">HTTP</code> هو بروتوكول <code class="inline-code" dir="ltr">request/response</code> برسائل منظمة.</li><li>الـ <code class="inline-code" dir="ltr">methods</code> بتعبّر عن النية؛ والـ <code class="inline-code" dir="ltr">status</code> codes بتعبّر عن النتيجة.</li><li><code class="inline-code" dir="ltr">JSON</code> هو format النص الشائع لبيانات الـ <code class="inline-code" dir="ltr">API</code>.</li><li><code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">APIs</code> بتمثّل resources بـ URLs واضحة و<code class="inline-code" dir="ltr">methods</code> قياسية.</li><li>الـ <code class="inline-code" dir="ltr">path</code> params بتحدد resources؛ والـ <code class="inline-code" dir="ltr">query</code> params بتفلتر/تعدل؛ والـ bodies بتشيل بيانات منظمة.</li><li><code class="inline-code" dir="ltr">CORS</code> قيد من المتصفح على <code class="inline-code" dir="ltr">cross-origin</code> <code class="inline-code" dir="ltr">requests</code>؛ وضبطه من ناحية السيرفر هييجي لاحقًا.</li></ul>
+<h2 id="checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</h2>
+<ul><li>[ ] أقدر أحدد أجزاء <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">request</code> و<code class="inline-code" dir="ltr">response</code>.</li><li>[ ] أقدر أختار <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">methods</code> أساسية وأشرح <code class="inline-code" dir="ltr">idempotency</code>/safety.</li><li>[ ] أقدر أفسر <code class="inline-code" dir="ltr">status</code> codes الشائعة.</li><li>[ ] أقدر أشرح <code class="inline-code" dir="ltr">headers</code> و<code class="inline-code" dir="ltr">path/query</code> params وbodies.</li><li>[ ] أقدر أقرأ وأكتب <code class="inline-code" dir="ltr">JSON</code> بسيط.</li><li>[ ] أقدر أصمم <code class="inline-code" dir="ltr">API</code> صغيرة مبنية على resources.</li><li>[ ] أقدر أشرح <code class="inline-code" dir="ltr">CORS</code> على مستوى مبتدئ.</li></ul>
+<h2 id="الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</h2>
+<p>الـ <code class="inline-code" dir="ltr">APIs</code> كتير بتقرأ وتكتب بيانات لازم تفضل موجودة بعد الطلب ما يخلص. في <a href="13-sql-and-relational-databases.html">فصل 13 — undefined وقواعد البيانات العلائقية</a> هتتعلم إزاي relational <code class="inline-code" dir="ltr">databases</code> بتخزن بيانات منظمة وإزاي تستعلم عنها بـ <code class="inline-code" dir="ltr">SQL</code>.</p>
+<h2 id="مصادر-إضافية">مصادر إضافية</h2>
+<ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" target="_blank" rel="noopener">undefined: undefined overview</a> — نظرة رسمية من <code class="inline-code" dir="ltr">MDN</code> على <code class="inline-code" dir="ltr">HTTP</code>.</li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" target="_blank" rel="noopener">undefined: undefined undefined undefined codes</a> — مرجع لـ <code class="inline-code" dir="ltr">status</code> codes.</li><li><a href="https://www.rfc-editor.org/rfc/rfc9110" target="_blank" rel="noopener">undefined 9110: undefined Semantics</a> — المواصفة الرسمية لـ <code class="inline-code" dir="ltr">HTTP</code> semantics.</li><li><a href="https://www.json.org/json-en.html" target="_blank" rel="noopener">undefined.org</a> — الوصف الرسمي لصيغة <code class="inline-code" dir="ltr">JSON</code>.</li></ul>
+<hr>
+<h2 id="navigation">Navigation</h2>
+<ul><li><a href="11-how-the-internet-and-web-work.html">السابق: فصل 11 — إزاي الإنترنت والويب بيشتغلوا</a></li><li><a href="../index.html">صفحة الكورس الرئيسية</a></li><li><a href="13-sql-and-relational-databases.html">التالي: فصل 13 — undefined وقواعد البيانات العلائقية →</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="11-how-the-internet-and-web-work.html"><span class="pager-label">السابق</span><span class="pager-title">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+            <a class="pager-link next" href="13-sql-and-relational-databases.html"><span class="pager-label">التالي</span><span class="pager-title">13 — SQL وقواعد البيانات العلائقية</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</a>
+<a class="toc-link toc-l2" href="#أهداف-التعلم">أهداف التعلم</a>
+<a class="toc-link toc-l2" href="#الدروس">الدروس</a>
+<a class="toc-link toc-l3" href="#الدرس-121-http-requests-وresponses">الدرس 12.1 — HTTP requests وresponses</a>
+<a class="toc-link toc-l3" href="#الدرس-122-الـ-methods-والـ-status-codes-والـ-json">الدرس 12.2 — الـ Methods والـ Status codes والـ JSON</a>
+<a class="toc-link toc-l3" href="#الدرس-123-تصميم-rest-وأدوات-الاختبار-وcors-وjava-http-client">الدرس 12.3 — تصميم REST، وأدوات الاختبار، وCORS، وJava HTTP client</a>
+<a class="toc-link toc-l2" href="#شرح-بصري">شرح بصري</a>
+<a class="toc-link toc-l2" href="#lab-عملي-صمم-واختبر-library-api-صغيرة">Lab عملي — صمّم واختبر library API صغيرة</a>
+<a class="toc-link toc-l2" href="#تمارين">تمارين</a>
+<a class="toc-link toc-l3" href="#سهل-وصل-status-code-بمعناه">سهل — وصّل status code بمعناه</a>
+<a class="toc-link toc-l3" href="#متوسط-توقع-requestresponse">متوسط — توقّع request/response</a>
+<a class="toc-link toc-l3" href="#تحدي-صمم-endpoints">تحدّي — صمّم endpoints</a>
+<a class="toc-link toc-l3" href="#مراجعة-dnsports-فصل-11">مراجعة — DNS/ports (فصل 11)</a>
+<a class="toc-link toc-l2" href="#اختبار-سريع">اختبار سريع</a>
+<a class="toc-link toc-l2" href="#ملخص-الفصل">ملخص الفصل</a>
+<a class="toc-link toc-l2" href="#checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</a>
+<a class="toc-link toc-l2" href="#الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</a>
+<a class="toc-link toc-l2" href="#مصادر-إضافية">مصادر إضافية</a>
+<a class="toc-link toc-l2" href="#navigation">Navigation</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

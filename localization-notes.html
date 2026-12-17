@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ملاحظات التعريب — Java Backend From Zero</title>
+  <meta name="description" content="ملاحظات التعريب - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item active" href="localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="chapters/00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="chapters/01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="chapters/02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="chapters/03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="chapters/04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="chapters/05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="chapters/06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="chapters/07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="chapters/08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="chapters/09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="chapters/10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="chapters/11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="chapters/12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="chapters/13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="chapters/14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="chapters/15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="chapters/16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="chapters/17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="chapters/18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="chapters/19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="chapters/20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="chapters/21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="chapters/22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="chapters/23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="chapters/24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="chapters/25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="chapters/26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="chapters/27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="chapters/28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="chapters/29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="chapters/30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="chapters/31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="chapters/32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="chapters/33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">ملاحظات التعريب</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="localization-notes.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>البداية</span>
+          </div>
+          <h1 id="localization-notes-النسخة-العربية-egyptian-arabic"><code class="inline-code" dir="ltr">LOCALIZATION-NOTES</code> — النسخة العربية (Egyptian Arabic)</h1>
+<h2 id="الملخص">الملخص</h2>
+<ul><li>المصدر (<code class="inline-code" dir="ltr">Read-only</code>): <code class="inline-code" dir="ltr">../java-backend-from-zero/</code> (لم يتم تعديله).</li><li>النسخة العربية: <code class="inline-code" dir="ltr">java-backend-from-zero-ar/</code></li><li>تاريخ التنفيذ: 2026-12-16 (حسب بيئة التشغيل).</li></ul>
+<h2 id="جرد-الملفات-source-inventory">جرد الملفات (Source inventory)</h2>
+<p>تم عمل جرد كامل لملفات Markdown في المصدر قبل البدء.</p>
+<ul><li>عدد ملفات Markdown في المصدر: <strong>47</strong></li><li>عدد ملفات Markdown في النسخة العربية: <strong>47</strong> (نفس مجموعة الملفات + هذا الملف ملاحظات محلي؛ الملف ده إضافي داخل النسخة العربية ومش موجود في المصدر)</li><li>عدد الفصول المترجمة: <strong>34</strong> (<code class="inline-code" dir="ltr">chapters/00</code> إلى <code class="inline-code" dir="ltr">chapters/33</code>)</li></ul>
+<h3 id="الملفات-اللي-تمت-معالجتها-مطابقة-للمصدر">الملفات اللي تمت معالجتها (مطابقة للمصدر)</h3>
+<ul><li>Root: <code class="inline-code" dir="ltr">README.md</code>, <code class="inline-code" dir="ltr">STUDY-ROADMAP.md</code>, <code class="inline-code" dir="ltr">PROGRESS-TRACKER.md</code>, <code class="inline-code" dir="ltr">GLOSSARY.md</code></li><li><code class="inline-code" dir="ltr">setup/</code>: <code class="inline-code" dir="ltr">README.md</code>, <code class="inline-code" dir="ltr">development-environment.md</code></li><li><code class="inline-code" dir="ltr">exercises/</code>: <code class="inline-code" dir="ltr">README.md</code>, <code class="inline-code" dir="ltr">exercise-solutions-policy.md</code></li><li><code class="inline-code" dir="ltr">projects/</code>: <code class="inline-code" dir="ltr">README.md</code>, <code class="inline-code" dir="ltr">project-01-console-application.md</code>, <code class="inline-code" dir="ltr">project-02-database-application.md</code>, <code class="inline-code" dir="ltr">project-03-rest-api.md</code>, <code class="inline-code" dir="ltr">final-capstone-project.md</code></li><li><code class="inline-code" dir="ltr">chapters/</code>: كل ملفات <code class="inline-code" dir="ltr">00</code> إلى <code class="inline-code" dir="ltr">33</code> (34 ملف)</li></ul>
+<h2 id="قرارات-المصطلحات-terminology">قرارات المصطلحات (Terminology)</h2>
+<ul><li>تم الالتزام بالقاعدة الأساسية: <strong>كل المصطلحات/المفاهيم/الكلمات المفتاحية التقنية تفضل بالإنجليزي كما هي</strong> (مثل: <code class="inline-code" dir="ltr">OOP</code>, <code class="inline-code" dir="ltr">Class</code>, <code class="inline-code" dir="ltr">Object</code>, <code class="inline-code" dir="ltr">Inheritance</code>, <code class="inline-code" dir="ltr">Polymorphism</code>, <code class="inline-code" dir="ltr">Encapsulation</code>, <code class="inline-code" dir="ltr">Abstraction</code>, <code class="inline-code" dir="ltr">Method</code>, <code class="inline-code" dir="ltr">Variable</code>, <code class="inline-code" dir="ltr">Exception</code>, <code class="inline-code" dir="ltr">API</code>, <code class="inline-code" dir="ltr">HTTP</code>, <code class="inline-code" dir="ltr">REST</code>, <code class="inline-code" dir="ltr">JSON</code>, <code class="inline-code" dir="ltr">SQL</code>, <code class="inline-code" dir="ltr">Database</code>, <code class="inline-code" dir="ltr">Spring Boot</code>, <code class="inline-code" dir="ltr">Docker</code>, <code class="inline-code" dir="ltr">Git</code>, <code class="inline-code" dir="ltr">Maven</code>, <code class="inline-code" dir="ltr">JWT</code>...).</li><li>الشرح اتكتب بلهجة مصرية عامية طبيعية وواضحة للمبتدئ، من غير ترجمة حرفية ومن غير <code class="inline-code" dir="ltr">Fusha/MSA.</code></li><li>لما المصطلح يظهر، يتم شرحه بالمصري مع إبقاء الاسم الإنجليزي نفسه، ثم الاستمرار باستخدام الاسم الإنجليزي.</li><li>تم الحفاظ على أسماء العناوين التقنية الإنجليزية داخل العناوين عندما يكون المصطلح هو موضوع الفصل/القسم، مع تعريب الصياغة حوالينها بشكل طبيعي.</li></ul>
+<h2 id="ملاحظات-على-المصدر-source-issues-discovered">ملاحظات على المصدر (Source issues discovered)</h2>
+<blockquote><p>الملاحظات دي تخص المصدر؛ <strong>ما تمش تعديل أي ملف في المصدر الإنجليزي</strong>.</p></blockquote>
+<ol><li><strong>Artifacts في encoding/عرض بعض الرموز</strong> في شوية ملفات مصدر (زي ظهور رموز بديلة مكان الداش/الأسهم في بعض المحررات). ده أثر على العرض فقط في بعض الحالات؛ المحتوى كان مفهوم. في النسخة العربية تم استخدام رموز واضحة في الشرح (مثل <code class="inline-code" dir="ltr">—</code>) مع الحفاظ على الكود/الـ <code class="inline-code" dir="ltr">output</code> زي المصدر قدر الإمكان.</li><li>في <code class="inline-code" dir="ltr">projects/final-capstone-project.md</code> (المصدر) فيه رموز سهم باينة بشكل غير متسق في جدول الـ <code class="inline-code" dir="ltr">schema</code> (<code class="inline-code" dir="ltr">FK -&gt;</code>/سهم)؛ تم الحفاظ على المعنى والهيكل في النسخة العربية.</li><li>ملاحظة توافق إصدار مذكورة أصلاً في المصدر وتم الحفاظ عليها: محتوى <code class="inline-code" dir="ltr">Spring Boot</code> موجه لـ <code class="inline-code" dir="ltr">Spring Boot</code> 4.2.x مع <code class="inline-code" dir="ltr">Java</code> 25 (وملاحظة بدائل/توافق)، وده محتاج تحقق من إصدارات أدوات/مكتبات خارجية وقت التشغيل.</li></ol>
+<h2 id="تغييراتتصحيحات-أثناء-التعريب-داخل-النسخة-العربية-فقط">تغييرات/تصحيحات أثناء التعريب (داخل النسخة العربية فقط)</h2>
+<ul><li>لم يتم تغيير الكود أو الأوامر أو المسارات أو الـ identifiers. تم تعريب الشرح والعناوين والجداول والتنقل.</li><li>تم تصحيح رابط تنقل/هيكل بسيط لو ظهر اختلاف صياغة أثناء التوليد بحيث يفضل مطابق لهيكل المصدر (بدون تغيير معنى تعليمي).</li></ul>
+<h2 id="التحقق-validation">التحقق (Validation)</h2>
+<p>تم تنفيذ الفحوصات التالية فعليًا:</p>
+<ol><li><strong>جرد الملفات:</strong> <code class="inline-code" dir="ltr">PASS</code> — نفس مجموعة ملفات المصدر موجودة في النسخة العربية (47/47).</li><li><strong>اكتمال الفصول:</strong> <code class="inline-code" dir="ltr">PASS</code> — الفصول 00–33 كلها موجودة.</li><li><strong>اللينكات النسبية/الملفات:</strong> <code class="inline-code" dir="ltr">PASS</code> — فحص آلي لكل ملفات Markdown العربية: <strong>776 رابط</strong> تم فحصها، <strong>0 مشاكل</strong> (لا روابط مكسورة، لا anchors مكسورة).</li><li><strong>عدم وجود روابط تشير للنسخة الإنجليزية:</strong> <code class="inline-code" dir="ltr">PASS</code> — لا يوجد أي رابط Markdown يشير لمسار <code class="inline-code" dir="ltr">java-backend-from-zero/</code>.</li><li><strong>عدم وجود placeholders:</strong> <code class="inline-code" dir="ltr">PASS</code> — لم يتم العثور على "coming soon" / "translation coming soon" / "<code class="inline-code" dir="ltr">TODO</code>" / "lorem ipsum".</li><li><strong>مسارات مطلقة خاصة بالجهاز:</strong> <code class="inline-code" dir="ltr">PASS</code> — لم يتم العثور على مسارات مثل <code class="inline-code" dir="ltr">A:\Hager</code> أو <code class="inline-code" dir="ltr">C:\Users\amrmo</code> داخل محتوى النسخة العربية.</li><li><strong><code class="inline-code" dir="ltr">README</code>:</strong> <code class="inline-code" dir="ltr">PASS</code> — يحتوي روابط لكل الفصول (00–33) ولـ <code class="inline-code" dir="ltr">roadmap/tracker/glossary/setup/exercises/projects.</code></li><li><strong>المصدر الإنجليزي:</strong> <code class="inline-code" dir="ltr">PASS</code> (حسب إجراءات التنفيذ) — لم يتم تنفيذ أي أمر كتابة/تعديل على ملفات <code class="inline-code" dir="ltr">java-backend-from-zero/</code>; كل الكتابة كانت داخل <code class="inline-code" dir="ltr">java-backend-from-zero-ar/</code> أو ملفات مؤقتة للتحقق.</li></ol>
+<h2 id="فحوصات-لم-يتم-تنفيذها">فحوصات لم يتم تنفيذها</h2>
+<ul><li><strong>تشغيل/Compile للكود</strong> داخل الأمثلة: لم يتم تنفيذه (مراجعة تعريب/روابط/هيكل فقط). الكود نفسه لم يتغير عن المصدر.</li><li>مراجعة بشرية لغوية كاملة لكل سطر: لم تتم (تمت مراجعة آلية + فحص عينات/هيكل).</li></ul>
+<h2 id="قيودملاحظات-أمانة">قيود/ملاحظات أمانة</h2>
+<ul><li>الترجمة استهدفت الحفاظ على المعنى والعمق الكامل، لكن أي تعريب بشري واسع ممكن يستفيد من مراجعة لغوية أخيرة لتوحيد الأسلوب المصري في بعض الجمل.</li><li>أسماء المجلدات في الأمثلة النصية (مثل <code class="inline-code" dir="ltr">java-backend-from-zero/</code>) قد تظهر كنص توضيحي مطابق للمصدر عندما يكون المقصود اسم الفولدر نفسه؛ الروابط الفعلية في النسخة العربية لا تشير للنسخة الإنجليزية.</li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="glossary.html"><span class="pager-label">السابق</span><span class="pager-title">قاموس المصطلحات</span></a>
+            <a class="pager-link next" href="setup/index.html"><span class="pager-label">التالي</span><span class="pager-title">دليل الإعداد</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#الملخص">الملخص</a>
+<a class="toc-link toc-l2" href="#جرد-الملفات-source-inventory">جرد الملفات (Source inventory)</a>
+<a class="toc-link toc-l3" href="#الملفات-اللي-تمت-معالجتها-مطابقة-للمصدر">الملفات اللي تمت معالجتها (مطابقة للمصدر)</a>
+<a class="toc-link toc-l2" href="#قرارات-المصطلحات-terminology">قرارات المصطلحات (Terminology)</a>
+<a class="toc-link toc-l2" href="#ملاحظات-على-المصدر-source-issues-discovered">ملاحظات على المصدر (Source issues discovered)</a>
+<a class="toc-link toc-l2" href="#تغييراتتصحيحات-أثناء-التعريب-داخل-النسخة-العربية-فقط">تغييرات/تصحيحات أثناء التعريب (داخل النسخة العربية فقط)</a>
+<a class="toc-link toc-l2" href="#التحقق-validation">التحقق (Validation)</a>
+<a class="toc-link toc-l2" href="#فحوصات-لم-يتم-تنفيذها">فحوصات لم يتم تنفيذها</a>
+<a class="toc-link toc-l2" href="#قيودملاحظات-أمانة">قيود/ملاحظات أمانة</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

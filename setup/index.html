@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دليل الإعداد — Java Backend From Zero</title>
+  <meta name="description" content="دليل الإعداد - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item active" href="index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../chapters/00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="../chapters/01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="../chapters/02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="../chapters/03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="../chapters/04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="../chapters/05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="../chapters/06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="../chapters/07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="../chapters/08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="../chapters/09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="../chapters/10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="../chapters/11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="../chapters/12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="../chapters/13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="../chapters/14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="../chapters/15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="../chapters/16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="../chapters/17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="../chapters/18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="../chapters/19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="../chapters/20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="../chapters/21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="../chapters/22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="../chapters/23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="../chapters/24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="../chapters/25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="../chapters/26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="../chapters/27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="../chapters/28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="../chapters/29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="../chapters/30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="../chapters/31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="../chapters/32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="../chapters/33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="../projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="../projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="../projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="../projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="../exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">دليل الإعداد</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="setup/index.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>الإعداد</span>
+          </div>
+          <h1 id="الإعداد-setup">الإعداد (Setup)</h1>
+<p>القسم ده هيساعدك تجهّز جهازك للكورس. هتثبّت الأدوات اللي هنستخدمها في الفصول، وتتأكد إن كل أداة شغالة قبل ما تبدأ تكتب كود.</p>
+<p>لو دي أول مرة تثبّت أدوات برمجة، عادي جدًا. الدليل الأساسي ماشي معاك خطوة خطوة وبكلام بسيط.</p>
+<h2 id="هتثبت-إيه">هتثبّت إيه</h2>
+<div class="table-wrap"><table><thead><tr><th>الأداة</th><th>ليه محتاجها</th><th>هنبدأ نستخدمها من</th></tr></thead><tbody><tr><td><strong><code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">Development</code> Kit (<code class="inline-code" dir="ltr">JDK</code> 25 <code class="inline-code" dir="ltr">LTS</code>)</strong> (أو <code class="inline-code" dir="ltr">Java</code> 21 <code class="inline-code" dir="ltr">LTS</code>)</td><td>عشان تقدر تعمل <code class="inline-code" dir="ltr">compile</code> وتشغّل برامج <code class="inline-code" dir="ltr">Java</code></td><td><a href="../chapters/02-your-first-steps-with-programming.html">فصل 02 — أول خطواتك في البرمجة</a></td></tr><tr><td><strong><code class="inline-code" dir="ltr">IntelliJ IDEA</code> Community Edition</strong> (أو <code class="inline-code" dir="ltr">VS Code</code>)</td><td>editor/<code class="inline-code" dir="ltr">IDE</code> (Integrated <code class="inline-code" dir="ltr">Development</code> <code class="inline-code" dir="ltr">Environment</code>) بيساعدك تكتب وتشغّل وتعمل debug للكود</td><td><a href="../chapters/02-your-first-steps-with-programming.html">فصل 02 — أول خطواتك في البرمجة</a></td></tr><tr><td><strong><code class="inline-code" dir="ltr">Maven</code></strong></td><td><code class="inline-code" dir="ltr">build</code> tool بيعمل <code class="inline-code" dir="ltr">compile</code> للمشاريع وينزّل <code class="inline-code" dir="ltr">libraries</code></td><td><a href="../chapters/16-build-tools-and-dependency-management.html">فصل 16 — undefined Tools وإدارة undefined</a></td></tr><tr><td><strong><code class="inline-code" dir="ltr">Git</code></strong></td><td>بيتابع التغييرات في الكود وبيخلّيك تشاركه</td><td><a href="../chapters/10-git-and-github-fundamentals.html">فصل 10 — أساسيات undefined وundefined</a></td></tr><tr><td><strong><code class="inline-code" dir="ltr">PostgreSQL</code></strong></td><td>قاعدة بيانات relational تطبيقاتك هتخزن فيها البيانات</td><td><a href="../chapters/13-sql-and-relational-databases.html">فصل 13 — undefined وقواعد البيانات العلائقية</a></td></tr><tr><td><strong><code class="inline-code" dir="ltr">Docker</code></strong> (اختياري في الأول)</td><td>بيشغّل برامج جوه <code class="inline-code" dir="ltr">containers</code> معزولة؛ مفيد لقواعد البيانات والـ deployment</td><td><a href="../chapters/26-docker-and-containerization.html">فصل 26 — undefined والـ Containerization</a></td></tr><tr><td><strong>أداة اختبار <code class="inline-code" dir="ltr">API</code></strong> (<code class="inline-code" dir="ltr">Postman</code> أو <code class="inline-code" dir="ltr">VS Code</code> <code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">Client</code>)</td><td>بتخلّيك تبعت <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">requests</code> لـ <code class="inline-code" dir="ltr">APIs</code> بتاعتك وتشوف الـ <code class="inline-code" dir="ltr">responses</code></td><td><a href="../chapters/12-http-and-rest-api-fundamentals.html">فصل 12 — أساسيات undefined وundefined</a></td></tr></tbody></table></div>
+<p>مش لازم تثبّت كل حاجة من أول يوم. الدليل هيقولك إمتى كل أداة تبقى مهمة فعلاً. إنك تثبّت <code class="inline-code" dir="ltr">JDK</code> وeditor كفاية إنك تبدأ.</p>
+<h2 id="قبل-ما-تثبت">قبل ما تثبّت</h2>
+<ul><li><strong>استخدم المصادر الرسمية بس.</strong> الدليل فيه لينكات للمواقع الرسمية. ما تنزّلش أدوات برمجة من مواقع عشوائية.</li><li><strong>اتأكد من الإصدارات من المواقع الرسمية.</strong> إصدارات البرامج بتتغير. الكورس ده اتكتب في ديسمبر 2026 وبيرشح <strong><code class="inline-code" dir="ltr">Java</code> 25 (<code class="inline-code" dir="ltr">LTS</code>)</strong> (ومعه <strong><code class="inline-code" dir="ltr">Java</code> 21 (<code class="inline-code" dir="ltr">LTS</code>)</strong> كبديل مستخدم على نطاق واسع). لما تثبّت، اتأكد من الإصدار stable الحالي على الموقع الرسمي.</li><li><strong>خلّي معاك نوتس.</strong> لو حاجة بوظت، اكتب الرسالة اللي ظهرت لك بالظبط. الرسائل الدقيقة بتسهّل حل المشكلة جدًا.</li></ul>
+<h2 id="الدليل-الأساسي">الدليل الأساسي</h2>
+<ul><li><strong><a href="development-environment.html">دليل إعداد بيئة التطوير</a></strong> — تثبيت خطوة خطوة، أوامر التحقق، وحل المشاكل الشائعة.</li></ul>
+<h2 id="بعد-الإعداد">بعد الإعداد</h2>
+<p>لما تثبّت الأدوات وتتأكد إنها شغالة:</p>
+<ol><li>ارجع لـ <strong><a href="../index.html">صفحة الكورس الرئيسية</a></strong>.</li><li>علّم على عناصر الإعداد في <strong><a href="../progress-tracker.html">متتبع التقدم</a></strong>.</li><li>كمّل مع <strong><a href="../chapters/01-how-computers-and-programs-work.html">فصل 01 — الكمبيوتر والبرامج بيشتغلوا إزاي</a></strong> (أو فصل 02 لو كنت قريت فصل 01 بالفعل).</li></ol>
+<hr>
+<h2 id="التنقل">التنقل</h2>
+<ul><li><a href="../index.html">صفحة الكورس الرئيسية</a></li><li><a href="development-environment.html">التالي: دليل إعداد بيئة التطوير</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="../localization-notes.html"><span class="pager-label">السابق</span><span class="pager-title">ملاحظات التعريب</span></a>
+            <a class="pager-link next" href="development-environment.html"><span class="pager-label">التالي</span><span class="pager-title">إعداد بيئة التطوير</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#هتثبت-إيه">هتثبّت إيه</a>
+<a class="toc-link toc-l2" href="#قبل-ما-تثبت">قبل ما تثبّت</a>
+<a class="toc-link toc-l2" href="#الدليل-الأساسي">الدليل الأساسي</a>
+<a class="toc-link toc-l2" href="#بعد-الإعداد">بعد الإعداد</a>
+<a class="toc-link toc-l2" href="#التنقل">التنقل</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

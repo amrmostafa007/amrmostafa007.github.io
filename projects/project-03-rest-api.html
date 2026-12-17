@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مشروع 3 — Spring Boot REST API — Java Backend From Zero</title>
+  <meta name="description" content="مشروع 3 — Spring Boot REST API - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="../setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../chapters/00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="../chapters/01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="../chapters/02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="../chapters/03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="../chapters/04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="../chapters/05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="../chapters/06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="../chapters/07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="../chapters/08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="../chapters/09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="../chapters/10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="../chapters/11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="../chapters/12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="../chapters/13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="../chapters/14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="../chapters/15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="../chapters/16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="../chapters/17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="../chapters/18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="../chapters/19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="../chapters/20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="../chapters/21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="../chapters/22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="../chapters/23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="../chapters/24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="../chapters/25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="../chapters/26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="../chapters/27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="../chapters/28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="../chapters/29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="../chapters/30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="../chapters/31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="../chapters/32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="../chapters/33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item active" href="project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="../exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">مشروع 3 — Spring Boot REST API</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="projects/project-03-rest-api.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>المشاريع</span>
+          </div>
+          <h1 id="مشروع-3-spring-boot-rest-api">مشروع 3 — <code class="inline-code" dir="ltr">Spring Boot</code> <code class="inline-code" dir="ltr">REST API</code></h1>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>إمتى</strong></td><td>البناء الأساسي بعد <a href="../chapters/21-testing-and-test-driven-thinking.html">فصل 21 — Testing والتفكير بأسلوب undefined</a>؛ وتقوية الـ security بعد <a href="../chapters/23-authentication-and-authorization.html">فصل 23 — undefined وundefined</a></td></tr><tr><td><strong>المجهود المتوقع</strong></td><td>16–24 ساعة (تقدير)</td></tr><tr><td><strong>النوع</strong></td><td><code class="inline-code" dir="ltr">Spring Boot</code> <code class="inline-code" dir="ltr">REST API</code> + <code class="inline-code" dir="ltr">PostgreSQL</code> + <code class="inline-code" dir="ltr">tests</code></td></tr></tbody></table></div>
+<h2 id="الهدف">الهدف</h2>
+<p>تبني <code class="inline-code" dir="ltr">REST API</code> متبنية بشكل صح باستخدام <code class="inline-code" dir="ltr">Spring Boot</code>. المشروع ده بيثبت إنك تقدر تصمم <code class="inline-code" dir="ltr">endpoints</code>، وتعمل validation للإدخال، وتفصل المسؤوليات في <code class="inline-code" dir="ltr">layers</code>، وتخزن البيانات بـ <code class="inline-code" dir="ltr">JPA</code>، وتتعامل مع الأخطاء بشكل متناسق، وتكتب automated <code class="inline-code" dir="ltr">tests</code>.</p>
+<h2 id="المجال-المقترح">المجال المقترح</h2>
+<p>اختار مجال واحد تقدر تشرحه في جملة:</p>
+<ul><li><strong>Book Catalog <code class="inline-code" dir="ltr">API</code></strong> — إدارة كتب وتصنيفات.</li><li><strong>Product Inventory <code class="inline-code" dir="ltr">API</code></strong> — إدارة منتجات ومستويات مخزون.</li></ul>
+<p>الأمثلة تحت مستخدمة <strong>Book Catalog <code class="inline-code" dir="ltr">API</code></strong>.</p>
+<h2 id="user-stories">User stories</h2>
+<ul><li>كعميل <code class="inline-code" dir="ltr">API</code>، عايز أنشئ كتاب عشان يتخزن.</li><li>كعميل <code class="inline-code" dir="ltr">API</code>، عايز أعرض الكتب عشان أتصفح الكتالوج.</li><li>كعميل <code class="inline-code" dir="ltr">API</code>، عايز أجيب كتاب واحد بالـ <code class="inline-code" dir="ltr">ID</code> عشان أشوف تفاصيله.</li><li>كعميل <code class="inline-code" dir="ltr">API</code>، عايز أعدّل كتاب عشان أصلّح معلومة.</li><li>كعميل <code class="inline-code" dir="ltr">API</code>، عايز أمسح كتاب عشان أشيل سجلات قديمة.</li><li>كعميل <code class="inline-code" dir="ltr">API</code>، عايز رسائل validation وأخطاء واضحة عشان أصلّح الطلبات الغلط.</li></ul>
+<h2 id="المتطلبات-الوظيفية-functional-requirements">المتطلبات الوظيفية (Functional requirements)</h2>
+<ol><li>تطبيق <code class="inline-code" dir="ltr">Spring Boot</code> يوفّر <code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">endpoints</code> لعمليات <code class="inline-code" dir="ltr">CRUD</code> على <code class="inline-code" dir="ltr">Book</code>.</li><li>الطلبات والردود تستخدم <code class="inline-code" dir="ltr">JSON</code>.</li><li>الإدخال يتعمله validation (مثلاً title مطلوب، قواعد <code class="inline-code" dir="ltr">ISBN</code> <code class="inline-code" dir="ltr">format/length</code>، عدد الصفحات موجب).</li><li>الـ <code class="inline-code" dir="ltr">API</code> تستخدم هيكل layered: <code class="inline-code" dir="ltr">controller</code> ← <code class="inline-code" dir="ltr">service</code> ← <code class="inline-code" dir="ltr">repository</code>.</li><li>البيانات تتخزن في <code class="inline-code" dir="ltr">PostgreSQL</code> باستخدام <code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">Data</code> <code class="inline-code" dir="ltr">JPA</code>.</li><li>الأخطاء تتم معالجة مركزيًا وترجع <code class="inline-code" dir="ltr">error</code> <code class="inline-code" dir="ltr">response</code> متناسق.</li><li>المشروع فيه unit <code class="inline-code" dir="ltr">tests</code> و<code class="inline-code" dir="ltr">integration/slice</code> <code class="inline-code" dir="ltr">tests</code>.</li><li>أساسيات <code class="inline-code" dir="ltr">authentication/security</code> تتضاف لما توصل لفصل 23 (أو الـ <code class="inline-code" dir="ltr">endpoints</code> تتوثّق بوضوح إنها unsecured خلال الـ milestones الأولى).</li></ol>
+<h2 id="المتطلبات-غير-الوظيفية-non-functional-requirements">المتطلبات غير الوظيفية (<code class="inline-code" dir="ltr">Non-functional</code> requirements)</h2>
+<ul><li>مفيش business logic جوه <code class="inline-code" dir="ltr">controllers</code>.</li><li>ما تعرضش <code class="inline-code" dir="ltr">entity</code> <code class="inline-code" dir="ltr">classes</code> مباشرة كـ <code class="inline-code" dir="ltr">request/response</code> <code class="inline-code" dir="ltr">models</code> للـ <code class="inline-code" dir="ltr">API</code> (استخدم <code class="inline-code" dir="ltr">DTOs</code>).</li><li>ما يتعملش <code class="inline-code" dir="ltr">commit</code> لأي secrets في source control.</li><li><code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">status</code> codes ليها معنى.</li><li><code class="inline-code" dir="ltr">build</code> قابل للتكرار بـ <code class="inline-code" dir="ltr">Maven</code> (<code class="inline-code" dir="ltr">mvn test</code>، <code class="inline-code" dir="ltr">mvn spring-boot:run</code>).</li></ul>
+<h2 id="جدول-endpoints-مقترح">جدول <code class="inline-code" dir="ltr">endpoints</code> مقترح</h2>
+<div class="table-wrap"><table><thead><tr><th><code class="inline-code" dir="ltr">Method</code></th><th><code class="inline-code" dir="ltr">Path</code></th><th>الغرض</th><th><code class="inline-code" dir="ltr">Request</code> <code class="inline-code" dir="ltr">body</code></th><th>نجاح الاستجابة</th></tr></thead><tbody><tr><td><code class="inline-code" dir="ltr">POST</code></td><td><code class="inline-code" dir="ltr">/api/books</code></td><td>إنشاء كتاب</td><td><code class="inline-code" dir="ltr">BookCreateRequest</code> <code class="inline-code" dir="ltr">JSON</code></td><td><code class="inline-code" dir="ltr">201 Created</code> + <code class="inline-code" dir="ltr">BookResponse</code></td></tr><tr><td><code class="inline-code" dir="ltr">GET</code></td><td><code class="inline-code" dir="ltr">/api/books</code></td><td>عرض الكتب</td><td>none</td><td><code class="inline-code" dir="ltr">200 OK</code> + <code class="inline-code" dir="ltr">JSON</code> <code class="inline-code" dir="ltr">array</code></td></tr><tr><td><code class="inline-code" dir="ltr">GET</code></td><td><code class="inline-code" dir="ltr">/api/books/{id}</code></td><td>جلب كتاب واحد</td><td>none</td><td><code class="inline-code" dir="ltr">200 OK</code> + <code class="inline-code" dir="ltr">BookResponse</code></td></tr><tr><td><code class="inline-code" dir="ltr">PUT</code></td><td><code class="inline-code" dir="ltr">/api/books/{id}</code></td><td>تعديل كتاب</td><td><code class="inline-code" dir="ltr">BookUpdateRequest</code> <code class="inline-code" dir="ltr">JSON</code></td><td><code class="inline-code" dir="ltr">200 OK</code> + <code class="inline-code" dir="ltr">BookResponse</code></td></tr><tr><td><code class="inline-code" dir="ltr">DELETE</code></td><td><code class="inline-code" dir="ltr">/api/books/{id}</code></td><td>حذف كتاب</td><td>none</td><td><code class="inline-code" dir="ltr">204 No Content</code></td></tr></tbody></table></div>
+<p>اختياري: <code class="inline-code" dir="ltr">GET /api/books?category=java</code> للفلترة.</p>
+<h2 id="الـ-layered-architecture">الـ Layered architecture</h2>
+<figure class="diagram-block"><div class="diagram-label">مخطط <span dir="ltr">Mermaid</span></div><pre class="code-block mermaid-source" dir="ltr"><code>flowchart LR
+    Client[API Client\nPostman / curl / browser] --&gt;|HTTP JSON| Controller[Controller\nHTTP in/out]
+    Controller --&gt;|DTO| Service[Service\nbusiness rules]
+    Service --&gt;|domain/entity| Repository[Repository\nSpring Data JPA]
+    Repository --&gt;|SQL via JPA/Hibernate| DB[(PostgreSQL)]
+    DB --&gt; Repository
+    Repository --&gt; Service
+    Service --&gt; Controller
+    Controller --&gt;|HTTP JSON| Client</code></pre></figure>
+<p><strong>إزاي تقرأ الرسمة دي:</strong> الـ <code class="inline-code" dir="ltr">controller</code> بيتعامل مع <code class="inline-code" dir="ltr">HTTP</code>، والـ <code class="inline-code" dir="ltr">service</code> بيقرر إيه اللي يحصل، والـ <code class="inline-code" dir="ltr">repository</code> بيتكلم مع الـ <code class="inline-code" dir="ltr">database</code>. كل <code class="inline-code" dir="ltr">layer</code> ليها شغلانة أساسية واحدة.</p>
+<h2 id="قواعد-تصميم-dto">قواعد تصميم <code class="inline-code" dir="ltr">DTO</code></h2>
+<ul><li><strong><code class="inline-code" dir="ltr">DTO</code></strong> (<code class="inline-code" dir="ltr">Data</code> Transfer <code class="inline-code" dir="ltr">Object</code>) = <code class="inline-code" dir="ltr">object</code> بسيط بيتستخدم لنقل البيانات عبر حدود الـ <code class="inline-code" dir="ltr">API</code>.</li><li>استخدم <code class="inline-code" dir="ltr">request</code> و<code class="inline-code" dir="ltr">response</code> <code class="inline-code" dir="ltr">DTOs</code> منفصلين (مثلاً <code class="inline-code" dir="ltr">BookCreateRequest</code>، <code class="inline-code" dir="ltr">BookUpdateRequest</code>، <code class="inline-code" dir="ltr">BookResponse</code>).</li><li>ما تعرضش <code class="inline-code" dir="ltr">fields</code> داخلية في <code class="inline-code" dir="ltr">entity</code> مش عايز العميل يتحكم فيها (مثلاً <code class="inline-code" dir="ltr">id</code> و<code class="inline-code" dir="ltr">createdAt</code> ممكن تبقى <code class="inline-code" dir="ltr">response-only</code>).</li><li>خلّي validation <code class="inline-code" dir="ltr">annotations</code> على <code class="inline-code" dir="ltr">request</code> <code class="inline-code" dir="ltr">DTOs</code>.</li><li>اعمل <code class="inline-code" dir="ltr">mapping</code> بين <code class="inline-code" dir="ltr">DTOs</code> و<code class="inline-code" dir="ltr">entities</code> في الـ <code class="inline-code" dir="ltr">service</code> (أو في mapper <code class="inline-code" dir="ltr">class</code> صغير).</li></ul>
+<h2 id="قواعد-validation-مثال">قواعد Validation (مثال)</h2>
+<div class="table-wrap"><table><thead><tr><th>الحقل</th><th>القاعدة</th><th>ليه</th></tr></thead><tbody><tr><td><code class="inline-code" dir="ltr">title</code></td><td>مطلوب، مش blank، أقصى 200 chars</td><td>الكتاب لازم يبقى له اسم</td></tr><tr><td><code class="inline-code" dir="ltr">author</code></td><td>مطلوب، مش blank، أقصى 120 chars</td><td>الكتاب لازم يبقى له مؤلف</td></tr><tr><td><code class="inline-code" dir="ltr">isbn</code></td><td>مطلوب، <code class="inline-code" dir="ltr">format/length</code> صحيح حسب تعريفك</td><td>بيعرّف الكتاب</td></tr><tr><td><code class="inline-code" dir="ltr">publishedYear</code></td><td>اختياري، نطاق منطقي</td><td>يمنع قيم مالهاش معنى</td></tr><tr><td><code class="inline-code" dir="ltr">pageCount</code></td><td>مطلوب، أكبر من 0</td><td>الكتاب ما ينفعش يبقى صفحاته صفر</td></tr></tbody></table></div>
+<p>استخدم <code class="inline-code" dir="ltr">Bean</code> Validation <code class="inline-code" dir="ltr">annotations</code> (زي <code class="inline-code" dir="ltr">@NotBlank</code> و<code class="inline-code" dir="ltr">@Size</code> و<code class="inline-code" dir="ltr">@Min</code>) وخلّي <code class="inline-code" dir="ltr">Spring</code> يعمل validate بـ <code class="inline-code" dir="ltr">@Valid</code>.</p>
+<h2 id="عقد-الخطأ-error-contract">عقد الخطأ (<code class="inline-code" dir="ltr">Error</code> contract)</h2>
+<p>رجّع شكل <code class="inline-code" dir="ltr">JSON</code> ثابت للأخطاء. مثال:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">json</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-json">{
+  &quot;timestamp&quot;: &quot;2026-12-16T10:30:00Z&quot;,
+  &quot;status&quot;: 400,
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;message&quot;: &quot;Validation failed&quot;,
+  &quot;path&quot;: &quot;/api/books&quot;,
+  &quot;fieldErrors&quot;: [
+    {
+      &quot;field&quot;: &quot;title&quot;,
+      &quot;message&quot;: &quot;must not be blank&quot;
+    }
+  ]
+}</code></pre></div>
+<p>استخدم <code class="inline-code" dir="ltr">@RestControllerAdvice</code> مركزي لـ:</p>
+<ul><li>validation <code class="inline-code" dir="ltr">errors</code> ← <code class="inline-code" dir="ltr">400 Bad Request</code></li><li>resource not found ← <code class="inline-code" dir="ltr">404 Not Found</code></li><li>unexpected <code class="inline-code" dir="ltr">errors</code> ← <code class="inline-code" dir="ltr">500 Internal Server Error</code> (سجّل التفاصيل؛ ما تكشفش internals للعميل)</li></ul>
+<h2 id="استراتيجية-testing">استراتيجية Testing</h2>
+<div class="table-wrap"><table><thead><tr><th>نوع الـ <code class="inline-code" dir="ltr">test</code></th><th>بيختبر إيه</th><th>أداة/annotation</th></tr></thead><tbody><tr><td>Unit <code class="inline-code" dir="ltr">tests</code></td><td>منطق الـ <code class="inline-code" dir="ltr">service</code> مع mocked <code class="inline-code" dir="ltr">dependencies</code></td><td><code class="inline-code" dir="ltr">JUnit</code> 5 + <code class="inline-code" dir="ltr">Mockito</code></td></tr><tr><td>Web slice <code class="inline-code" dir="ltr">tests</code></td><td><code class="inline-code" dir="ltr">mappings</code> بتاعة <code class="inline-code" dir="ltr">controller</code> وvalidation و<code class="inline-code" dir="ltr">JSON</code> و<code class="inline-code" dir="ltr">status</code> codes</td><td><code class="inline-code" dir="ltr">@WebMvcTest</code></td></tr><tr><td><code class="inline-code" dir="ltr">JPA</code> slice <code class="inline-code" dir="ltr">tests</code></td><td><code class="inline-code" dir="ltr">queries</code> بتاعة <code class="inline-code" dir="ltr">repository</code> و<code class="inline-code" dir="ltr">mapping</code> بتاع <code class="inline-code" dir="ltr">entity</code></td><td><code class="inline-code" dir="ltr">@DataJpaTest</code></td></tr><tr><td>Integration <code class="inline-code" dir="ltr">test</code> (اختياري)</td><td>التطبيق كامل مع <code class="inline-code" dir="ltr">database</code> حقيقية</td><td><code class="inline-code" dir="ltr">@SpringBootTest</code> + Testcontainers أو <code class="inline-code" dir="ltr">test</code> <code class="inline-code" dir="ltr">DB</code></td></tr></tbody></table></div>
+<p>استهدف <code class="inline-code" dir="ltr">tests</code> ليها معنى، مش مجرد رقم coverage. شوف <a href="../chapters/21-testing-and-test-driven-thinking.html">فصل 21 — Testing والتفكير بأسلوب undefined</a>.</p>
+<h2 id="milestones-التنفيذ">Milestones التنفيذ</h2>
+<ul><li>[ ] <strong>M1 — تجهيز المشروع.</strong> اعمل مشروع <code class="inline-code" dir="ltr">Spring Boot</code> بـ <code class="inline-code" dir="ltr">Maven</code>. ضيف <code class="inline-code" dir="ltr">dependencies</code> بتاعة web وvalidation و<code class="inline-code" dir="ltr">JPA</code> و<code class="inline-code" dir="ltr">PostgreSQL</code> driver و<code class="inline-code" dir="ltr">test</code>. خلي التطبيق يقوم.</li><li>[ ] <strong>M2 — الـ domain والـ persistence.</strong> اعمل <code class="inline-code" dir="ltr">Book</code> <code class="inline-code" dir="ltr">entity</code> و<code class="inline-code" dir="ltr">repository</code> وإعدادات <code class="inline-code" dir="ltr">database</code>. اتأكد إن الجدول اتعمل/الـ <code class="inline-code" dir="ltr">migration</code> شغالة.</li><li>[ ] <strong>M3 — <code class="inline-code" dir="ltr">endpoints</code> بتاعة <code class="inline-code" dir="ltr">CRUD</code>.</strong> نفّذ <code class="inline-code" dir="ltr">controller</code> و<code class="inline-code" dir="ltr">service</code> و<code class="inline-code" dir="ltr">DTOs</code> و<code class="inline-code" dir="ltr">mappings</code> لـ <code class="inline-code" dir="ltr">create/list/get/update/delete.</code></li><li>[ ] <strong>M4 — Validation ومعالجة الأخطاء.</strong> ضيف <code class="inline-code" dir="ltr">Bean</code> Validation و<code class="inline-code" dir="ltr">@RestControllerAdvice</code> لردود الخطأ.</li><li>[ ] <strong>M5 — <code class="inline-code" dir="ltr">Tests</code>.</strong> ضيف unit <code class="inline-code" dir="ltr">tests</code> لمنطق الـ <code class="inline-code" dir="ltr">service</code> وslice <code class="inline-code" dir="ltr">tests</code> للـ <code class="inline-code" dir="ltr">controller/repository.</code></li><li>[ ] <strong>M6 — أساسيات Security.</strong> ضيف basic authentication/<code class="inline-code" dir="ltr">JWT</code>-ready structure حسب فصل 23. احمي <code class="inline-code" dir="ltr">endpoints</code> اللي بتغيّر بيانات؛ وسيب <code class="inline-code" dir="ltr">health/read</code> حسب تصميمك.</li><li>[ ] <strong>M7 — Documentation وتنضيف.</strong> ضيف <code class="inline-code" dir="ltr">README</code> للمشروع فيه خطوات التشغيل/الاختبار وأمثلة <code class="inline-code" dir="ltr">requests</code>. شيل الكود الميت.</li></ul>
+<h2 id="إزاي-تشغله">إزاي تشغّله</h2>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">mvn clean test
+mvn spring-boot:run</code></pre></div>
+<p>الـ <code class="inline-code" dir="ltr">API</code> المفروض تشتغل على <code class="inline-code" dir="ltr">http://localhost:8080</code> (أو الـ <code class="inline-code" dir="ltr">port</code> اللي تضبطه).</p>
+<h2 id="أمثلة-requests-curl">أمثلة <code class="inline-code" dir="ltr">requests</code> (<code class="inline-code" dir="ltr">curl</code>)</h2>
+<p>إنشاء كتاب:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">curl -X POST http://localhost:8080/api/books \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;title&quot;:&quot;Clean Code&quot;,&quot;author&quot;:&quot;Robert C. Martin&quot;,&quot;isbn&quot;:&quot;9780132350884&quot;,&quot;publishedYear&quot;:2008,&quot;pageCount&quot;:464}'</code></pre></div>
+<p>رد متوقع (<code class="inline-code" dir="ltr">201 Created</code>)، مثال:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">json</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-json">{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;Clean Code&quot;,
+  &quot;author&quot;: &quot;Robert C. Martin&quot;,
+  &quot;isbn&quot;: &quot;9780132350884&quot;,
+  &quot;publishedYear&quot;: 2008,
+  &quot;pageCount&quot;: 464
+}</code></pre></div>
+<p>عرض الكتب:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">curl http://localhost:8080/api/books</code></pre></div>
+<p>رد متوقع (<code class="inline-code" dir="ltr">200 OK</code>):</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">json</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-json">[
+  {
+    &quot;id&quot;: 1,
+    &quot;title&quot;: &quot;Clean Code&quot;,
+    &quot;author&quot;: &quot;Robert C. Martin&quot;,
+    &quot;isbn&quot;: &quot;9780132350884&quot;,
+    &quot;publishedYear&quot;: 2008,
+    &quot;pageCount&quot;: 464
+  }
+]</code></pre></div>
+<p>مثال خطأ validation:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">curl -X POST http://localhost:8080/api/books \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;title&quot;:&quot;&quot;,&quot;author&quot;:&quot;&quot;,&quot;isbn&quot;:&quot;&quot;,&quot;pageCount&quot;:0}'</code></pre></div>
+<p>رد متوقع (<code class="inline-code" dir="ltr">400 Bad Request</code>) فيه <code class="inline-code" dir="ltr">field</code> <code class="inline-code" dir="ltr">errors</code> حسب <code class="inline-code" dir="ltr">error</code> contract بتاعك.</p>
+<h2 id="checklist-الـ-security">Checklist الـ Security</h2>
+<ul><li>[ ] الباسوردات (لو فيه users) معمولة لها hash بـ <code class="inline-code" dir="ltr">BCrypt</code>، ومش متخزنة plain text.</li><li>[ ] الـ secrets بتتقرأ من <code class="inline-code" dir="ltr">environment variables</code>/config، مش مكتوبة hardcoded.</li><li>[ ] الـ <code class="inline-code" dir="ltr">endpoints</code> اللي بتغيّر بيانات محتاجة authentication (بعد M6).</li><li>[ ] الإدخال بيتعمله validation قبل الاستخدام.</li><li>[ ] الـ <code class="inline-code" dir="ltr">SQL</code> بيتم عن طريق <code class="inline-code" dir="ltr">JPA</code>/parameterised <code class="inline-code" dir="ltr">queries</code> (من غير <code class="inline-code" dir="ltr">string-concatenated</code> <code class="inline-code" dir="ltr">SQL</code>).</li><li>[ ] ردود الأخطاء ما بتكشفش stack traces أو secrets.</li><li>[ ] <code class="inline-code" dir="ltr">CORS</code> مضبوط بقصد (مش <code class="inline-code" dir="ltr">*</code> في كل حتة في <code class="inline-code" dir="ltr">production</code>).</li></ul>
+<h2 id="أفكار-extension">أفكار extension</h2>
+<ul><li>ضيف توثيق <code class="inline-code" dir="ltr">OpenAPI</code>/<code class="inline-code" dir="ltr">Swagger</code> باستخدام <code class="inline-code" dir="ltr">springdoc-openapi</code>.</li><li>ضيف pagination وsorting للـ list <code class="inline-code" dir="ltr">endpoint</code>.</li><li>ضيف <code class="inline-code" dir="ltr">JWT</code> authentication و<code class="inline-code" dir="ltr">role-based</code> access.</li><li>ضيف <code class="inline-code" dir="ltr">Docker</code> Compose للتطبيق + <code class="inline-code" dir="ltr">PostgreSQL</code>.</li><li>ضيف <code class="inline-code" dir="ltr">GitHub Actions</code> workflow يشغّل <code class="inline-code" dir="ltr">tests</code>.</li></ul>
+<h2 id="الفصول-المرتبطة">الفصول المرتبطة</h2>
+<ul><li><a href="../chapters/16-build-tools-and-dependency-management.html">فصل 16 — undefined Tools وإدارة undefined</a></li><li><a href="../chapters/17-spring-framework-fundamentals.html">فصل 17 — أساسيات undefined undefined</a></li><li><a href="../chapters/18-spring-boot-and-rest-apis.html">فصل 18 — undefined وundefined undefined</a></li><li><a href="../chapters/19-validation-error-handling-and-api-design.html">فصل 19 — Validation وundefined Handling وتصميم undefined</a></li><li><a href="../chapters/20-spring-data-jpa-and-hibernate.html">فصل 20 — undefined undefined undefined وundefined</a></li><li><a href="../chapters/21-testing-and-test-driven-thinking.html">فصل 21 — Testing والتفكير بأسلوب undefined</a></li><li><a href="../chapters/22-application-architecture-and-clean-code.html">فصل 22 — Architecture للتطبيق وClean Code</a></li><li><a href="../chapters/23-authentication-and-authorization.html">فصل 23 — undefined وundefined</a></li></ul>
+<hr>
+<h2 id="التنقل">التنقل</h2>
+<ul><li><a href="index.html">نظرة على المشاريع</a></li><li><a href="project-02-database-application.html">المشروع السابق: مشروع 2 — undefined Application</a></li><li><a href="final-capstone-project.html">المشروع التالي: المشروع النهائي Capstone</a></li><li><a href="../index.html">صفحة الكورس الرئيسية</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="project-02-database-application.html"><span class="pager-label">السابق</span><span class="pager-title">مشروع 2 — Database Application</span></a>
+            <a class="pager-link next" href="final-capstone-project.html"><span class="pager-label">التالي</span><span class="pager-title">المشروع النهائي Capstone</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#الهدف">الهدف</a>
+<a class="toc-link toc-l2" href="#المجال-المقترح">المجال المقترح</a>
+<a class="toc-link toc-l2" href="#user-stories">User stories</a>
+<a class="toc-link toc-l2" href="#المتطلبات-الوظيفية-functional-requirements">المتطلبات الوظيفية (Functional requirements)</a>
+<a class="toc-link toc-l2" href="#المتطلبات-غير-الوظيفية-non-functional-requirements">المتطلبات غير الوظيفية (Non-functional requirements)</a>
+<a class="toc-link toc-l2" href="#جدول-endpoints-مقترح">جدول endpoints مقترح</a>
+<a class="toc-link toc-l2" href="#الـ-layered-architecture">الـ Layered architecture</a>
+<a class="toc-link toc-l2" href="#قواعد-تصميم-dto">قواعد تصميم DTO</a>
+<a class="toc-link toc-l2" href="#قواعد-validation-مثال">قواعد Validation (مثال)</a>
+<a class="toc-link toc-l2" href="#عقد-الخطأ-error-contract">عقد الخطأ (Error contract)</a>
+<a class="toc-link toc-l2" href="#استراتيجية-testing">استراتيجية Testing</a>
+<a class="toc-link toc-l2" href="#milestones-التنفيذ">Milestones التنفيذ</a>
+<a class="toc-link toc-l2" href="#إزاي-تشغله">إزاي تشغّله</a>
+<a class="toc-link toc-l2" href="#أمثلة-requests-curl">أمثلة requests (curl)</a>
+<a class="toc-link toc-l2" href="#checklist-الـ-security">Checklist الـ Security</a>
+<a class="toc-link toc-l2" href="#أفكار-extension">أفكار extension</a>
+<a class="toc-link toc-l2" href="#الفصول-المرتبطة">الفصول المرتبطة</a>
+<a class="toc-link toc-l2" href="#التنقل">التنقل</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

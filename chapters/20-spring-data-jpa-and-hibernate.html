@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20 — Spring Data JPA وHibernate — Java Backend From Zero</title>
+  <meta name="description" content="20 — Spring Data JPA وHibernate - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="../setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item active" href="20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="../projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="../projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="../projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="../projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="../exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">20 — Spring Data JPA وHibernate</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="chapters/20-spring-data-jpa-and-hibernate.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>الفصول</span>
+          </div>
+          <h1 id="فصل-20-spring-data-jpa-وhibernate">فصل 20 — <code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">Data</code> <code class="inline-code" dir="ltr">JPA</code> و<code class="inline-code" dir="ltr">Hibernate</code></h1>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>مستوى الصعوبة</strong></td><td>متوسط</td></tr><tr><td><strong>الوقت المتوقع</strong></td><td>7–9 ساعات (تقدير، مش وعد)</td></tr><tr><td><strong>المتطلبات قبل الفصل</strong></td><td><a href="14-database-design-and-normalization.html">فصل 14 — تصميم قواعد البيانات وNormalization</a>, <a href="15-jdbc-and-database-access.html">فصل 15 — undefined والوصول لقاعدة البيانات</a>, <a href="18-spring-boot-and-rest-apis.html">فصل 18 — undefined وبناء undefined undefined</a></td></tr><tr><td><strong>بعد الفصل ده هتقدر</strong></td><td>تعمل <code class="inline-code" dir="ltr">model</code> لـ <code class="inline-code" dir="ltr">JPA</code> <code class="inline-code" dir="ltr">entity</code> و<code class="inline-code" dir="ltr">repository</code>، وتحفظ وتستعلم بيانات باستخدام <code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">Data</code> <code class="inline-code" dir="ltr">JPA</code>، وتشرح مفاهيم <code class="inline-code" dir="ltr">ORM</code> الأساسية، وتوصل <code class="inline-code" dir="ltr">API</code> بقاعدة بيانات حقيقية بشكل آمن.</td></tr></tbody></table></div>
+<h2 id="ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</h2>
+<p>في فصل 15 كتبت كود <code class="inline-code" dir="ltr">JDBC</code> بإيدك. ده علّمك إيه اللي بيحصل فعلاً تحت. في تطبيقات <code class="inline-code" dir="ltr">Spring Boot</code> الحقيقية، الفرق غالبًا بتستخدم <strong><code class="inline-code" dir="ltr">ORM</code></strong> (<code class="inline-code" dir="ltr">Object</code>-Relational Mapper) عشان تقلل تكرار كود الـ <code class="inline-code" dir="ltr">SQL</code> <code class="inline-code" dir="ltr">mapping</code> وتشتغل مع domain <code class="inline-code" dir="ltr">objects</code>.</p>
+<p>بس <code class="inline-code" dir="ltr">ORM</code> مش سحر. لو مش فاهم هو بيعمل إيه، ممكن من غير ما تاخد بالك تحمل بيانات كتير زيادة، أو تطلق <code class="inline-code" dir="ltr">queries</code> بطيئة، أو تسرّب <code class="inline-code" dir="ltr">database</code> <code class="inline-code" dir="ltr">entities</code> في الـ <code class="inline-code" dir="ltr">API</code>. الفصل ده بيعلّمك المنطقة الوسط المفيدة: تستخدم <code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">Data</code> <code class="inline-code" dir="ltr">JPA</code> بإنتاجية، وفي نفس الوقت تفضل فاهم حقيقة الـ <code class="inline-code" dir="ltr">SQL</code> اللي تحت.</p>
+<p>هنا كمان <code class="inline-code" dir="ltr">API</code> اللي كانت في الذاكرة من فصل 18 هتبقى <code class="inline-code" dir="ltr">API</code> شغالة على <code class="inline-code" dir="ltr">database</code> حقيقية.</p>
+<h2 id="أهداف-التعلم">أهداف التعلم</h2>
+<p>بنهاية الفصل ده هتقدر:</p>
+<ol><li>تشرح يعني إيه <code class="inline-code" dir="ltr">ORM</code> والفرق بين <code class="inline-code" dir="ltr">JPA</code> و<code class="inline-code" dir="ltr">Hibernate</code>.</li><li>تعمل <code class="inline-code" dir="ltr">JPA</code> <code class="inline-code" dir="ltr">entity</code> ب<code class="inline-code" dir="ltr">mappings</code> أساسية.</li><li>تستخدم <code class="inline-code" dir="ltr">JpaRepository</code> عشان تحفظ وتستعلم عن البيانات.</li><li>تشرح <code class="inline-code" dir="ltr">entity</code> lifecycle وفكرة persistence <code class="inline-code" dir="ltr">context</code> بشكل أساسي.</li><li>تعمل <code class="inline-code" dir="ltr">mapping</code> لعلاقات بسيطة وتفهم lazy vs eager loading.</li><li>تستخدم <code class="inline-code" dir="ltr">@Transactional</code> على مستوى أساسي وتتعرف على مشكلة N+1 <code class="inline-code" dir="ltr">query</code>.</li><li>تشرح ليه <code class="inline-code" dir="ltr">schema</code> <code class="inline-code" dir="ltr">migrations</code> أفضل من automatic <code class="inline-code" dir="ltr">schema</code> generation.</li></ol>
+<h2 id="الدروس">الدروس</h2>
+<h3 id="درس-201-orm-وjpa-وentities">درس 20.1 — <code class="inline-code" dir="ltr">ORM</code> و<code class="inline-code" dir="ltr">JPA</code> و<code class="inline-code" dir="ltr">Entities</code></h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> قواعد البيانات العلائقية بتخزن <code class="inline-code" dir="ltr">rows</code> في <code class="inline-code" dir="ltr">tables</code>. كود <code class="inline-code" dir="ltr">Java</code> بيشتغل مع <code class="inline-code" dir="ltr">objects</code>. إنك تعمل <code class="inline-code" dir="ltr">mapping</code> بين العالمين دول بإيدك شغل مكرر. أدوات <code class="inline-code" dir="ltr">ORM</code> بتعمل جزء كبير من الـ <code class="inline-code" dir="ltr">mapping</code> ده أوتوماتيك.</p>
+<p><strong>إزاي ده بيشتغل خطوة خطوة.</strong></p>
+<ol><li>ضيف <code class="inline-code" dir="ltr">spring-boot-starter-data-jpa</code> و<code class="inline-code" dir="ltr">database</code> driver.</li><li>اضبط datasource properties.</li><li>اربط <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">class</code> ب<code class="inline-code" dir="ltr">table</code> باستخدام <code class="inline-code" dir="ltr">JPA</code> <code class="inline-code" dir="ltr">annotations</code>.</li><li>اعمل <code class="inline-code" dir="ltr">repository</code> <code class="inline-code" dir="ltr">interface</code> بيـ extend من <code class="inline-code" dir="ltr">JpaRepository</code>.</li><li>استخدم الـ <code class="inline-code" dir="ltr">repository</code> في <code class="inline-code" dir="ltr">service</code> أو runner.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">ORM</code> (<code class="inline-code" dir="ltr">Object</code>-Relational <code class="inline-code" dir="ltr">Mapping</code>)</strong> — تقنية/مكتبة بتماب <code class="inline-code" dir="ltr">tables/rows</code> في <code class="inline-code" dir="ltr">database</code> لـ <code class="inline-code" dir="ltr">objects/classes.</code></li><li><strong><code class="inline-code" dir="ltr">JPA</code> (Jakarta Persistence <code class="inline-code" dir="ltr">API</code>)</strong> — specification في <code class="inline-code" dir="ltr">Java</code> خاصة بـ <code class="inline-code" dir="ltr">ORM</code>.</li><li><strong><code class="inline-code" dir="ltr">Hibernate</code></strong> — implementation شهير لـ <code class="inline-code" dir="ltr">JPA</code>.</li><li><strong><code class="inline-code" dir="ltr">Entity</code></strong> — <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">class</code> معمول لها <code class="inline-code" dir="ltr">mapping</code> لجدول في <code class="inline-code" dir="ltr">database</code>.</li><li><strong>Persistence <code class="inline-code" dir="ltr">context</code></strong> — مجموعة الـ <code class="inline-code" dir="ltr">entities</code> اللي <code class="inline-code" dir="ltr">JPA</code> متابعها في وحدة شغل (unit of work).</li><li><strong><code class="inline-code" dir="ltr">Entity</code> lifecycle states</strong> — حالات شائعة منها <strong>transient</strong> (جديد ومش متتابع)، <strong>managed</strong> (متتابع)، <strong>detached</strong> (كان متتابع وبطل)، و<strong>removed</strong> (متحدد للحذف).</li><li><strong><code class="inline-code" dir="ltr">JPQL</code></strong> — لغة <code class="inline-code" dir="ltr">query</code> شبه <code class="inline-code" dir="ltr">SQL</code> بس مبنية على أسماء الـ <code class="inline-code" dir="ltr">entities</code> والحقول، مش أسماء الـ <code class="inline-code" dir="ltr">tables</code>.</li></ul>
+<p><strong>مثال — إضافات <code class="inline-code" dir="ltr">dependencies</code> في <code class="inline-code" dir="ltr">pom.xml</code></strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">xml</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-xml">&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;
+&lt;/dependency&gt;
+&lt;dependency&gt;
+  &lt;groupId&gt;com.h2database&lt;/groupId&gt;
+  &lt;artifactId&gt;h2&lt;/artifactId&gt;
+  &lt;scope&gt;runtime&lt;/scope&gt;
+&lt;/dependency&gt;
+&lt;!-- For PostgreSQL in real/dev environments:
+&lt;dependency&gt;
+  &lt;groupId&gt;org.postgresql&lt;/groupId&gt;
+  &lt;artifactId&gt;postgresql&lt;/artifactId&gt;
+  &lt;scope&gt;runtime&lt;/scope&gt;
+&lt;/dependency&gt;
+--&gt;</code></pre></div>
+<p><strong>مثال — <code class="inline-code" dir="ltr">src/main/resources/application.properties</code> (<code class="inline-code" dir="ltr">H2</code> للعرض المحلي)</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">properties</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-properties">spring.datasource.url=jdbc:h2:mem:products;DB_CLOSE_DELAY=-1
+spring.datasource.username=sa
+spring.datasource.password=
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true</code></pre></div>
+<p><strong>مثال <code class="inline-code" dir="ltr">PostgreSQL</code> (للاستخدام الحقيقي):</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">properties</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-properties">spring.datasource.url=jdbc:postgresql://localhost:5432/productdb
+spring.datasource.username=product_user
+spring.datasource.password=change-me
+spring.jpa.hibernate.ddl-auto=validate</code></pre></div>
+<p><strong>مثال — <code class="inline-code" dir="ltr">ProductEntity.java</code></strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">package com.example.productapi;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = &quot;products&quot;)
+public class ProductEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 100)
+    private String name;
+
+    @Column(nullable = false)
+    private double price;
+
+    protected ProductEntity() {
+        // Required by JPA
+    }
+
+    public ProductEntity(String name, double price) {
+        this.name = name;
+        this.price = price;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public void update(String name, double price) {
+        this.name = name;
+        this.price = price;
+    }
+}</code></pre></div>
+<p><strong>مثال — <code class="inline-code" dir="ltr">ProductJpaRepository.java</code></strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">package com.example.productapi;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface ProductJpaRepository extends JpaRepository&lt;ProductEntity, Long&gt; {
+    List&lt;ProductEntity&gt; findByNameContainingIgnoreCase(String name);
+}</code></pre></div>
+<p><strong>مثال — <code class="inline-code" dir="ltr">ProductDemoRunner.java</code></strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">package com.example.productapi;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class ProductDemoRunner {
+
+    @Bean
+    CommandLineRunner demo(ProductJpaRepository repository) {
+        return args -&gt; {
+            repository.save(new ProductEntity(&quot;Notebook&quot;, 4.99));
+            repository.save(new ProductEntity(&quot;Pen&quot;, 1.50));
+
+            System.out.println(&quot;Products:&quot;);
+            repository.findAll().forEach(product -&gt;
+                    System.out.println(product.getId() + &quot; | &quot; + product.getName() + &quot; | &quot; + product.getPrice()));
+
+            System.out.println(&quot;Search 'note':&quot;);
+            repository.findByNameContainingIgnoreCase(&quot;note&quot;).forEach(product -&gt;
+                    System.out.println(product.getName()));
+        };
+    }
+}</code></pre></div>
+<p><strong>إزاي تشغّله.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">mvn spring-boot:run</code></pre></div>
+<p><strong>النتيجة المتوقعة (مثال).</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Products:
+1 | Notebook | 4.99
+2 | Pen | 1.5
+Search 'note':
+Notebook</code></pre></div>
+<p>(ممكن كمان تشوف <code class="inline-code" dir="ltr">SQL</code> <code class="inline-code" dir="ltr">logs</code> لأن <code class="inline-code" dir="ltr">spring.jpa.show-sql=true</code>.)</p>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">@Entity</code> بتعلّم الـ <code class="inline-code" dir="ltr">class</code> كـ <code class="inline-code" dir="ltr">JPA</code> <code class="inline-code" dir="ltr">entity</code>.</li><li><code class="inline-code" dir="ltr">@Table(name = &quot;products&quot;)</code> بتمابها على جدول <code class="inline-code" dir="ltr">products</code>.</li><li><code class="inline-code" dir="ltr">@Id</code> بتحدد الـ primary <code class="inline-code" dir="ltr">key</code>.</li><li><code class="inline-code" dir="ltr">@GeneratedValue(strategy = GenerationType.IDENTITY)</code> بتستخدم آلية <code class="inline-code" dir="ltr">identity/auto-increment</code> بتاعة الـ <code class="inline-code" dir="ltr">database</code>.</li><li><code class="inline-code" dir="ltr">@Column(...)</code> بتضبط قيود العمود.</li><li>الـ protected <code class="inline-code" dir="ltr">no-arg</code> <code class="inline-code" dir="ltr">constructor</code> مطلوب من <code class="inline-code" dir="ltr">JPA</code>.</li><li><code class="inline-code" dir="ltr">JpaRepository&lt;ProductEntity, Long&gt;</code> بيديك <code class="inline-code" dir="ltr">CRUD</code> <code class="inline-code" dir="ltr">methods</code> زي <code class="inline-code" dir="ltr">save</code> و<code class="inline-code" dir="ltr">findAll</code> و<code class="inline-code" dir="ltr">findById</code> و<code class="inline-code" dir="ltr">deleteById</code>.</li><li><code class="inline-code" dir="ltr">findByNameContainingIgnoreCase</code> دي derived <code class="inline-code" dir="ltr">query</code> <code class="inline-code" dir="ltr">method</code>: <code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">Data</code> بتقرأ اسم الـ <code class="inline-code" dir="ltr">method</code> وتبني الـ <code class="inline-code" dir="ltr">query</code>.</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>غلط: تنسى الـ <code class="inline-code" dir="ltr">no-arg</code> <code class="inline-code" dir="ltr">constructor</code> في الـ <code class="inline-code" dir="ltr">entity</code>. → ليه غلط: <code class="inline-code" dir="ltr">JPA</code> محتاجاه عشان يعمل <code class="inline-code" dir="ltr">instances</code>. → تصلحه إزاي: ضيف <code class="inline-code" dir="ltr">protected</code> <code class="inline-code" dir="ltr">no-arg</code> <code class="inline-code" dir="ltr">constructor</code>.</li><li>غلط: ترجع <code class="inline-code" dir="ltr">entities</code> مباشرة من <code class="inline-code" dir="ltr">controllers</code>. → ليه غلط: ده بيربط الـ <code class="inline-code" dir="ltr">API</code> بتفاصيل persistence وممكن يسبب مشاكل <code class="inline-code" dir="ltr">lazy-loading</code>/serialization. → تصلحه إزاي: حوّل <code class="inline-code" dir="ltr">entities</code> لـ <code class="inline-code" dir="ltr">DTOs</code>.</li></ul>
+<p><strong>متى تستخدمه في شغل <code class="inline-code" dir="ltr">back-end</code>؟</strong> في <code class="inline-code" dir="ltr">CRUD</code> العادي والـ <code class="inline-code" dir="ltr">queries</code> البسيطة، <code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">Data</code> <code class="inline-code" dir="ltr">JPA</code> بتشيل boilerplate كتير من <code class="inline-code" dir="ltr">JDBC</code> ولسه بتسيبلك مجال تنزل لـ custom <code class="inline-code" dir="ltr">queries</code> لما تحتاج.</p>
+<h3 id="درس-202-العلاقات-والـ-transactions-ومشاكل-الـ-query">درس 20.2 — العلاقات والـ <code class="inline-code" dir="ltr">Transactions</code> ومشاكل الـ <code class="inline-code" dir="ltr">Query</code></h3>
+<p><strong>إزاي ده بيشتغل خطوة خطوة.</strong></p>
+<ol><li>اعمل <code class="inline-code" dir="ltr">model</code> للعلاقات باستخدام <code class="inline-code" dir="ltr">annotations</code> زي <code class="inline-code" dir="ltr">@ManyToOne</code> و<code class="inline-code" dir="ltr">@OneToMany</code>.</li><li>اختار owning side بعناية في العلاقات ثنائية الاتجاه.</li><li>افتراضيًا استخدم lazy loading للـ collections وافهم البيانات بتتحمّل إمتى.</li><li>استخدم <code class="inline-code" dir="ltr">@Transactional</code> للعمليات اللي لازم تبقى atomic أو محتاجة persistence <code class="inline-code" dir="ltr">context</code>.</li><li>خلي بالك من N+1 <code class="inline-code" dir="ltr">queries</code>.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Owning side</strong> — الجانب في العلاقة اللي شايل الـ foreign <code class="inline-code" dir="ltr">key</code> وبيتحكم في العلاقة في <code class="inline-code" dir="ltr">JPA</code>.</li><li><strong>Lazy loading</strong> — البيانات المرتبطة ما بتتحمّلش غير لما تطلبها.</li><li><strong>Eager loading</strong> — البيانات المرتبطة بتتحمّل فورًا مع الـ parent.</li><li><strong>N+1 <code class="inline-code" dir="ltr">query</code> problem</strong> — <code class="inline-code" dir="ltr">query</code> واحدة تجيب N صفوف parent، وبعدين N <code class="inline-code" dir="ltr">queries</code> زيادة تجيب أبناء كل واحد.</li><li><strong><code class="inline-code" dir="ltr">@Transactional</code></strong> — بتعلّم <code class="inline-code" dir="ltr">method/class</code> إنها شغالة جوه <code class="inline-code" dir="ltr">transaction</code>.</li><li><strong>Migration</strong> — script مترقم بيغيّر <code class="inline-code" dir="ltr">schema</code> بتاعة <code class="inline-code" dir="ltr">database</code> بشكل منضبط.</li></ul>
+<p><strong>مثال — sketch لعلاقة</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">@Entity
+class CategoryEntity {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @OneToMany(mappedBy = &quot;category&quot;)
+    private java.util.List&lt;ProductEntity&gt; products = new java.util.ArrayList&lt;&gt;();
+}
+
+@Entity
+class ProductEntity {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne
+    private CategoryEntity category;
+}</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">@ManyToOne</code> على <code class="inline-code" dir="ltr">ProductEntity.category</code> معناه إن منتجات كتير بتنتمي لفئة واحدة؛ والـ foreign <code class="inline-code" dir="ltr">key</code> بيكون في جدول product.</li><li><code class="inline-code" dir="ltr">mappedBy = &quot;category&quot;</code> في جانب category معناه إن <code class="inline-code" dir="ltr">field</code> <code class="inline-code" dir="ltr">ProductEntity.category</code> هو الـ owning side للعلاقة.</li><li><code class="inline-code" dir="ltr">LAZY</code> هو الافتراضي لكثير من علاقات <code class="inline-code" dir="ltr">@OneToMany</code>؛ الوصول لـ <code class="inline-code" dir="ltr">products</code> خارج <code class="inline-code" dir="ltr">session</code> ممكن يسبب مشاكل <code class="inline-code" dir="ltr">lazy-loading</code>.</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>غلط: تستخدم eager loading في كل حتة. → ليه غلط: بيحمّل <code class="inline-code" dir="ltr">object</code> graphs كبيرة بشكل غير متوقع وبيبطّئ <code class="inline-code" dir="ltr">queries</code>. → تصلحه إزاي: فضّل lazy loading واجلب اللي محتاجه بشكل مقصود.</li><li>غلط: متستخدمش <code class="inline-code" dir="ltr">@Transactional</code> خالص وبعدين تعدّل managed <code class="inline-code" dir="ltr">entities</code> عبر <code class="inline-code" dir="ltr">layers</code> بشكل عشوائي. → ليه غلط: التعديلات ممكن متحصلش وقت ما تتوقع. → تصلحه إزاي: حدّد حدود transactional واضحة في <code class="inline-code" dir="ltr">service layer</code>.</li></ul>
+<p><strong>متى تستخدمه في شغل <code class="inline-code" dir="ltr">back-end</code>؟</strong> العلاقات بتمثّل بيانات حقيقية (orders فيها items، وitems تبع orders). الـ <code class="inline-code" dir="ltr">transactions</code> بتحمي التحديثات متعددة الخطوات. والوعي بالـ <code class="inline-code" dir="ltr">queries</code> بيخلّي الـ <code class="inline-code" dir="ltr">API</code> سريعة.</p>
+<h2 id="تغييرات-الـ-schema-والـ-migrations">تغييرات الـ <code class="inline-code" dir="ltr">Schema</code> والـ Migrations</h2>
+<p><code class="inline-code" dir="ltr">spring.jpa.hibernate.ddl-auto</code> يقدر يولّد أو يعدّل <code class="inline-code" dir="ltr">schema</code> أوتوماتيك:</p>
+<ul><li><code class="inline-code" dir="ltr">validate</code> — يتأكد إن الـ <code class="inline-code" dir="ltr">schema</code> مطابقة للـ <code class="inline-code" dir="ltr">mappings</code>.</li><li><code class="inline-code" dir="ltr">update</code> — يعدّل <code class="inline-code" dir="ltr">schema</code> (مريح للتعلم، خطر في <code class="inline-code" dir="ltr">production</code>).</li><li><code class="inline-code" dir="ltr">create</code> / <code class="inline-code" dir="ltr">create-drop</code> — يعيد إنشاء <code class="inline-code" dir="ltr">schema</code>.</li></ul>
+<p>في المشاريع الحقيقية، الأفضل تستخدم <code class="inline-code" dir="ltr">migrations</code>. أداة <strong><code class="inline-code" dir="ltr">migration</code></strong> بتشغل <code class="inline-code" dir="ltr">SQL</code> scripts مترقمة بالترتيب.</p>
+<p><strong>مثال Flyway</strong> اسم الملف: <code class="inline-code" dir="ltr">src/main/resources/db/migration/V1__create_products_table.sql</code></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">sql</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-sql">CREATE TABLE products (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    price DOUBLE PRECISION NOT NULL
+);</code></pre></div>
+<p><strong>Liquibase</strong> خيار مشهور تاني (<code class="inline-code" dir="ltr">SQL</code> أو changelog formats). الفكرة الأساسية واحدة: اعمل versioning لتغييرات الـ <code class="inline-code" dir="ltr">schema</code>، راجعها، وطبّقها بشكل ثابت في كل <code class="inline-code" dir="ltr">environments</code>.</p>
+<h2 id="شرح-مرئي">شرح مرئي</h2>
+<figure class="diagram-block"><div class="diagram-label">مخطط <span dir="ltr">Mermaid</span></div><pre class="code-block mermaid-source" dir="ltr"><code>flowchart LR
+    A[Java service] --&gt; B[Spring Data JPA Repository]
+    B --&gt; C[JPA/Hibernate]
+    C --&gt; D[JDBC]
+    D --&gt; E[Database]
+    E --&gt; D --&gt; C --&gt; B --&gt; A</code></pre></figure>
+<p><code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">Data</code> <code class="inline-code" dir="ltr">JPA</code> بيديك <code class="inline-code" dir="ltr">interface</code> <code class="inline-code" dir="ltr">repository</code> سهلة. <code class="inline-code" dir="ltr">Hibernate</code> بينفّذ <code class="inline-code" dir="ltr">JPA</code> وبيحوّل عمليات الـ <code class="inline-code" dir="ltr">objects</code> لـ <code class="inline-code" dir="ltr">SQL</code>. <code class="inline-code" dir="ltr">JDBC</code> لسه هو اللي بينقل <code class="inline-code" dir="ltr">SQL</code> للـ <code class="inline-code" dir="ltr">database</code>.</p>
+<h2 id="lab-عملي-انقل-الـ-api-لـ-jpa">Lab عملي — انقل الـ <code class="inline-code" dir="ltr">API</code> لـ <code class="inline-code" dir="ltr">JPA</code></h2>
+<p><strong>الهدف.</strong> تبدّل <code class="inline-code" dir="ltr">repository</code> اللي في الذاكرة من فصل 18 بـ <code class="inline-code" dir="ltr">repository</code> شغال على <code class="inline-code" dir="ltr">JPA</code>.</p>
+<p><strong>المتطلبات.</strong></p>
+<ul><li>اعمل <code class="inline-code" dir="ltr">ProductEntity</code> و<code class="inline-code" dir="ltr">ProductJpaRepository</code>.</li><li>اضبط <code class="inline-code" dir="ltr">H2</code> (واعرف شكل properties بتاعة <code class="inline-code" dir="ltr">PostgreSQL</code>).</li><li>عدّل <code class="inline-code" dir="ltr">service</code> عشان تستخدم <code class="inline-code" dir="ltr">JPA</code> <code class="inline-code" dir="ltr">repository</code>.</li><li>خلّي <code class="inline-code" dir="ltr">DTOs</code> على حدود الـ <code class="inline-code" dir="ltr">API</code>.</li><li>شغّل التطبيق وتأكد من سلوك <code class="inline-code" dir="ltr">save/find.</code></li></ul>
+<p><strong>الخطوات.</strong></p>
+<ol><li>ضيف <code class="inline-code" dir="ltr">dependencies</code> بتاعة <code class="inline-code" dir="ltr">JPA</code> و<code class="inline-code" dir="ltr">H2</code>.</li><li>ضيف datasource/<code class="inline-code" dir="ltr">JPA</code> properties.</li><li>اعمل <code class="inline-code" dir="ltr">entity</code> فيها <code class="inline-code" dir="ltr">id</code> و<code class="inline-code" dir="ltr">name</code> وprice.</li><li>اعمل <code class="inline-code" dir="ltr">interface</code> <code class="inline-code" dir="ltr">JpaRepository</code>.</li><li>استبدل التخزين بالـ map بنداءات <code class="inline-code" dir="ltr">repository</code>.</li><li>اعمل <code class="inline-code" dir="ltr">mapping</code> بين <code class="inline-code" dir="ltr">entity</code> و<code class="inline-code" dir="ltr">DTO</code> في الـ <code class="inline-code" dir="ltr">service</code>.</li><li>اختبر <code class="inline-code" dir="ltr">endpoints</code> بتاعة <code class="inline-code" dir="ltr">create/list/get.</code></li></ol>
+<p><strong>إزاي تشغّل وتتحقق.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">mvn spring-boot:run</code></pre></div>
+<p>وبعدين اعمل create وlist للمنتجات بـ <code class="inline-code" dir="ltr">curl</code> زي فصل 18.</p>
+<p><strong>السلوك أو النتيجة المتوقعة.</strong> المنتجات بتتحفظ من خلال <code class="inline-code" dir="ltr">repository</code> calls وترجع كـ <code class="inline-code" dir="ltr">JSON</code> <code class="inline-code" dir="ltr">DTOs</code>. <code class="inline-code" dir="ltr">SQL</code> <code class="inline-code" dir="ltr">logs</code> بتوضح نشاط <code class="inline-code" dir="ltr">Hibernate</code>/<code class="inline-code" dir="ltr">JPA</code>.</p>
+<p><strong>تلميحات.</strong></p>
+<details class="content-details"><summary>تلميح 1</summary><div class="details-body"><p>لو <code class="inline-code" dir="ltr">Spring</code> مقدرتش تعمل <code class="inline-code" dir="ltr">entity</code> manager، اتأكد من imports بتاعة <code class="inline-code" dir="ltr">jakarta.persistence</code> و<code class="inline-code" dir="ltr">dependency</code> بتاعة <code class="inline-code" dir="ltr">JPA</code> starter.</p></div></details>
+<details class="content-details"><summary>تلميح 2</summary><div class="details-body"><p>لو شفت مشاكل <code class="inline-code" dir="ltr">lazy-loading</code> أو <code class="inline-code" dir="ltr">JSON</code> recursion، غالبًا أنت بترجع <code class="inline-code" dir="ltr">entities</code> مباشرة أو بتعمل serialize لعلاقة bidirectional. رجّع <code class="inline-code" dir="ltr">DTOs</code>.</p></div></details>
+<details class="content-details"><summary>تلميح 3</summary><div class="details-body"><p>ابدأ بـ <code class="inline-code" dir="ltr">entity</code> واحدة من غير علاقات. ضيف العلاقات بعد ما <code class="inline-code" dir="ltr">CRUD</code> الأساسي يشتغل.</p></div></details>
+<h2 id="تمارين">تمارين</h2>
+<p>جرّب التمارين دي قبل ما تقرأ أي إجابات. الحلول مش متضمنة في الفصل ده (شوف <code class="inline-code" dir="ltr">../exercises/exercise-solutions-policy.md</code>).</p>
+<h3 id="سهل-توقع-derived-method">سهل — توقّع derived <code class="inline-code" dir="ltr">method</code></h3>
+<p>يعني إيه <code class="inline-code" dir="ltr">findByNameContainingIgnoreCase(String name)</code>؟ و<code class="inline-code" dir="ltr">findByPriceLessThan(double price)</code> هترجع إيه؟</p>
+<h3 id="متوسط-jpql-query">متوسط — <code class="inline-code" dir="ltr">JPQL</code> <code class="inline-code" dir="ltr">query</code></h3>
+<p>اكتب <code class="inline-code" dir="ltr">JPQL</code> <code class="inline-code" dir="ltr">@Query</code> تلاقي المنتجات اللي سعرها أكبر من <code class="inline-code" dir="ltr">parameter</code>. افتكر إن <code class="inline-code" dir="ltr">JPQL</code> بتستخدم اسم الـ <code class="inline-code" dir="ltr">entity</code> مش اسم الـ <code class="inline-code" dir="ltr">table</code>.</p>
+<h3 id="تحدي-mapping-لعلاقة">تحدي — <code class="inline-code" dir="ltr">mapping</code> لعلاقة</h3>
+<p>اعمل <code class="inline-code" dir="ltr">model</code> لـ <code class="inline-code" dir="ltr">Category</code> و<code class="inline-code" dir="ltr">Product</code> بحيث category واحدة ليها منتجات كتير. أنهي side هو owning side؟ وأنهي foreign <code class="inline-code" dir="ltr">key</code> هيبقى موجود في <code class="inline-code" dir="ltr">database</code>؟</p>
+<h3 id="مراجعة-ارجع-للتصميم-وjdbc-فصول-14-و15">مراجعة — ارجع للتصميم و<code class="inline-code" dir="ltr">JDBC</code> (فصول 14 و15)</h3>
+<p>إزاي foreign <code class="inline-code" dir="ltr">key</code> في فصل 14 مرتبط بـ <code class="inline-code" dir="ltr">@ManyToOne</code> في <code class="inline-code" dir="ltr">JPA</code>؟ وأنهي مفهوم من <code class="inline-code" dir="ltr">JDBC</code> لسه شغال تحت <code class="inline-code" dir="ltr">JPA</code>؟</p>
+<h2 id="أسئلة-للمراجعة">أسئلة للمراجعة</h2>
+<p>حاول تجاوب على كل الأسئلة قبل ما تفتح الإجابات.</p>
+<ol><li>إيه الفرق بين <code class="inline-code" dir="ltr">JPA</code> و<code class="inline-code" dir="ltr">Hibernate</code>؟</li><li><code class="inline-code" dir="ltr">@Entity</code> بتعمل إيه؟</li><li>توقّع النتيجة: ناديت <code class="inline-code" dir="ltr">repository.findById(99L)</code> ومفيش <code class="inline-code" dir="ltr">row</code>. <code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">Data</code> هترجع إيه؟</li><li>لقّي المشكلة: <code class="inline-code" dir="ltr">entity</code> مفيهاش <code class="inline-code" dir="ltr">no-arg</code> <code class="inline-code" dir="ltr">constructor</code>. ليه ده مشكلة؟</li><li>يعني إيه مشكلة N+1 <code class="inline-code" dir="ltr">query</code>؟</li><li>ليه <code class="inline-code" dir="ltr">ddl-auto=update</code> خطر في <code class="inline-code" dir="ltr">production</code>؟</li><li>ليه <code class="inline-code" dir="ltr">controllers</code> المفروض ترجع <code class="inline-code" dir="ltr">DTOs</code> مش <code class="inline-code" dir="ltr">entities</code>؟</li><li><code class="inline-code" dir="ltr">@Transactional</code> معناها إيه على مستوى أساسي؟</li></ol>
+<details class="content-details"><summary>الإجابات</summary><div class="details-body"><ol><li><code class="inline-code" dir="ltr">JPA</code> هي specification (القواعد/<code class="inline-code" dir="ltr">API</code>). <code class="inline-code" dir="ltr">Hibernate</code> هو implementation للمواصفة دي.</li><li>بتعلّم <code class="inline-code" dir="ltr">class</code> كـ persistent <code class="inline-code" dir="ltr">entity</code> معمول لها <code class="inline-code" dir="ltr">mapping</code> لجدول <code class="inline-code" dir="ltr">database</code>.</li><li>بترجع <code class="inline-code" dir="ltr">Optional</code> فاضي.</li><li><code class="inline-code" dir="ltr">JPA</code> محتاجة <code class="inline-code" dir="ltr">no-arg</code> <code class="inline-code" dir="ltr">constructor</code> عشان تقدر تعمل <code class="inline-code" dir="ltr">instance</code> للـ <code class="inline-code" dir="ltr">entity</code> لما تحمّل البيانات.</li><li>دي مشكلة أداء بتحصل لما <code class="inline-code" dir="ltr">query</code> واحدة تجيب parent <code class="inline-code" dir="ltr">records</code> كتير وبعدين تتعمل <code class="inline-code" dir="ltr">queries</code> إضافية لكل واحد عشان تجيب بياناته المرتبطة.</li><li>لأنه ممكن يعمل تغييرات <code class="inline-code" dir="ltr">schema</code> مش متحكم فيها وصعب تراجعها أو تعيد إنتاجها أو تعمل لها rollback بأمان.</li><li>الـ <code class="inline-code" dir="ltr">DTOs</code> بتحمي عقد الـ <code class="inline-code" dir="ltr">API</code> وبتمنع تسريب تفاصيل persistence أو مشاكل <code class="inline-code" dir="ltr">lazy-loading</code>/serialization.</li><li>معناها إن الشغل ده لازم يشتغل داخل <code class="inline-code" dir="ltr">transaction</code>، فإما العمليات تنجح كلها أو تفشل كوحدة واحدة.</li></ol></div></details>
+<h2 id="ملخص-الفصل">ملخص الفصل</h2>
+<ul><li><code class="inline-code" dir="ltr">ORM</code> بتماب <code class="inline-code" dir="ltr">objects</code> لجداول علائقية؛ <code class="inline-code" dir="ltr">JPA</code> هي spec و<code class="inline-code" dir="ltr">Hibernate</code> implementation شائع.</li><li>الـ <code class="inline-code" dir="ltr">entities</code> بتحدد <code class="inline-code" dir="ltr">mappings</code> للجداول؛ والـ <code class="inline-code" dir="ltr">repositories</code> بتوفر <code class="inline-code" dir="ltr">methods</code> للوصول للبيانات.</li><li><code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">Data</code> <code class="inline-code" dir="ltr">JPA</code> تقدر تشتق <code class="inline-code" dir="ltr">queries</code> من أسماء الـ <code class="inline-code" dir="ltr">methods</code> وكمان تدعم <code class="inline-code" dir="ltr">JPQL</code>.</li><li>العلاقات لازم تتعمل بعناية، مع الانتباه للـ owning side وسلوك التحميل.</li><li>الـ <code class="inline-code" dir="ltr">transactions</code> والوعي بـ N+1 مهمين للصحة والأداء.</li><li>الـ <code class="inline-code" dir="ltr">migrations</code> هي الطريقة الأأمن على المدى الطويل لتطوير <code class="inline-code" dir="ltr">schema</code> بتاعة <code class="inline-code" dir="ltr">database</code>.</li></ul>
+<h2 id="checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</h2>
+<ul><li>[ ] أقدر أشرح <code class="inline-code" dir="ltr">ORM</code> و<code class="inline-code" dir="ltr">JPA</code> و<code class="inline-code" dir="ltr">Hibernate</code>.</li><li>[ ] أقدر أعمل <code class="inline-code" dir="ltr">JPA</code> <code class="inline-code" dir="ltr">entity</code> و<code class="inline-code" dir="ltr">repository</code> أساسيين.</li><li>[ ] أقدر أحفظ وأستعلم عن بيانات باستخدام <code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">Data</code> <code class="inline-code" dir="ltr">JPA</code>.</li><li>[ ] أقدر أشرح حالات <code class="inline-code" dir="ltr">entity</code> lifecycle الأساسية.</li><li>[ ] أقدر أوصف lazy vs eager loading ومشكلة N+1.</li><li>[ ] أقدر أشرح ليه <code class="inline-code" dir="ltr">migrations</code> أفضل من automatic <code class="inline-code" dir="ltr">schema</code> updates.</li><li>[ ] أقدر أعمل <code class="inline-code" dir="ltr">mapping</code> من <code class="inline-code" dir="ltr">entities</code> لـ <code class="inline-code" dir="ltr">DTOs</code> على حدود الـ <code class="inline-code" dir="ltr">API</code>.</li></ul>
+<h2 id="الربط-بالفصل-اللي-جاي">الربط بالفصل اللي جاي</h2>
+<p>دلوقتي <code class="inline-code" dir="ltr">API</code> بتاعتك تقدر تخزن بيانات حقيقية، بس إزاي تتأكد إنها لسه شغالة بعد التغييرات؟ <a href="21-testing-and-test-driven-thinking.html">فصل 21 — Testing والتفكير بأسلوب undefined</a> هيعلّمك unit وintegration testing عشان تغيّر الكود وانت مطمّن.</p>
+<h2 id="مصادر-إضافية">مصادر إضافية</h2>
+<ul><li><a href="https://docs.spring.io/spring-data/jpa/reference/" target="_blank" rel="noopener">undefined undefined undefined undefined</a> — التوثيق الرسمي لـ <code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">Data</code> <code class="inline-code" dir="ltr">JPA</code>.</li><li><a href="https://jakarta.ee/specifications/persistence/" target="_blank" rel="noopener">Jakarta Persistence Specification</a> — standard بتاع <code class="inline-code" dir="ltr">JPA</code>.</li><li><a href="https://hibernate.org/orm/documentation/" target="_blank" rel="noopener">undefined undefined Documentation</a> — توثيق <code class="inline-code" dir="ltr">Hibernate</code> الرسمي.</li><li><a href="https://documentation.red-gate.com/fd" target="_blank" rel="noopener">Flyway Documentation</a> — توثيق Flyway الرسمي لـ <code class="inline-code" dir="ltr">database</code> <code class="inline-code" dir="ltr">migrations</code>.</li></ul>
+<hr>
+<h2 id="navigation">Navigation</h2>
+<ul><li><a href="19-validation-error-handling-and-api-design.html">← السابق: فصل 19 — Validation ومعالجة الأخطاء وتصميم undefined</a></li><li><a href="../index.html">صفحة الكورس الرئيسية</a></li><li><a href="21-testing-and-test-driven-thinking.html">التالي: فصل 21 — Testing والتفكير بأسلوب undefined</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="19-validation-error-handling-and-api-design.html"><span class="pager-label">السابق</span><span class="pager-title">19 — Validation وError Handling وتصميم API</span></a>
+            <a class="pager-link next" href="21-testing-and-test-driven-thinking.html"><span class="pager-label">التالي</span><span class="pager-title">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</a>
+<a class="toc-link toc-l2" href="#أهداف-التعلم">أهداف التعلم</a>
+<a class="toc-link toc-l2" href="#الدروس">الدروس</a>
+<a class="toc-link toc-l3" href="#درس-201-orm-وjpa-وentities">درس 20.1 — ORM وJPA وEntities</a>
+<a class="toc-link toc-l3" href="#درس-202-العلاقات-والـ-transactions-ومشاكل-الـ-query">درس 20.2 — العلاقات والـ Transactions ومشاكل الـ Query</a>
+<a class="toc-link toc-l2" href="#تغييرات-الـ-schema-والـ-migrations">تغييرات الـ Schema والـ Migrations</a>
+<a class="toc-link toc-l2" href="#شرح-مرئي">شرح مرئي</a>
+<a class="toc-link toc-l2" href="#lab-عملي-انقل-الـ-api-لـ-jpa">Lab عملي — انقل الـ API لـ JPA</a>
+<a class="toc-link toc-l2" href="#تمارين">تمارين</a>
+<a class="toc-link toc-l3" href="#سهل-توقع-derived-method">سهل — توقّع derived method</a>
+<a class="toc-link toc-l3" href="#متوسط-jpql-query">متوسط — JPQL query</a>
+<a class="toc-link toc-l3" href="#تحدي-mapping-لعلاقة">تحدي — mapping لعلاقة</a>
+<a class="toc-link toc-l3" href="#مراجعة-ارجع-للتصميم-وjdbc-فصول-14-و15">مراجعة — ارجع للتصميم وJDBC (فصول 14 و15)</a>
+<a class="toc-link toc-l2" href="#أسئلة-للمراجعة">أسئلة للمراجعة</a>
+<a class="toc-link toc-l2" href="#ملخص-الفصل">ملخص الفصل</a>
+<a class="toc-link toc-l2" href="#checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</a>
+<a class="toc-link toc-l2" href="#الربط-بالفصل-اللي-جاي">الربط بالفصل اللي جاي</a>
+<a class="toc-link toc-l2" href="#مصادر-إضافية">مصادر إضافية</a>
+<a class="toc-link toc-l2" href="#navigation">Navigation</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

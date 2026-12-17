@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16 — Build Tools وإدارة Dependencies — Java Backend From Zero</title>
+  <meta name="description" content="16 — Build Tools وإدارة Dependencies - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="../setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item active" href="16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="../projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="../projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="../projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="../projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="../exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">16 — Build Tools وإدارة Dependencies</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="chapters/16-build-tools-and-dependency-management.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>الفصول</span>
+          </div>
+          <h1 id="فصل-16-أدوات-البناء-وإدارة-الاعتماديات">فصل 16 — أدوات البناء وإدارة الاعتماديات</h1>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>مستوى الصعوبة</strong></td><td>متوسط</td></tr><tr><td><strong>الوقت المتوقع</strong></td><td>4–5 ساعات (تقدير مش وعد)</td></tr><tr><td><strong>المتطلبات قبل الفصل</strong></td><td><a href="15-jdbc-and-database-access.html">فصل 15 — undefined والوصول لقاعدة البيانات</a></td></tr><tr><td><strong>بعد الفصل ده هتقدر</strong></td><td>تقرأ وتعمل مشروع <code class="inline-code" dir="ltr">Maven</code> أساسي، وتفهم الـ directory layout القياسي والـ lifecycle، وتضيف <code class="inline-code" dir="ltr">dependencies</code>، وتشغّل أوامر <code class="inline-code" dir="ltr">build</code> شائعة بثقة.</td></tr></tbody></table></div>
+<h2 id="ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</h2>
+<p>في الفصول اللي فاتت كنت بتعمل <code class="inline-code" dir="ltr">compile</code> لبرامج صغيرة بـ <code class="inline-code" dir="ltr">javac</code> وتشغلها بـ <code class="inline-code" dir="ltr">java</code>. ده بينفع لملف واحد. لكن أول ما مشروعك يبقى فيه عشرات الكلاسات، ومكتبات خارجية، واختبارات، وresources، وفريق ناس كله محتاج يبني المشروع بنفس الطريقة، الموضوع بيقع.</p>
+<p>أداة الـ <code class="inline-code" dir="ltr">build</code> بتعمل الشغل الممل لكنه مهم أوتوماتيكيًا: تعمل <code class="inline-code" dir="ltr">compile</code> للكود، وتنزّل المكتبات، وتشغل الاختبارات، وتعمل packaging للتطبيق، وتطلع نتائج قابلة للتكرار. من غيرها، كل developer هيبقى عنده setup مختلف شوية وعبارة "works on my machine" هتبقى الرد الافتراضي.</p>
+<p>الكورس ده بيستخدم <strong><code class="inline-code" dir="ltr">Maven</code></strong> كأداة <code class="inline-code" dir="ltr">build</code>. مشاريع <code class="inline-code" dir="ltr">Spring Boot</code>، و<code class="inline-code" dir="ltr">CI</code> pipelines، وأغلب شغل <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">back-end</code> اللي هتقابله بيعتمد على <code class="inline-code" dir="ltr">Maven</code> أو أداة شبهها، فقراءة <code class="inline-code" dir="ltr">pom.xml</code> مهارة أساسية.</p>
+<h2 id="أهداف-التعلم">أهداف التعلم</h2>
+<p>بنهاية الفصل ده هتقدر:</p>
+<ol><li>تشرح أداة <code class="inline-code" dir="ltr">build</code> بتعمل إيه أوتوماتيكيًا وليه إدارة <code class="inline-code" dir="ltr">javac</code>/classpath يدويًا ما بتكبرش.</li><li>تقرأ العناصر الأساسية في <code class="inline-code" dir="ltr">pom.xml</code> بتاع <code class="inline-code" dir="ltr">Maven</code>.</li><li>توصف <code class="inline-code" dir="ltr">Maven</code> coordinates والـ local <code class="inline-code" dir="ltr">repository</code> والـ transitive <code class="inline-code" dir="ltr">dependencies</code>.</li><li>تستخدم <code class="inline-code" dir="ltr">Maven</code> directory layout القياسي.</li><li>تشرح <code class="inline-code" dir="ltr">Maven</code> lifecycle phases وإزاي الأوامر الشائعة مرتبطة بيها.</li><li>تشغّل أوامر <code class="inline-code" dir="ltr">Maven</code> شائعة وتفسر أخطاء <code class="inline-code" dir="ltr">dependency/build</code> الأساسية.</li><li>تتعرف على <code class="inline-code" dir="ltr">Gradle</code> كبديل من غير ما تخلط أوامره مع <code class="inline-code" dir="ltr">Maven</code>.</li></ol>
+<h2 id="الدروس">الدروس</h2>
+<h3 id="الدرس-161-ليه-maven-موجود-وإزاي-المشروع-بيتنظم">الدرس 16.1 — ليه <code class="inline-code" dir="ltr">Maven</code> موجود وإزاي المشروع بيتنظم</h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> لما تستخدم <code class="inline-code" dir="ltr">library</code> خارجية (زي driver بتاع <code class="inline-code" dir="ltr">H2</code> في فصل 15)، أنت محتاج ملف <code class="inline-code" dir="ltr">JAR</code> الصح، والنسخة الصح، وكل <code class="inline-code" dir="ltr">JAR</code> تاني المكتبة دي معتمدة عليه. تعمل ده يدويًا حاجة بتتعب وبتغلط. <code class="inline-code" dir="ltr">Maven</code> بيحل المشكلة دي بملف مشروع تصريحي (declarative) وهيكل قياسي.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>بتوصف مشروعك في <code class="inline-code" dir="ltr">pom.xml</code> (Project <code class="inline-code" dir="ltr">Object</code> <code class="inline-code" dir="ltr">Model</code>).</li><li>بتعلن الـ <code class="inline-code" dir="ltr">dependencies</code> بالإحداثيات (coordinates): group وartifact وversion.</li><li><code class="inline-code" dir="ltr">Maven</code> بينزّل الـ <code class="inline-code" dir="ltr">dependencies</code> الناقصة في local <code class="inline-code" dir="ltr">repository</code> على جهازك.</li><li><code class="inline-code" dir="ltr">Maven</code> بيعمل <code class="inline-code" dir="ltr">compile</code> و<code class="inline-code" dir="ltr">test</code> و<code class="inline-code" dir="ltr">package</code> باستخدام conventions قياسية، فمش محتاج تضبط كل <code class="inline-code" dir="ltr">path</code> بإيدك.</li><li>بتشغّل أوامر lifecycle زي <code class="inline-code" dir="ltr">mvn test</code> أو <code class="inline-code" dir="ltr">mvn package</code>.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">Build</code> tool</strong> — برنامج بيؤتمت بناء software: <code class="inline-code" dir="ltr">compile</code> و<code class="inline-code" dir="ltr">test</code> وpackaging وإدارة <code class="inline-code" dir="ltr">dependencies</code>.</li><li><strong><code class="inline-code" dir="ltr">Maven</code></strong> — أداة <code class="inline-code" dir="ltr">build</code> شائعة لـ <code class="inline-code" dir="ltr">Java</code> بتستخدم conventions وملف <code class="inline-code" dir="ltr">pom.xml</code>.</li><li><strong><code class="inline-code" dir="ltr">POM</code> (Project <code class="inline-code" dir="ltr">Object</code> <code class="inline-code" dir="ltr">Model</code>)</strong> — ملف <code class="inline-code" dir="ltr">pom.xml</code> اللي بيوصف مشروع <code class="inline-code" dir="ltr">Maven</code>.</li><li><strong><code class="inline-code" dir="ltr">Dependency</code></strong> — <code class="inline-code" dir="ltr">library</code> خارجية مشروعك محتاجها.</li><li><strong>Coordinates</strong> — القيم اللي بتعرّف <code class="inline-code" dir="ltr">Maven</code> artifact: <code class="inline-code" dir="ltr">groupId</code> و<code class="inline-code" dir="ltr">artifactId</code> و<code class="inline-code" dir="ltr">version</code> (وأحيانًا <code class="inline-code" dir="ltr">packaging</code>).</li><li><strong>Local <code class="inline-code" dir="ltr">repository</code></strong> — فولدر على جهازك (عادةً تحت home directory في <code class="inline-code" dir="ltr">.m2/repository</code>) <code class="inline-code" dir="ltr">Maven</code> بيخزن فيه الـ <code class="inline-code" dir="ltr">dependencies</code> اللي نزّلها.</li><li><strong>Transitive <code class="inline-code" dir="ltr">dependency</code></strong> — <code class="inline-code" dir="ltr">dependency</code> واحدة من <code class="inline-code" dir="ltr">dependencies</code> بتاعتك محتاجاها. <code class="inline-code" dir="ltr">Maven</code> بينزلها تلقائيًا.</li><li><strong>Artifact</strong> — ملف <code class="inline-code" dir="ltr">build</code> بينتجه أو بيستخدمه، زي <code class="inline-code" dir="ltr">JAR</code> <code class="inline-code" dir="ltr">library</code>.</li></ul>
+<p><strong>مثال — مشروع <code class="inline-code" dir="ltr">Maven</code> بسيط</strong></p>
+<p>هيكل المشروع:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">build-tools-demo/
+  pom.xml
+  src/
+    main/
+      java/
+        com/example/demo/App.java</code></pre></div>
+<p><code class="inline-code" dir="ltr">pom.xml</code>:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">xml</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-xml">&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;
+         xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+         xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+
+  &lt;groupId&gt;com.example&lt;/groupId&gt;
+  &lt;artifactId&gt;build-tools-demo&lt;/artifactId&gt;
+  &lt;version&gt;1.0.0&lt;/version&gt;
+  &lt;packaging&gt;jar&lt;/packaging&gt;
+
+  &lt;properties&gt;
+    &lt;maven.compiler.release&gt;25&lt;/maven.compiler.release&gt;
+    &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
+  &lt;/properties&gt;
+&lt;/project&gt;</code></pre></div>
+<p>احفظ ده باسم <code class="inline-code" dir="ltr">src/main/java/com/example/demo/App.java</code>:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">package com.example.demo;
+
+public class App {
+
+    public static void main(String[] args) {
+        String tool = &quot;Maven&quot;;
+        int modules = 1;
+        System.out.println(&quot;Build tool: &quot; + tool);
+        System.out.println(&quot;Modules compiled: &quot; + modules);
+        System.out.println(&quot;Build setup is reproducible.&quot;);
+    }
+}</code></pre></div>
+<p><strong>إزاي تشغّله.</strong> من فولدر <code class="inline-code" dir="ltr">build-tools-demo</code>:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">mvn -q clean compile
+java -cp target/classes com.example.demo.App</code></pre></div>
+<p><strong>الخرج المتوقع.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Build tool: Maven
+Modules compiled: 1
+Build setup is reproducible.</code></pre></div>
+<p><strong>شرح سطر بسطر (<code class="inline-code" dir="ltr">POM</code> والأمر).</strong></p>
+<ul><li><code class="inline-code" dir="ltr">&lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;</code> — نسخة صيغة <code class="inline-code" dir="ltr">POM</code> اللي <code class="inline-code" dir="ltr">Maven</code> متوقعها.</li><li><code class="inline-code" dir="ltr">&lt;groupId&gt;com.example&lt;/groupId&gt;</code> — المجموعة/المنظمة أو مجموعة المشروع، وغالبًا بتبقى domain <code class="inline-code" dir="ltr">name</code> بالعكس.</li><li><code class="inline-code" dir="ltr">&lt;artifactId&gt;build-tools-demo&lt;/artifactId&gt;</code> — اسم المشروع/artifact ده تحديدًا.</li><li><code class="inline-code" dir="ltr">&lt;version&gt;1.0.0&lt;/version&gt;</code> — نسخة المشروع دي.</li><li><code class="inline-code" dir="ltr">&lt;packaging&gt;jar&lt;/packaging&gt;</code> — نوع الناتج (ملف <code class="inline-code" dir="ltr">JAR</code>). ده الافتراضي في مشاريع كتير.</li><li><code class="inline-code" dir="ltr">&lt;maven.compiler.release&gt;25&lt;/maven.compiler.release&gt;</code> — بيقول للـ <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">compiler</code> يستهدف أنهي <code class="inline-code" dir="ltr">Java</code> release.</li><li><code class="inline-code" dir="ltr">mvn -q clean compile</code> — بيشغّل lifecycle بتاع <code class="inline-code" dir="ltr">clean</code> (يمسح <code class="inline-code" dir="ltr">target/</code>) وبعدين يعمل <code class="inline-code" dir="ltr">compile</code> لحد phase اسمها <code class="inline-code" dir="ltr">compile</code>. <code class="inline-code" dir="ltr">-q</code> معناها "quiet" (خرج أقل).</li><li><code class="inline-code" dir="ltr">java -cp target/classes ...</code> — بيشغّل الكلاس المتعمل له <code class="inline-code" dir="ltr">compile</code> من فولدر خرج <code class="inline-code" dir="ltr">Maven</code>. <code class="inline-code" dir="ltr">-cp</code> معناها "classpath".</li></ul>
+<p><strong>أخطاء مبتدئين شائعة.</strong></p>
+<ul><li>غلط: تحط <code class="inline-code" dir="ltr">App.java</code> مباشرة في <code class="inline-code" dir="ltr">src/</code> أو root المشروع. → ليه ده يفشل: <code class="inline-code" dir="ltr">Maven</code> متوقع الـ standard layout ومش هيلاقي المصدر. → الحل: حط كود <code class="inline-code" dir="ltr">Java</code> تحت <code class="inline-code" dir="ltr">src/main/java/</code> وخلي الفولدرات تطابق الـ <code class="inline-code" dir="ltr">package</code>.</li><li>غلط: تغيّر نسخ <code class="inline-code" dir="ltr">dependencies</code> بشكل عشوائي لحد ما يشتغل. → ليه ده يفشل: ممكن تخبي عدم توافق أو تطلع <code class="inline-code" dir="ltr">build</code> محدش غيرك يقدر يعيده. → الحل: اختار نسخ متوافقة بوعي، اقرأ الخطأ، وخلّي النسخ متناسقة.</li></ul>
+<p><strong>متى الـ <code class="inline-code" dir="ltr">back-end</code> developer يستخدم ده.</strong> كل خدمة <code class="inline-code" dir="ltr">Spring Boot</code> هتبنيها في الكورس دي مشروع <code class="inline-code" dir="ltr">Maven</code>. هتقرا <code class="inline-code" dir="ltr">pom.xml</code> عشان تفهم <code class="inline-code" dir="ltr">dependencies</code> ونسخة <code class="inline-code" dir="ltr">Java</code> والـ <code class="inline-code" dir="ltr">plugins</code> وأوامر الـ <code class="inline-code" dir="ltr">build</code>.</p>
+<h3 id="الدرس-162-الـ-dependencies-والـ-lifecycle-والأوامر-المفيدة">الدرس 16.2 — الـ <code class="inline-code" dir="ltr">Dependencies</code> والـ lifecycle والأوامر المفيدة</h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> محتاج تعرف تضيف مكتبات، وتفهم <code class="inline-code" dir="ltr">mvn test</code> بيعمل إيه فعلًا، وتشخّص مشاكل <code class="inline-code" dir="ltr">build</code> الشائعة.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>ضيف <code class="inline-code" dir="ltr">dependency</code> جوه <code class="inline-code" dir="ltr">&lt;dependencies&gt;</code> بالإحداثيات و(اختياريًا) <strong>scope</strong>.</li><li><code class="inline-code" dir="ltr">Maven</code> بيحل الـ <code class="inline-code" dir="ltr">dependency</code> دي وكمان transitive <code class="inline-code" dir="ltr">dependencies</code> بتاعتها.</li><li>شغّل lifecycle phase. <code class="inline-code" dir="ltr">Maven</code> بينفذ كل الـ phases اللي قبلها في نفس الـ lifecycle لحد اللي طلبته.</li><li>استخدم <code class="inline-code" dir="ltr">plugins</code> لمهام إضافية. الـ <code class="inline-code" dir="ltr">compiler</code> وتشغيل الاختبارات هما <code class="inline-code" dir="ltr">plugins</code>.</li><li>استخدم <code class="inline-code" dir="ltr">Maven Wrapper</code> (<code class="inline-code" dir="ltr">mvnw</code> / <code class="inline-code" dir="ltr">mvnw.cmd</code>) لما المشروع يوفّره عشان الكل يستخدم نفس نسخة <code class="inline-code" dir="ltr">Maven</code>.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Scope</strong> — بيقول لـ <code class="inline-code" dir="ltr">Maven</code> <code class="inline-code" dir="ltr">dependency</code> دي محتاجها إمتى. scopes شائعة: <code class="inline-code" dir="ltr">compile</code> (الافتراضي، محتاجها في كل مكان)، <code class="inline-code" dir="ltr">test</code> (للاختبارات بس)، <code class="inline-code" dir="ltr">runtime</code> (محتاجها وقت التشغيل بس مش وقت الـ <code class="inline-code" dir="ltr">compile</code>).</li><li><strong>Lifecycle phase</strong> — خطوة مسماة في <code class="inline-code" dir="ltr">build</code> lifecycle بتاع <code class="inline-code" dir="ltr">Maven</code>، زي <code class="inline-code" dir="ltr">compile</code> أو <code class="inline-code" dir="ltr">test</code>.</li><li><strong><code class="inline-code" dir="ltr">Plugin</code></strong> — إضافة بتنفذ شغل جوه <code class="inline-code" dir="ltr">build</code> بتاع <code class="inline-code" dir="ltr">Maven</code> (مثلًا تعمل <code class="inline-code" dir="ltr">compile</code> للكود أو تشغل الاختبارات).</li><li><strong><code class="inline-code" dir="ltr">Maven Wrapper</code></strong> — scripts صغيرة (<code class="inline-code" dir="ltr">mvnw</code>, <code class="inline-code" dir="ltr">mvnw.cmd</code>) وملفات دعم بتتحط في المشروع عشان الـ builds تستخدم نسخة <code class="inline-code" dir="ltr">Maven</code> محددة.</li><li><strong><code class="inline-code" dir="ltr">Dependency</code> conflict</strong> — لما مكتبات مختلفة تطلب نسخ مختلفة من نفس <code class="inline-code" dir="ltr">dependency</code>.</li></ul>
+<p><strong>مثال — إضافة <code class="inline-code" dir="ltr">dependency</code> وفهم الأوامر</strong></p>
+<p>ضيف ده جوه <code class="inline-code" dir="ltr">&lt;dependencies&gt;</code> في <code class="inline-code" dir="ltr">pom.xml</code> لما تحتاج قاعدة <code class="inline-code" dir="ltr">H2</code> (زي فصل 15):</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">xml</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-xml">&lt;dependencies&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;com.h2database&lt;/groupId&gt;
+    &lt;artifactId&gt;h2&lt;/artifactId&gt;
+    &lt;version&gt;2.3.232&lt;/version&gt;
+    &lt;scope&gt;runtime&lt;/scope&gt;
+  &lt;/dependency&gt;
+&lt;/dependencies&gt;</code></pre></div>
+<p>أوامر مفيدة (شغّلها من الفولدر اللي فيه <code class="inline-code" dir="ltr">pom.xml</code>):</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">mvn clean
+mvn test
+mvn package
+mvn clean package
+mvn dependency:tree
+mvn spring-boot:run</code></pre></div>
+<p><strong>إزاي تشغّله.</strong> استخدم <code class="inline-code" dir="ltr">mvn dependency:tree</code> في مشروع فصل 15 عشان تشوف <code class="inline-code" dir="ltr">H2</code> وأي مكتبات transitive.</p>
+<p><strong>شكل الخرج المتوقع.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">[INFO] com.example:jdbc-demo:jar:1.0.0
+[INFO] \- com.h2database:h2:jar:2.3.232:runtime</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">&lt;scope&gt;runtime&lt;/scope&gt;</code> — <code class="inline-code" dir="ltr">H2</code> محتاجينه وقت تشغيل البرنامج، لكن كودنا بيتعمله <code class="inline-code" dir="ltr">compile</code> ضد واجهات <code class="inline-code" dir="ltr">JDBC</code> الموجودة في <code class="inline-code" dir="ltr">JDK</code>.</li><li><code class="inline-code" dir="ltr">mvn clean</code> — بيمسح <code class="inline-code" dir="ltr">target/</code> (الكلاسات المتعملة <code class="inline-code" dir="ltr">compile</code> وملفات البناء).</li><li><code class="inline-code" dir="ltr">mvn test</code> — بيشغّل الـ phases لحد <code class="inline-code" dir="ltr">test</code> (بما فيها <code class="inline-code" dir="ltr">compile</code> و<code class="inline-code" dir="ltr">testCompile</code>)، وبعدين يشغل الاختبارات بـ Surefire <code class="inline-code" dir="ltr">plugin</code>.</li><li><code class="inline-code" dir="ltr">mvn package</code> — بيشغّل لحد <code class="inline-code" dir="ltr">package</code> ويعمل <code class="inline-code" dir="ltr">JAR</code> في <code class="inline-code" dir="ltr">target/</code>.</li><li><code class="inline-code" dir="ltr">mvn clean package</code> — تركيبة شائعة: ابدأ من نظافة وبعدين ابنِ الحزمة.</li><li><code class="inline-code" dir="ltr">mvn dependency:tree</code> — بيطبع شجرة <code class="inline-code" dir="ltr">dependencies</code>، مفيدة وقت التعارض.</li><li><code class="inline-code" dir="ltr">mvn spring-boot:run</code> — بيشغّل تطبيق <code class="inline-code" dir="ltr">Spring Boot</code> (بيوفره <code class="inline-code" dir="ltr">Spring Boot</code> <code class="inline-code" dir="ltr">Maven</code> <code class="inline-code" dir="ltr">plugin</code>؛ هتستخدمه من فصل 18 وطالع).</li></ul>
+<p><strong>أخطاء مبتدئين شائعة.</strong></p>
+<ul><li>غلط: تشغّل <code class="inline-code" dir="ltr">mvn</code> من فولدر غلط. → ليه ده يفشل: <code class="inline-code" dir="ltr">Maven</code> بيدور على <code class="inline-code" dir="ltr">pom.xml</code> في المجلد الحالي وبيقول "no <code class="inline-code" dir="ltr">POM</code> in this directory". → الحل: اعمل <code class="inline-code" dir="ltr">cd</code> لفولدر المشروع اللي فيه <code class="inline-code" dir="ltr">pom.xml</code>.</li><li>غلط: تفتكر إن <code class="inline-code" dir="ltr">mvn package</code> بيتخطى الاختبارات تلقائيًا. → ليه ده يفشل: <code class="inline-code" dir="ltr">package</code> بيشمل phase بتاع <code class="inline-code" dir="ltr">test</code>، فالاختبارات الفاشلة بتوقف الـ <code class="inline-code" dir="ltr">build</code>. → الحل: صلّح الاختبارات؛ استخدم <code class="inline-code" dir="ltr">-DskipTests</code> بس لما تكون فاهم المخاطرة.</li></ul>
+<p><strong>متى الـ <code class="inline-code" dir="ltr">back-end</code> developer يستخدم ده.</strong> بتشغّل <code class="inline-code" dir="ltr">mvn test</code> قبل ما تعمل push للكود، و<code class="inline-code" dir="ltr">mvn spring-boot:run</code> أثناء التطوير، وبتقرأ <code class="inline-code" dir="ltr">mvn dependency:tree</code> لما مكتبتين يسحبوا نسخ مختلفة من نفس الـ <code class="inline-code" dir="ltr">dependency</code>.</p>
+<h2 id="شرح-بصري">شرح بصري</h2>
+<figure class="diagram-block"><div class="diagram-label">مخطط <span dir="ltr">Mermaid</span></div><pre class="code-block mermaid-source" dir="ltr"><code>flowchart TD
+    A[validate] --&gt; B[compile]
+    B --&gt; C[test]
+    C --&gt; D[package]
+    D --&gt; E[verify]
+    E --&gt; F[install]
+    C --&gt; C1[Surefire runs tests]
+    B --&gt; B1[compiler plugin compiles src/main/java]
+    D --&gt; D1[JAR created in target/]</code></pre></figure>
+<p>مراحل <code class="inline-code" dir="ltr">Maven</code> بتمشي بالترتيب. لما تطلب <code class="inline-code" dir="ltr">package</code> ده معناه إن <code class="inline-code" dir="ltr">Maven</code> كمان هيشغّل <code class="inline-code" dir="ltr">validate</code> و<code class="inline-code" dir="ltr">compile</code> و<code class="inline-code" dir="ltr">test</code> الأول. عشان كده اختبار فاشل بيوقف عملية packaging.</p>
+<h2 id="gradle-كبديل"><code class="inline-code" dir="ltr">Gradle</code> كبديل</h2>
+<p><strong><code class="inline-code" dir="ltr">Gradle</code></strong> أداة <code class="inline-code" dir="ltr">build</code> تانية مشهورة لـ <code class="inline-code" dir="ltr">Java</code>. بدل <code class="inline-code" dir="ltr">pom.xml</code>، بتستخدم <code class="inline-code" dir="ltr">build.gradle</code> (Groovy) أو <code class="inline-code" dir="ltr">build.gradle.kts</code> (Kotlin). <code class="inline-code" dir="ltr">Gradle</code> ممكن يكون مرن وسريع جدًا، وفرق كتير بتستخدمه.</p>
+<p>في الكورس ده هنستخدم <code class="inline-code" dir="ltr">Maven</code> بس، فكل الأوامر اللي هتشوفها أوامر <code class="inline-code" dir="ltr">Maven</code>. لو دخلت مشروع <code class="inline-code" dir="ltr">Gradle</code> بعدين، المفاهيم هتبقى مترابطة: <code class="inline-code" dir="ltr">dependencies</code> و<code class="inline-code" dir="ltr">repositories</code> و<code class="inline-code" dir="ltr">build</code> tasks وwrappers (<code class="inline-code" dir="ltr">gradlew</code>) نفس الأفكار بصيغة مختلفة.</p>
+<h2 id="lab-عملي-حول-برنامج-صغير-لمشروع-maven">Lab عملي — حوّل برنامج صغير لمشروع <code class="inline-code" dir="ltr">Maven</code></h2>
+<p><strong>الهدف.</strong> تحوّل برنامج <code class="inline-code" dir="ltr">Java</code> عادي لمشروع <code class="inline-code" dir="ltr">Maven</code> قياسي وتثبت إنك تقدر تبنيه وتشغّله بأوامر <code class="inline-code" dir="ltr">Maven</code>.</p>
+<p><strong>المتطلبات.</strong></p>
+<ul><li>استخدم <code class="inline-code" dir="ltr">Maven</code> directory layout القياسي.</li><li>اعمل <code class="inline-code" dir="ltr">pom.xml</code> صحيح ومتظبط على <code class="inline-code" dir="ltr">Java</code> 25.</li><li>ضيف <code class="inline-code" dir="ltr">dependency</code> واحدة (مثلًا <code class="inline-code" dir="ltr">H2</code> كممارسة) وتأكد إن <code class="inline-code" dir="ltr">mvn dependency:tree</code> بيظهرها.</li><li>اعمل <code class="inline-code" dir="ltr">compile</code> وشغّل التطبيق بأوامر <code class="inline-code" dir="ltr">Maven</code>.</li></ul>
+<p><strong>الخطوات.</strong></p>
+<ol><li>اعمل فولدر اسمه <code class="inline-code" dir="ltr">maven-lab</code> وضيف <code class="inline-code" dir="ltr">pom.xml</code> مبني على المثال.</li><li>اعمل <code class="inline-code" dir="ltr">src/main/java/com/example/lab/Main.java</code> فيه <code class="inline-code" dir="ltr">main</code> <code class="inline-code" dir="ltr">method</code> تطبع سطرين.</li><li>شغّل <code class="inline-code" dir="ltr">mvn -q clean compile</code> وصلّح أي غلط في الفولدرات أو الـ <code class="inline-code" dir="ltr">package</code>.</li><li>شغّل البرنامج بـ <code class="inline-code" dir="ltr">java -cp target/classes com.example.lab.Main</code>.</li><li>ضيف <code class="inline-code" dir="ltr">dependency</code> بتاعة <code class="inline-code" dir="ltr">H2</code> في <code class="inline-code" dir="ltr">pom.xml</code> وشغّل <code class="inline-code" dir="ltr">mvn dependency:tree</code>.</li><li>شغّل <code class="inline-code" dir="ltr">mvn clean package</code> وبص جوه فولدر <code class="inline-code" dir="ltr">target/</code> تشوف <code class="inline-code" dir="ltr">Maven</code> طلع إيه.</li></ol>
+<p><strong>إزاي تشغّل وتتحقق.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">mvn -q clean compile
+java -cp target/classes com.example.lab.Main
+mvn dependency:tree
+mvn clean package</code></pre></div>
+<p><strong>السلوك أو الخرج المتوقع.</strong> البرنامج يطبع السطرين بتوعك. <code class="inline-code" dir="ltr">dependency:tree</code> تظهر <code class="inline-code" dir="ltr">dependency</code> بتاعة <code class="inline-code" dir="ltr">H2</code>. وفولدر <code class="inline-code" dir="ltr">target/</code> يبقى فيه compiled <code class="inline-code" dir="ltr">classes</code> وملف <code class="inline-code" dir="ltr">JAR</code>.</p>
+<p><strong>تلميحات.</strong></p>
+<details class="content-details"><summary>تلميح 1</summary><div class="details-body"><p>لو <code class="inline-code" dir="ltr">Maven</code> قال إنه مش لاقي الكلاس بتاعك، راجع إعلان الـ <code class="inline-code" dir="ltr">package</code> ومسار الفولدرات يطابقوه بالظبط: <code class="inline-code" dir="ltr">com.example.lab</code> معناها <code class="inline-code" dir="ltr">com/example/lab</code>.</p></div></details>
+<details class="content-details"><summary>تلميح 2</summary><div class="details-body"><p>استخدم <code class="inline-code" dir="ltr">mvn -v</code> عشان تتأكد إن <code class="inline-code" dir="ltr">Maven</code> متثبت وبيستخدم أنهي نسخة <code class="inline-code" dir="ltr">Java</code>.</p></div></details>
+<details class="content-details"><summary>تلميح 3</summary><div class="details-body"><p>لو تنزيل <code class="inline-code" dir="ltr">dependency</code> فشل، راجع اتصال الإنترنت وإحداثيات الـ <code class="inline-code" dir="ltr">dependency</code> (groupId, artifactId, version). غلطة في version سبب شائع.</p></div></details>
+<h2 id="تمارين">تمارين</h2>
+<p>جرّب التمارين دي قبل ما تقرأ أي إجابات. مفيش حلول متضمنة في الفصل ده (شوف <code class="inline-code" dir="ltr">../exercises/exercise-solutions-policy.md</code>).</p>
+<h3 id="سهل-وصل-عناصر-الـ-pom">سهل — وصّل عناصر الـ <code class="inline-code" dir="ltr">POM</code></h3>
+<p>وصّل كل عنصر في <code class="inline-code" dir="ltr">POM</code> بوظيفته: <code class="inline-code" dir="ltr">groupId</code>, <code class="inline-code" dir="ltr">artifactId</code>, <code class="inline-code" dir="ltr">version</code>, <code class="inline-code" dir="ltr">dependencies</code>, <code class="inline-code" dir="ltr">properties</code>. اكتب جملة واحدة لكل عنصر.</p>
+<h3 id="متوسط-توقع-أوامر-الـ-lifecycle">متوسط — توقّع أوامر الـ lifecycle</h3>
+<p>لكل أمر، قول أنهي phases مهمة بتشتغل قبله: <code class="inline-code" dir="ltr">mvn compile</code>, <code class="inline-code" dir="ltr">mvn test</code>, <code class="inline-code" dir="ltr">mvn package</code>. أنهي واحد فيهم بيشغل unit <code class="inline-code" dir="ltr">tests</code>؟</p>
+<h3 id="تحدي-حل-تعارض-versions">تحدّي — حل تعارض versions</h3>
+<p>مشروعك بيعتمد على <code class="inline-code" dir="ltr">library</code> A و<code class="inline-code" dir="ltr">library</code> B. A بتستخدم <code class="inline-code" dir="ltr">commons-lang3</code> نسخة 3.12.0، وB بتستخدم 3.14.0. استخدم <code class="inline-code" dir="ltr">mvn dependency:tree</code> (خرج تخيلي) واشرح إزاي تكتشف التعارض وإيه خطوة آمنة بعدها.</p>
+<h3 id="مراجعة-رجوع-لمسار-jdbc-فصل-15">مراجعة — رجوع لمسار <code class="inline-code" dir="ltr">JDBC</code> (فصل 15)</h3>
+<p>اكتب خطوات <code class="inline-code" dir="ltr">JDBC</code> من فتح connection لحد قفل الموارد. فين <code class="inline-code" dir="ltr">dependency</code> بتاعت <code class="inline-code" dir="ltr">Maven</code> تدخل في الصورة دي؟</p>
+<h2 id="اختبار-سريع">اختبار سريع</h2>
+<p>جاوب على كل الأسئلة قبل ما تفتح الإجابات.</p>
+<ol><li><code class="inline-code" dir="ltr">Maven</code> بيحل مشكلة إيه أوامر <code class="inline-code" dir="ltr">javac</code> اليدوية ما بتحلهاش كويس؟</li><li>إيه هي <code class="inline-code" dir="ltr">Maven</code> coordinates؟</li><li>توقّع النتيجة: أنت شغّلت <code class="inline-code" dir="ltr">mvn package</code> واختبار واحد فشل. هل <code class="inline-code" dir="ltr">Maven</code> هيعمل <code class="inline-code" dir="ltr">JAR</code>؟</li><li>دور على الـ bug: ملف فيه <code class="inline-code" dir="ltr">package com.example.demo;</code> لكنه متخزن في <code class="inline-code" dir="ltr">src/main/java/App.java</code>. إيه الغلط؟</li><li>إيه هي transitive <code class="inline-code" dir="ltr">dependency</code>؟</li><li>ليه <code class="inline-code" dir="ltr">Maven Wrapper</code> مفيد للفريق؟</li><li>إيه الفرق بين scope <code class="inline-code" dir="ltr">compile</code> وscope <code class="inline-code" dir="ltr">test</code>؟</li><li>أنهي command بيظهر <code class="inline-code" dir="ltr">dependency</code> graph؟</li></ol>
+<details class="content-details"><summary>الإجابات</summary><div class="details-body"><ol><li><code class="inline-code" dir="ltr">Maven</code> بيؤتمت إدارة <code class="inline-code" dir="ltr">dependencies</code>، وهيكل المشروع القياسي، والـ compilation، والاختبارات، والـ packaging، وبناءات قابلة للتكرار على أجهزة مختلفة.</li><li>الـ coordinates بتعرّف artifact: عادةً <code class="inline-code" dir="ltr">groupId</code> و<code class="inline-code" dir="ltr">artifactId</code> و<code class="inline-code" dir="ltr">version</code>.</li><li>لا. phase الـ <code class="inline-code" dir="ltr">test</code> بتشتغل قبل <code class="inline-code" dir="ltr">package</code>، فاختبار فاشل بيوقف الـ <code class="inline-code" dir="ltr">build</code> والـ <code class="inline-code" dir="ltr">package</code> ما بيتعملش.</li><li>مسار الفولدرات مش مطابق للـ <code class="inline-code" dir="ltr">package</code>. المفروض الملف يبقى في <code class="inline-code" dir="ltr">src/main/java/com/example/demo/App.java</code>.</li><li>الـ transitive <code class="inline-code" dir="ltr">dependency</code> هي <code class="inline-code" dir="ltr">library</code> <code class="inline-code" dir="ltr">dependency</code> مباشرة من <code class="inline-code" dir="ltr">dependencies</code> بتاعتك محتاجاها؛ <code class="inline-code" dir="ltr">Maven</code> بينزلها تلقائيًا.</li><li>لأنه بيضمن إن كل الناس تستخدم نفس نسخة <code class="inline-code" dir="ltr">Maven</code>، وده بيقلل اختلافات "works on my machine" في البناء.</li><li><code class="inline-code" dir="ltr">dependencies</code> بتاعة <code class="inline-code" dir="ltr">compile</code> متاحة لكود main والاختبارات (وغالبًا بتتضمّن حسب الحاجة)؛ أما <code class="inline-code" dir="ltr">dependencies</code> بتاعة <code class="inline-code" dir="ltr">test</code> فمتاحة بس لعمل <code class="inline-code" dir="ltr">compile</code> وتشغيل الاختبارات.</li><li><code class="inline-code" dir="ltr">mvn dependency:tree</code>.</li></ol></div></details>
+<h2 id="ملخص-الفصل">ملخص الفصل</h2>
+<ul><li>أداة <code class="inline-code" dir="ltr">build</code> بتؤتمت compilation والاختبارات وpackaging وإدارة <code class="inline-code" dir="ltr">dependencies</code>.</li><li><code class="inline-code" dir="ltr">Maven</code> بيستخدم <code class="inline-code" dir="ltr">pom.xml</code> وcoordinates وconventions عشان يخلي الـ builds قابلة للتكرار.</li><li>الهيكل القياسي (<code class="inline-code" dir="ltr">src/main/java</code>, <code class="inline-code" dir="ltr">src/test/java</code>, <code class="inline-code" dir="ltr">target/</code>) بيخلّي <code class="inline-code" dir="ltr">Maven</code> يشتغل بأقل إعداد.</li><li>الـ <code class="inline-code" dir="ltr">dependencies</code> ممكن تبقى مباشرة أو transitive وبتتخزن في local <code class="inline-code" dir="ltr">repository</code>.</li><li><code class="inline-code" dir="ltr">Maven</code> lifecycle phases بتمشي بالترتيب؛ <code class="inline-code" dir="ltr">mvn package</code> بيشمل compilation والاختبارات.</li><li>أوامر مفيدة تشمل <code class="inline-code" dir="ltr">mvn clean</code> و<code class="inline-code" dir="ltr">mvn test</code> و<code class="inline-code" dir="ltr">mvn package</code> و<code class="inline-code" dir="ltr">mvn dependency:tree</code>.</li><li><code class="inline-code" dir="ltr">Gradle</code> بديل، لكن الكورس ده بيستخدم أوامر <code class="inline-code" dir="ltr">Maven</code> بس.</li></ul>
+<h2 id="checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</h2>
+<ul><li>[ ] أقدر أشرح ليه أداة <code class="inline-code" dir="ltr">build</code> مطلوبة أكتر من أوامر <code class="inline-code" dir="ltr">javac</code> اليدوية.</li><li>[ ] أقدر أقرأ العناصر الأساسية في ملف <code class="inline-code" dir="ltr">pom.xml</code>.</li><li>[ ] أقدر أشرح coordinates وlocal <code class="inline-code" dir="ltr">repository</code> وtransitive <code class="inline-code" dir="ltr">dependencies</code>.</li><li>[ ] أقدر أحط ملفات المصدر في <code class="inline-code" dir="ltr">Maven</code> directory layout القياسي.</li><li>[ ] أقدر أوصف علاقة <code class="inline-code" dir="ltr">Maven</code> lifecycle phases بالأوامر الشائعة.</li><li>[ ] أقدر أشغّل أوامر <code class="inline-code" dir="ltr">Maven</code> الأساسية وأفسر أخطاء <code class="inline-code" dir="ltr">build</code> بسيطة.</li><li>[ ] أقدر أميّز <code class="inline-code" dir="ltr">Gradle</code> كبديل من غير ما أستخدم أوامره في الكورس ده.</li></ul>
+<h2 id="الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</h2>
+<p>دلوقتي أنت تقدر تبني وتشغّل مشاريع <code class="inline-code" dir="ltr">Maven</code>. يبقى جاهز تستخدم <code class="inline-code" dir="ltr">framework</code> حقيقي. <a href="17-spring-framework-fundamentals.html">فصل 17 — أساسيات undefined undefined</a> هيقدّم <code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">container</code> و<code class="inline-code" dir="ltr">dependency</code> injection، باستخدام مشروع <code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">Maven</code> عادي عشان تشوف <code class="inline-code" dir="ltr">Spring</code> بيعمل إيه قبل ما <code class="inline-code" dir="ltr">Spring Boot</code> يضيف الأتمتة.</p>
+<h2 id="مصادر-إضافية">مصادر إضافية</h2>
+<ul><li><a href="https://maven.apache.org/guides/getting-started/index.html" target="_blank" rel="noopener">undefined — Getting Started Guide</a> — مقدمة <code class="inline-code" dir="ltr">Maven</code> الرسمية.</li><li><a href="https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html" target="_blank" rel="noopener">undefined — Introduction to the undefined Lifecycle</a> — شرح رسمي للـ phases والـ lifecycles.</li><li><a href="https://maven.apache.org/pom.html" target="_blank" rel="noopener">undefined — undefined undefined</a> — مرجع كامل لعناصر <code class="inline-code" dir="ltr">pom.xml</code>.</li><li><a href="https://central.sonatype.com/" target="_blank" rel="noopener">undefined Central</a> — فهرس قابل للبحث لـ <code class="inline-code" dir="ltr">Maven</code> artifacts المنشورة.</li></ul>
+<hr>
+<h2 id="navigation">Navigation</h2>
+<ul><li><a href="15-jdbc-and-database-access.html">السابق: فصل 15 — undefined والوصول لقاعدة البيانات</a></li><li><a href="../index.html">صفحة الكورس الرئيسية</a></li><li><a href="17-spring-framework-fundamentals.html">التالي: فصل 17 — أساسيات undefined undefined</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="15-jdbc-and-database-access.html"><span class="pager-label">السابق</span><span class="pager-title">15 — JDBC والوصول للـ Database</span></a>
+            <a class="pager-link next" href="17-spring-framework-fundamentals.html"><span class="pager-label">التالي</span><span class="pager-title">17 — أساسيات Spring Framework</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</a>
+<a class="toc-link toc-l2" href="#أهداف-التعلم">أهداف التعلم</a>
+<a class="toc-link toc-l2" href="#الدروس">الدروس</a>
+<a class="toc-link toc-l3" href="#الدرس-161-ليه-maven-موجود-وإزاي-المشروع-بيتنظم">الدرس 16.1 — ليه Maven موجود وإزاي المشروع بيتنظم</a>
+<a class="toc-link toc-l3" href="#الدرس-162-الـ-dependencies-والـ-lifecycle-والأوامر-المفيدة">الدرس 16.2 — الـ Dependencies والـ lifecycle والأوامر المفيدة</a>
+<a class="toc-link toc-l2" href="#شرح-بصري">شرح بصري</a>
+<a class="toc-link toc-l2" href="#gradle-كبديل">Gradle كبديل</a>
+<a class="toc-link toc-l2" href="#lab-عملي-حول-برنامج-صغير-لمشروع-maven">Lab عملي — حوّل برنامج صغير لمشروع Maven</a>
+<a class="toc-link toc-l2" href="#تمارين">تمارين</a>
+<a class="toc-link toc-l3" href="#سهل-وصل-عناصر-الـ-pom">سهل — وصّل عناصر الـ POM</a>
+<a class="toc-link toc-l3" href="#متوسط-توقع-أوامر-الـ-lifecycle">متوسط — توقّع أوامر الـ lifecycle</a>
+<a class="toc-link toc-l3" href="#تحدي-حل-تعارض-versions">تحدّي — حل تعارض versions</a>
+<a class="toc-link toc-l3" href="#مراجعة-رجوع-لمسار-jdbc-فصل-15">مراجعة — رجوع لمسار JDBC (فصل 15)</a>
+<a class="toc-link toc-l2" href="#اختبار-سريع">اختبار سريع</a>
+<a class="toc-link toc-l2" href="#ملخص-الفصل">ملخص الفصل</a>
+<a class="toc-link toc-l2" href="#checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</a>
+<a class="toc-link toc-l2" href="#الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</a>
+<a class="toc-link toc-l2" href="#مصادر-إضافية">مصادر إضافية</a>
+<a class="toc-link toc-l2" href="#navigation">Navigation</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

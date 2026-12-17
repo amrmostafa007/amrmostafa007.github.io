@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>33 — تتعلم إيه بعد كده — Java Backend From Zero</title>
+  <meta name="description" content="33 — تتعلم إيه بعد كده - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="../setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item active" href="33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="../projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="../projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="../projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="../projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="../exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">33 — تتعلم إيه بعد كده</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="chapters/33-what-to-learn-next.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>الفصول</span>
+          </div>
+          <h1 id="فصل-33-تتعلم-إيه-بعد-كده">فصل 33 — تتعلم إيه بعد كده</h1>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>مستوى الصعوبة</strong></td><td>مبتدئ</td></tr><tr><td><strong>الوقت المتوقع</strong></td><td>1–2 ساعة (تقدير، مش وعد)</td></tr><tr><td><strong>المتطلبات قبل الفصل</strong></td><td><a href="32-final-capstone-project.html">الفصل 32 — مشروع Capstone النهائي</a></td></tr><tr><td><strong>بعد الفصل ده هتقدر</strong></td><td>يبقى عندك خطة عملية تكمل بيها التعلم بعد الكورس، مبنية على أهدافك وعلى learning <code class="inline-code" dir="ltr">loop</code> تقدر تستمر عليه.</td></tr></tbody></table></div>
+<h2 id="ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</h2>
+<p>إنك تخلص كورس ممكن يحسسك بإحساس غريب. انت بقى عارف أكتر بكتير من أول ما بدأت، لكن في نفس الوقت شايف قد إيه لسه فيه حاجات تتعلمها. الإحساس ده طبيعي. هدف الكورس ده عمره ما كان إنك تحفظ كل أداة؛ الهدف كان يبني لك أساس قوي يخليك تتعلم الحاجة اللي بعدها من غير ذعر.</p>
+<p>الفصل ده هيساعدك تحوّل الأساس ده لزخم. هتختار اتجاه، وتبني learning <code class="inline-code" dir="ltr">loop</code>، وتتجنب فخاخ شائعة بتخلّي المبتدئين يقفوا بعد بداية كويسة.</p>
+<h2 id="أهداف-التعلم">أهداف التعلم</h2>
+<p>بنهاية الفصل ده هتقدر:</p>
+<ol><li>توصف المهارات اللي اكتسبتها خلال الكورس ده بشكل واضح وملموس.</li><li>تختار اتجاه تعلم جاي بناءً على أهدافك.</li><li>تستخدم <code class="inline-code" dir="ltr">loop</code> بسيطة: <code class="inline-code" dir="ltr">build-read-feedback-reflect</code> علشان تفضل تتحسن.</li><li>تقيّم tutorials والـ documentation بعقل نقدي.</li><li>تخطط لمساهمات صغيرة في open source وportfolio مناسب لمبتدئ.</li><li>تعمل خطة استمرار واقعية لمدة 30 يوم و90 يوم.</li></ol>
+<h2 id="الدروس">الدروس</h2>
+<h3 id="الدرس-331-تقدر-تعمل-إيه-دلوقتي-وتروح-فين-بعد-كده">الدرس 33.1 — تقدر تعمل إيه دلوقتي وتروح فين بعد كده</h3>
+<p><strong>إيه المشكلة اللي ده بيحلها؟</strong> بعد كورس طويل، المتعلمين ساعات بيقللوا من اللي وصلوله أو يختاروا موضوع جاي بشكل عشوائي. خريطة واضحة بتخليك تتحرك بهدف.</p>
+<p><strong>ده بيشتغل إزاي؟ خطوة خطوة.</strong></p>
+<ol><li>بص ورا على الرحلة: انت مشيت من أساسيات البرمجة لـ <code class="inline-code" dir="ltr">Java</code>، و<code class="inline-code" dir="ltr">Git</code>، والويب/<code class="inline-code" dir="ltr">HTTP</code>، و<code class="inline-code" dir="ltr">SQL</code>، و<code class="inline-code" dir="ltr">Spring Boot</code> <code class="inline-code" dir="ltr">APIs</code>، وtesting، وsecurity، و<code class="inline-code" dir="ltr">Docker</code>/<code class="inline-code" dir="ltr">CI</code>، وأساسيات <code class="inline-code" dir="ltr">system design</code>.</li><li>اختار اتجاه جاي حسب هدفك:</li></ol>
+<ul><li><strong>تعمّق أكتر في <code class="inline-code" dir="ltr">Java</code>/<code class="inline-code" dir="ltr">Spring</code>:</strong> تعمق في collections، أساسيات <code class="inline-code" dir="ltr">JVM</code>، تفاصيل <code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">Security/Data</code> الداخلية، وperformance profiling.</li><li><strong><code class="inline-code" dir="ltr">Cloud/DevOps</code>:</strong> <code class="inline-code" dir="ltr">Linux</code>، networking، <code class="inline-code" dir="ltr">containers</code> أعمق، منصات cloud، monitoring.</li><li><strong>Distributed systems:</strong> أنظمة messaging، أنماط reliability، <code class="inline-code" dir="ltr">data</code> consistency، observability.</li><li><strong>Security:</strong> مواضيع <code class="inline-code" dir="ltr">OWASP</code>، secure coding، identity، threat modelling.</li><li><strong><code class="inline-code" dir="ltr">Data</code> engineering:</strong> تعمق <code class="inline-code" dir="ltr">SQL</code>، مفاهيم <code class="inline-code" dir="ltr">ETL</code>، <code class="inline-code" dir="ltr">data</code> modelling، streaming.</li><li><strong>Front <code class="inline-code" dir="ltr">end/web</code>:</strong> <code class="inline-code" dir="ltr">HTML</code>/<code class="inline-code" dir="ltr">CSS</code>/<code class="inline-code" dir="ltr">JavaScript</code> علشان تقدر تبني <code class="inline-code" dir="ltr">clients</code> لـ <code class="inline-code" dir="ltr">APIs</code> بتاعتك.</li></ul>
+<ol><li>اختار اتجاه واحد لمدة 30 يوم الجايين. تقدر تغيّره بعدين.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Learning <code class="inline-code" dir="ltr">path</code></strong> — سلسلة مواضيع مختارة علشان تدعم هدف معين.</li><li><strong>Portfolio</strong> — مجموعة صغيرة من المشاريع بتورّي إيه اللي تقدر تبنيه وتشرحه.</li><li><strong>Learning <code class="inline-code" dir="ltr">loop</code></strong> — دورة متكررة لتحسين المهارة عن طريق الممارسة والتأمل.</li></ul>
+<p><strong>مثال — اختيار اتجاه</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Goal: get a junior Java back-end job
+Next 30 days: deepen Spring Boot + tests + SQL
+Project: extend the capstone with pagination, search, and better tests</code></pre></div>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li><strong>تتعلم خمس اتجاهات مرة واحدة</strong> ← تقدم سطحي وإرهاق. الحل: اختار اتجاه رئيسي واحد لفترة قصيرة.</li><li><strong>تختار بناءً على الهَيب</strong> ← تدرس أدوات مش قادر تستخدمها دلوقتي. الحل: اختار بناءً على المشاريع اللي عايز تبنيها.</li></ul>
+<p><strong>تشبيه من الحياة اليومية.</strong> بعد ما تتعلم السواقة، مش بتتعلم سباق عربيات ونقل تقيل وتصليح موتوسيكلات في نفس الوقت. انت بتختار المهارة الجاية اللي تناسب المكان اللي عايز تروحه.</p>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> يستخدم ده؟</strong> كل كام شهر، علشان يقرر يتعلم إيه بعد كده بناءً على الشغل الحقيقي والفجوات اللي عنده.</p>
+<h3 id="الدرس-332-إزاي-تكمل-التعلم-من-غير-ما-تعلق">الدرس 33.2 — إزاي تكمل التعلم من غير ما تعلق</h3>
+<p><strong>إيه المشكلة اللي ده بيحلها؟</strong> كتير من المتعلمين بيقفوا بعد الكورس لأن ما عندهمش structure. الـ learning <code class="inline-code" dir="ltr">loop</code> بتخلّي التقدم ثابت.</p>
+<p><strong>ده بيشتغل إزاي؟ خطوة خطوة.</strong></p>
+<ol><li>استخدم الـ <code class="inline-code" dir="ltr">loop</code>: <strong><code class="inline-code" dir="ltr">build</code> -> read docs -> get feedback -> reflect</strong>.</li><li>اقرأ official documentation بطريقة فعالة: ابدأ بالـ overview، دور على قسم "getting started" أو <code class="inline-code" dir="ltr">reference</code>، شغّل أصغر مثال، وبعدين عدّله.</li><li>قيّم tutorials بعقل نقدي: شوف التاريخ، والإصدارات، والمصدر، وهل بيشرح ليه، وهل تقدر تعيد تنفيذه.</li><li>ساهم في open source بطرق صغيرة: أصلح docs، حسّن <code class="inline-code" dir="ltr">error</code> message، ضيف <code class="inline-code" dir="ltr">test</code> صغير، أو أعد إنتاج bug report.</li><li>احتفظ بـ learning <code class="inline-code" dir="ltr">log</code> وارجع لـ <a href="../progress-tracker.html">متتبع التقدم</a>.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Official documentation</strong> — المرجع الأساسي اللي مؤلفي الأداة أو المشروع نفسهم بيحافظوا عليه.</li><li><strong>Learning <code class="inline-code" dir="ltr">log</code></strong> — سجل قصير بتكتب فيه إيه اللي اتعلمته، وإيه اللي فشل، وإيه اللي هتجربه بعد كده.</li><li><strong>Feedback</strong> — معلومات بتيجي من ناس أو <code class="inline-code" dir="ltr">tests</code> أو code reviews أو مستخدمين وتوضحلك تحسن إزاي.</li></ul>
+<p><strong>مثال — خطة 30 يوم و90 يوم</strong></p>
+<div class="table-wrap"><table><thead><tr><th>الفترة</th><th>التركيز</th><th>أنشطة ملموسة</th></tr></thead><tbody><tr><td>الـ 30 يوم الجايين</td><td>تقوية الأساس</td><td>وسّع الـ capstone بميزتين؛ اكتب 10 <code class="inline-code" dir="ltr">tests</code>؛ اقرأ docs بتاعة <code class="inline-code" dir="ltr">Spring</code>/<code class="inline-code" dir="ltr">PostgreSQL</code> أسبوعيًا؛ احتفظ بـ learning <code class="inline-code" dir="ltr">log</code> 3 مرات في الأسبوع.</td></tr><tr><td>الـ 90 يوم الجايين</td><td>بناء الثقة</td><td>ابنِ مشروع صغير جديد واحد؛ اعمل مساهمتين صغيرتين في open source؛ اتدرّب على 6 شروحات interview؛ راجع الفصول الضعيفة من الكورس ده.</td></tr></tbody></table></div>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li><strong>القفز من tutorial للتاني</strong> ← تبقى فاكر المفاهيم لكن مش قادر تبني لوحدك. الحل: ابنِ مشروع صغير واستخدم tutorials بس لما تتعطل في مشكلة محددة.</li><li><strong>النسخ من غير فهم</strong> ← الكود يشتغل لحد ما يقع. الحل: اشرح كل تغيير بكلماتك واكتب <code class="inline-code" dir="ltr">test</code>.</li><li><strong>الخوف من الأخطاء</strong> ← تتجنب الممارسة. الحل: استخدم طريقة debugging من الفصل 9 وتعامل مع الأخطاء كمعلومات.</li></ul>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> يستخدم ده؟</strong> لما يتعلم مكتبة جديدة، أو يتحضر لمقابلات، أو يكبر في الشغل.</p>
+<h3 id="الدرس-333-portfolio-والمقابلات-والعادات-طويلة-المدى">الدرس 33.3 — Portfolio والمقابلات والعادات طويلة المدى</h3>
+<p><strong>إيه المشكلة اللي ده بيحلها؟</strong> المهارات محتاجة دليل وتواصل. الـ portfolio والشروحات الواضحة بيساعدوا الناس تشوف انت تقدر تعمل إيه.</p>
+<p><strong>ده بيشتغل إزاي؟ خطوة خطوة.</strong></p>
+<ol><li>ابنِ 2–3 مشاريع موثقة كويس. الجودة أهم من الكمية.</li><li>لكل مشروع، ضيف: <code class="inline-code" dir="ltr">README</code>، خطوات التشغيل، أمثلة <code class="inline-code" dir="ltr">API</code>، <code class="inline-code" dir="ltr">tests</code>، وإيه اللي اتعلمته.</li><li>جهّز للمقابلات بأنك تشرح المفاهيم بصوت عالي، وترسم <code class="inline-code" dir="ltr">design</code> بسيط على whiteboard، وتبقى فاهم كودك كويس.</li><li>ارجع لمواضيع قديمة من غير ما تعيد الكورس كله: اختار نقطة ضعف واحدة، اعمل تمرين صغير، وبعدين طبقها في مشروع.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Whiteboard <code class="inline-code" dir="ltr">design</code></strong> — شرح تصميم نظام بسيط على سبورة أو ورقة باستخدام مربعات وأسهم ومقايضات.</li><li><strong>Code walkthrough</strong> — شرح الكود بتاعك بيشتغل إزاي، سطر سطر أو ميزة ميزة.</li></ul>
+<p><strong>مثال — checklist للـ portfolio</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Project: Library Lending API
+- Clear README
+- Run locally and with Docker
+- Tests pass
+- 3 API examples
+- One design note: trade-offs and future improvements</code></pre></div>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li><strong>مشاريع كتير نصها مخلص</strong> ← مفيش دليل قوي. الحل: خلّص مشاريع أقل لكن بجودة أعلى.</li><li><strong>ما تعرفش تشرح كودك</strong> ← المقابلات تبقى مرهقة. الحل: اتدرّب على walkthrough مدته 5 دقائق للـ capstone بتاعك.</li></ul>
+<p><strong>تشبيه من الحياة اليومية.</strong> دفتر ورشة فيه كام قطعة متقفلة ومتعملة كويس أقنع بكتير من كومة أجزاء نصها متبني.</p>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> يستخدم ده؟</strong> لما تقدم على شغل، أو تكتب <code class="inline-code" dir="ltr">CV</code>، أو تتحضر لمقابلات تقنية.</p>
+<h2 id="شرح-بصري">شرح بصري</h2>
+<figure class="diagram-block"><div class="diagram-label">مخطط <span dir="ltr">Mermaid</span></div><pre class="code-block mermaid-source" dir="ltr"><code>flowchart LR
+    B[Build] --&gt; R[Read docs]
+    R --&gt; F[Get feedback]
+    F --&gt; Ref[Reflect]
+    Ref --&gt; B</code></pre></figure>
+<p>الـ learning <code class="inline-code" dir="ltr">loop</code> دي بتخلّيك تتحرك لقدام. ابنِ حاجة صغيرة، اقرأ official docs عشان تسد الفجوات، خد feedback من <code class="inline-code" dir="ltr">tests</code> أو من الناس، فكر في اللي تحسنه، وبعدين ابنِ تاني. الـ <code class="inline-code" dir="ltr">loop</code> أهم من إنك تلاقي "أفضل tutorial".</p>
+<h2 id="معمل-عملي-اكتب-خطة-الاستمرار-بتاعتك">معمل عملي — اكتب خطة الاستمرار بتاعتك</h2>
+<p><strong>الهدف.</strong> تعمل خطة تعلم شخصية لمدة 30 يوم و90 يوم.</p>
+<p><strong>المتطلبات.</strong></p>
+<ul><li>اختار اتجاه رئيسي واحد.</li><li>ضيف هدف مشروع واحد.</li><li>ضيف مصدرين documentation على الأقل.</li><li>ضيف عادة feedback واحدة وعادة reflection واحدة.</li></ul>
+<p><strong>الخطوات.</strong></p>
+<ol><li>انسخ القالب اللي تحت في ملاحظاتك.</li><li>املأ هدفك والاتجاه اللي اخترته.</li><li>اختار امتداد للـ capstone أو مشروع صغير جديد.</li><li>حدد جلسات أسبوعية قصيرة تقدر تلتزم بيها فعلًا.</li><li>ضيف تاريخ مراجعة عند اليوم 30.</li></ol>
+<p><strong>القالب.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">My main goal:
+My next direction (30 days):
+My 90-day direction:
+Project I will build/extend:
+Official docs I will read:
+How I will get feedback:
+How I will reflect:
+Weekly schedule:
+Day 30 review question:</code></pre></div>
+<p><strong>إزاي تشغّل وتتأكد.</strong> مفيش كود يتشغل. اتأكد إن خطتك محددة وصغيرة وليها مواعيد.</p>
+<p><strong>السلوك أو الناتج المتوقع.</strong> خطة مكتوبة تقدر تمشي عليها الأسبوع الجاي، مش مجرد أمنية غامضة.</p>
+<p><strong>تلميحات.</strong></p>
+<details class="content-details"><summary>تلميح 1</summary><div class="details-body"><p>لو انت مش متأكد، اختار "تعمّق أكتر في <code class="inline-code" dir="ltr">Java</code>/<code class="inline-code" dir="ltr">Spring</code>" ووسّع الـ capstone بتاعك. ده بيستخدم المهارات اللي لسه متدرب عليها.</p></div></details>
+<details class="content-details"><summary>تلميح 2</summary><div class="details-body"><p>خلّي الخطة قابلة للقياس: "اكتب 2 <code class="inline-code" dir="ltr">tests</code> كل أسبوع" أحسن من "أتحسن في testing".</p></div></details>
+<h2 id="تمارين">تمارين</h2>
+<p>جرّب التمارين دي قبل ما تقرأ أي إجابات. الحلول مش متضمنة في الفصل ده (شوف <code class="inline-code" dir="ltr">../exercises/exercise-solutions-policy.md</code>).</p>
+<h3 id="سهل-سمي-خطوتك-الجاية">سهل — سمّي خطوتك الجاية</h3>
+<p>اكتب اتجاه تعلم جاي واحد وسبب واحد يخليه مناسب لهدفك. <strong>السلوك المتوقع:</strong> السبب يكون ملموس (شغل، مشروع، فضول) والاتجاه يكون ضيق.</p>
+<h3 id="متوسط-قيم-tutorial">متوسط — قيّم tutorial</h3>
+<p>اختار tutorial لقيته على الإنترنت وقيّمه بخمس نقاط: التاريخ، الإصدارات، المصدر، جودة الشرح، إمكانية إعادة التنفيذ. <strong>السلوك المتوقع:</strong> تقدر تقول هل تثق فيه ولا لأ وليه.</p>
+<h3 id="تحدي-شرح-capstone-في-5-دقائق">تحدي — شرح capstone في 5 دقائق</h3>
+<p>جهّز شرح مدته 5 دقائق للـ capstone بتاعك: المشكلة، الـ architecture، <code class="inline-code" dir="ltr">endpoint</code> مهم واحد، bug واحد أصلحته، وتحسين واحد مستقبلي. <strong>السلوك المتوقع:</strong> شرحك يبقى واضح من غير ما تقرأ الكود سطر سطر.</p>
+<h3 id="مراجعة-عادة-debugging-الفصل-9">مراجعة — عادة debugging (الفصل 9)</h3>
+<p>اشرح هتتعامل إزاي مع bug في <code class="inline-code" dir="ltr">framework</code> جديد انت ما تعرفوش. <strong>السلوك المتوقع:</strong> تذكر قراءة الخطأ، إعادة إنتاجه، عزله، مراجعة docs، وعمل تغيير صغير واحد في كل مرة.</p>
+<h2 id="اختبار-سريع">اختبار سريع</h2>
+<p>حاول تجاوب على كل الأسئلة قبل ما تفتح الإجابات.</p>
+<ol><li>ليه طبيعي تحس إنك "لسه ما خلصتش" بعد ما تكمل الكورس ده؟</li><li>إيه الأربع خطوات في learning <code class="inline-code" dir="ltr">loop</code> اللي في الفصل ده؟</li><li>لقّي المشكلة: متعلم بيتفرج على tutorials كل يوم لمدة شهر لكنه ما بيبنيش أي حاجة. النتيجة المحتملة إيه؟</li><li>مشروع portfolio كويس لمبتدئ المفروض يحتوي إيه؟</li><li>إزاي تراجع مواضيع قديمة من غير ما تعيد الكورس كله؟</li><li>إيه مثال لمساهمة open source صغيرة مناسبة لمبتدئ؟</li><li>ليه شرح كودك نفسه مهارة مهمة في المقابلات؟</li></ol>
+<details class="content-details"><summary>الإجابات</summary><div class="details-body"><ol><li>لأن الكورس بيبني أساسيات، مش إتقانًا نهائيًا لكل حاجة؛ وإنك تشوف الأفق اللي بعده علامة تقدم.</li><li><code class="inline-code" dir="ltr">Build</code>، read docs، get feedback، reflect.</li><li>غالبًا هيتعرف على الأفكار لكنه هيلاقي صعوبة يطبقها لوحده؛ هو محتاج بناء فعلي وfeedback.</li><li><code class="inline-code" dir="ltr">README</code> واضح، خطوات تشغيل، features شغالة، <code class="inline-code" dir="ltr">tests</code>، وشرح قصير للقرارات أو الدروس المستفادة.</li><li>اختار موضوع ضعيف واحد، راجع الفصل بتاعه، اعمل تمرين صغير، وبعدين طبّقه في مشروع حقيقي.</li><li>تحسين documentation، أو إضافة <code class="inline-code" dir="ltr">test</code> صغير، أو إعادة إنتاج bug بشكل واضح كلها مساهمات صغيرة كويسة.</li><li>لأنه بيوضح إنك فاهم اللي بنيته، وتقدر تفكر في المقايضات، وتتواصل بوضوح مع فريق.</li></ol></div></details>
+<h2 id="ملخص-الفصل">ملخص الفصل</h2>
+<ul><li>دلوقتي بقى عندك أساس <code class="inline-code" dir="ltr">back-end</code> حقيقي لمبتدئ: <code class="inline-code" dir="ltr">Java</code>، ويب، <code class="inline-code" dir="ltr">SQL</code>، <code class="inline-code" dir="ltr">Spring Boot</code>، testing، security، delivery، وأساسيات <code class="inline-code" dir="ltr">design</code>.</li><li>الخطوة الجاية المفروض تناسب هدفك، مش الهَيب.</li><li>learning <code class="inline-code" dir="ltr">loop</code> بسيطة — <code class="inline-code" dir="ltr">build</code>, read docs, get feedback, reflect — بتحافظ على تقدم ثابت.</li><li>مشاريع صغيرة متخلصة، وlearning <code class="inline-code" dir="ltr">log</code>، وتأمل صادق أفضل من القفز بين tutorials.</li><li>مش لازم تعرف كل حاجة علشان تكون مفيد؛ محتاج أساسيات ثابتة وعادة تعلم كويسة.</li></ul>
+<h2 id="checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</h2>
+<ul><li>[ ] أقدر أوصف المهارات الأساسية اللي اكتسبتها في الكورس ده.</li><li>[ ] أقدر أختار اتجاه تعلم جاي واحد يناسب هدفي.</li><li>[ ] أقدر أمشي على learning <code class="inline-code" dir="ltr">loop</code>: <code class="inline-code" dir="ltr">build-read-feedback-reflect</code>.</li><li>[ ] أقدر أقيّم tutorial أو كورس بعقل نقدي.</li><li>[ ] أقدر أخطط لمساهمة open source صغيرة.</li><li>[ ] أقدر أحدد شكل portfolio فيه 2–3 مشاريع.</li><li>[ ] أقدر أكتب خطة استمرار لمدة 30 يوم و90 يوم.</li></ul>
+<h2 id="الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</h2>
+<p>ده الفصل الأخير. انت كملت مسار الكورس من أول خطوات البرمجة لحد تسليم capstone <code class="inline-code" dir="ltr">back-end</code>. ارجع لـ <a href="../index.html">صفحة الكورس الرئيسية</a> في أي وقت لما تحب تراجع الـ roadmap، أو تتابع تقدمك، أو تختار فصل تعيد قراءته.</p>
+<h2 id="مصادر-إضافية">مصادر إضافية</h2>
+<ul><li><a href="https://docs.oracle.com/en/java/" target="_blank" rel="noopener">Oracle undefined Documentation</a> — توثيق <code class="inline-code" dir="ltr">Java</code> الرسمي والدروس التعليمية.</li><li><a href="https://spring.io/projects/spring-boot" target="_blank" rel="noopener">undefined Documentation</a> — صفحة مشروع <code class="inline-code" dir="ltr">Spring Boot</code> الرسمية وروابط المرجع.</li><li><a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener">undefined Documentation</a> — المرجع الرسمي لـ <code class="inline-code" dir="ltr">PostgreSQL</code>.</li><li><a href="https://maven.apache.org/guides/" target="_blank" rel="noopener">undefined Documentation</a> — أدلة <code class="inline-code" dir="ltr">Maven</code> الرسمية.</li><li><a href="https://docs.docker.com/" target="_blank" rel="noopener">undefined Documentation</a> — أدلة <code class="inline-code" dir="ltr">Docker</code> الرسمية والمرجع.</li><li><a href="https://git-scm.com/doc" target="_blank" rel="noopener">undefined Documentation</a> — مرجع <code class="inline-code" dir="ltr">Git</code> الرسمي والكتاب.</li><li><a href="https://docs.junit.org/current/user-guide/" target="_blank" rel="noopener">undefined 5 User Guide</a> — توثيق <code class="inline-code" dir="ltr">JUnit</code> الرسمي.</li><li><a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">undefined Top Ten</a> — أشهر مخاطر أمان تطبيقات الويب.</li><li><a href="https://developer.mozilla.org/" target="_blank" rel="noopener">undefined Web Docs</a> — توثيق قوي لمنصة الويب لـ <code class="inline-code" dir="ltr">HTTP</code> وWeb <code class="inline-code" dir="ltr">APIs</code> وأساسيات <code class="inline-code" dir="ltr">front-end</code>.</li></ul>
+<hr>
+<h2 id="التنقل">التنقل</h2>
+<ul><li><a href="32-final-capstone-project.html">السابق: الفصل 32 — مشروع Capstone النهائي</a></li><li><a href="../index.html">صفحة الكورس الرئيسية</a></li><li><a href="../index.html">التالي: صفحة الكورس الرئيسية</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="32-final-capstone-project.html"><span class="pager-label">السابق</span><span class="pager-title">32 — المشروع النهائي Capstone</span></a>
+            <a class="pager-link next" href="../projects/index.html"><span class="pager-label">التالي</span><span class="pager-title">نظرة عامة على المشاريع</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</a>
+<a class="toc-link toc-l2" href="#أهداف-التعلم">أهداف التعلم</a>
+<a class="toc-link toc-l2" href="#الدروس">الدروس</a>
+<a class="toc-link toc-l3" href="#الدرس-331-تقدر-تعمل-إيه-دلوقتي-وتروح-فين-بعد-كده">الدرس 33.1 — تقدر تعمل إيه دلوقتي وتروح فين بعد كده</a>
+<a class="toc-link toc-l3" href="#الدرس-332-إزاي-تكمل-التعلم-من-غير-ما-تعلق">الدرس 33.2 — إزاي تكمل التعلم من غير ما تعلق</a>
+<a class="toc-link toc-l3" href="#الدرس-333-portfolio-والمقابلات-والعادات-طويلة-المدى">الدرس 33.3 — Portfolio والمقابلات والعادات طويلة المدى</a>
+<a class="toc-link toc-l2" href="#شرح-بصري">شرح بصري</a>
+<a class="toc-link toc-l2" href="#معمل-عملي-اكتب-خطة-الاستمرار-بتاعتك">معمل عملي — اكتب خطة الاستمرار بتاعتك</a>
+<a class="toc-link toc-l2" href="#تمارين">تمارين</a>
+<a class="toc-link toc-l3" href="#سهل-سمي-خطوتك-الجاية">سهل — سمّي خطوتك الجاية</a>
+<a class="toc-link toc-l3" href="#متوسط-قيم-tutorial">متوسط — قيّم tutorial</a>
+<a class="toc-link toc-l3" href="#تحدي-شرح-capstone-في-5-دقائق">تحدي — شرح capstone في 5 دقائق</a>
+<a class="toc-link toc-l3" href="#مراجعة-عادة-debugging-الفصل-9">مراجعة — عادة debugging (الفصل 9)</a>
+<a class="toc-link toc-l2" href="#اختبار-سريع">اختبار سريع</a>
+<a class="toc-link toc-l2" href="#ملخص-الفصل">ملخص الفصل</a>
+<a class="toc-link toc-l2" href="#checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</a>
+<a class="toc-link toc-l2" href="#الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</a>
+<a class="toc-link toc-l2" href="#مصادر-إضافية">مصادر إضافية</a>
+<a class="toc-link toc-l2" href="#التنقل">التنقل</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

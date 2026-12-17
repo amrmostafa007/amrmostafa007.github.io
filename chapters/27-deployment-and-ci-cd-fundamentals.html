@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>27 — أساسيات Deployment وCI/CD — Java Backend From Zero</title>
+  <meta name="description" content="27 — أساسيات Deployment وCI/CD - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="../setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item active" href="27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="../projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="../projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="../projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="../projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="../exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">27 — أساسيات Deployment وCI/CD</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="chapters/27-deployment-and-ci-cd-fundamentals.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>الفصول</span>
+          </div>
+          <h1 id="فصل-27-أساسيات-deployment-والـ-cicd">فصل 27 — أساسيات Deployment والـ <code class="inline-code" dir="ltr">CI/CD</code></h1>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>مستوى الصعوبة</strong></td><td>متوسط</td></tr><tr><td><strong>الوقت المتوقع</strong></td><td>5–7 ساعات (تقدير، مش وعد)</td></tr><tr><td><strong>المتطلبات قبل الفصل</strong></td><td><a href="10-git-and-github-fundamentals.html">الفصل 10 — أساسيات undefined وundefined</a>، <a href="16-build-tools-and-dependency-management.html">الفصل 16 — undefined Tools والـ undefined Management</a>، <a href="26-docker-and-containerization.html">الفصل 26 — undefined والـ Containerization</a></td></tr><tr><td><strong>بعد الفصل ده هتقدر</strong></td><td>إنك تشرح pipeline بسيط لـ <code class="inline-code" dir="ltr">CI/CD</code>، وتكتب <code class="inline-code" dir="ltr">GitHub Actions</code> workflow بسيط لمشروع <code class="inline-code" dir="ltr">Maven</code> <code class="inline-code" dir="ltr">Spring Boot</code>، وتوصف flow عملي وآمن للـ deployment.</td></tr></tbody></table></div>
+<h2 id="ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</h2>
+<p>إنك تبني المشروع على جهازك لوحده مش كفاية. الفرق محتاجة ثقة إن الكود بيشتغل بنفس الطريقة كل مرة يتبني فيها. من غير automation، الـ releases بتعتمد على الذاكرة: "هو أنا شغّلت الـ <code class="inline-code" dir="ltr">tests</code>؟ بنيت الفرع الصح؟ حطّيت الـ <code class="inline-code" dir="ltr">environment variable</code> الصح؟" البشر بينسوا. الـ automation لأ.</p>
+<p><code class="inline-code" dir="ltr">CI/CD</code> هو إننا نعمل automation للفحوصات والتسليم. يعني بنحوّل تاريخ <code class="inline-code" dir="ltr">Git</code> بتاعك لمسار واضح ومتكرر من تغيير الكود لحد ما يبقى software شغال. حتى لو انت شغال لوحدك، ده بيديك feedback أسرع وdeployments أقل كسرًا.</p>
+<p>الفصل ده عملي بشكل مقصود. هتفهم فكرة الـ pipeline الأساسية، وتكتب <code class="inline-code" dir="ltr">GitHub Actions</code> workflow حقيقي، وتفهم اختيارات الـ deployment من غير ما نغوص في <code class="inline-code" dir="ltr">Kubernetes</code>، لأنه موضوع كبير ومناسب لوقت لاحق.</p>
+<h2 id="أهداف-التعلم">أهداف التعلم</h2>
+<p>بنهاية الفصل ده هتقدر:</p>
+<ol><li>تعرّف <code class="inline-code" dir="ltr">CI</code> وcontinuous delivery وcontinuous deployment بلغة بسيطة.</li><li>توصف pipeline نموذجي من push لحد smoke <code class="inline-code" dir="ltr">test</code>.</li><li>تقرأ وتكتب <code class="inline-code" dir="ltr">GitHub Actions</code> workflow أساسي لمشروع <code class="inline-code" dir="ltr">Maven</code>.</li><li>تشرح إزاي secrets و<code class="inline-code" dir="ltr">branch</code> protection و<code class="inline-code" dir="ltr">PR</code> checks بيزودوا الأمان.</li><li>تقارن أهداف deployment بسيطة وتختار خيار مناسب لمبتدئ.</li><li>توصف health checks وrollback وخطوات troubleshooting أساسية في <code class="inline-code" dir="ltr">production</code>.</li></ol>
+<h2 id="الدروس">الدروس</h2>
+<h3 id="الدرس-271-يعني-إيه-cicd">الدرس 27.1 — يعني إيه <code class="inline-code" dir="ltr">CI/CD</code></h3>
+<p><strong>إيه المشكلة اللي ده بيحلها؟</strong> الـ builds والـ deployments اليدوية بطيئة وسهلة الغلط. <code class="inline-code" dir="ltr">CI/CD</code> بيعمل عملية موثوقة وممكن تتكرر.</p>
+<p><strong>ده بيشتغل إزاي؟ خطوة خطوة.</strong></p>
+<ol><li>مطور يعمل push للكود أو يفتح pull <code class="inline-code" dir="ltr">request</code>.</li><li><code class="inline-code" dir="ltr">CI</code> (Continuous Integration) يبني ويختبر التغيير أوتوماتيك.</li><li>الـ pipeline يعمل <code class="inline-code" dir="ltr">package</code> لـ artifact (زي <code class="inline-code" dir="ltr">JAR</code> أو <code class="inline-code" dir="ltr">container</code> <code class="inline-code" dir="ltr">image</code>).</li><li><code class="inline-code" dir="ltr">CD</code> يسلّم الـ artifact ده لبيئة معينة. الـ continuous delivery غالبًا معناها إن فيه موافقة بشرية قبل الـ release؛ أما continuous deployment فمعناها إن أي تغيير يعدّي الـ pipeline ممكن يروح <code class="inline-code" dir="ltr">production</code> أوتوماتيك.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">CI</code> (Continuous Integration)</strong> — إنك تبني وتختبر التغييرات أوتوماتيك بشكل متكرر.</li><li><strong>Continuous Delivery</strong> — إن السوفتوير يفضل جاهز للإصدار، وغالبًا مع خطوة موافقة يدوية.</li><li><strong>Continuous Deployment</strong> — إن أي تغيير يعدّي الـ pipeline يتعمله deploy أوتوماتيك.</li><li><strong>Pipeline</strong> — سلسلة خطوات أوتوماتيك.</li><li><strong>Artifact</strong> — ناتج <code class="inline-code" dir="ltr">build</code>، زي <code class="inline-code" dir="ltr">JAR</code> أو <code class="inline-code" dir="ltr">Docker</code> <code class="inline-code" dir="ltr">image</code>.</li><li><strong>Smoke <code class="inline-code" dir="ltr">test</code></strong> — فحص سريع يتأكد إن التطبيق اللي اتعمله deploy شغال بشكل أساسي.</li></ul>
+<p><strong>مثال — مراحل pipeline</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Push/PR -&gt; Build -&gt; Test -&gt; Package image -&gt; Push to registry -&gt; Deploy -&gt; Smoke test</code></pre></div>
+<p><strong>تشغّله إزاي.</strong> مفيش أمر هنا. ده بس النموذج الذهني لملف الـ workflow اللي تحت.</p>
+<p><strong>الناتج المتوقع.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">(no output)</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">Build/Test</code> بيمسك الكود المكسور بدري.</li><li><code class="inline-code" dir="ltr">Package</code> <code class="inline-code" dir="ltr">image</code> بيطلع الـ artifact اللي ينفع يتعمله deploy.</li><li>Registry بيخزن الـ <code class="inline-code" dir="ltr">image</code> (زي <code class="inline-code" dir="ltr">Docker</code> Hub أو <code class="inline-code" dir="ltr">GHCR</code> — <code class="inline-code" dir="ltr">GitHub</code> <code class="inline-code" dir="ltr">Container</code> Registry).</li><li>Smoke <code class="inline-code" dir="ltr">test</code> بيأكد إن الـ app بيرد بعد الـ deployment.</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>تعمل deploy من غير <code class="inline-code" dir="ltr">tests</code> ← كود مكسور يوصل للمستخدمين ← شغّل <code class="inline-code" dir="ltr">mvn verify</code> في <code class="inline-code" dir="ltr">CI</code>.</li><li>تفتكر إن <code class="inline-code" dir="ltr">CI</code> "للشركات الكبيرة بس" ← حتى المشاريع الفردية بتستفيد من الفحوصات الأوتوماتيك.</li></ul>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> يستخدم ده؟</strong> مع كل pull <code class="inline-code" dir="ltr">request</code> وكل release.</p>
+<h3 id="الدرس-272-github-actions-workflow">الدرس 27.2 — <code class="inline-code" dir="ltr">GitHub Actions</code> workflow</h3>
+<p><strong>إيه المشكلة اللي ده بيحلها؟</strong> محتاج طريقة واضحة تشغّل بيها <code class="inline-code" dir="ltr">build</code> و<code class="inline-code" dir="ltr">test</code> steps أوتوماتيك على <code class="inline-code" dir="ltr">GitHub</code>.</p>
+<p><strong>ده بيشتغل إزاي؟ خطوة خطوة.</strong></p>
+<ol><li>تعمل ملف <code class="inline-code" dir="ltr">YAML</code> جوه <code class="inline-code" dir="ltr">.github/workflows/</code>.</li><li>تختار الـ triggers باستخدام <code class="inline-code" dir="ltr">on</code>.</li><li>تعرّف jobs ونظام تشغيل الـ runner.</li><li>تضيف steps: checkout للكود، إعداد <code class="inline-code" dir="ltr">Java</code>، تشغيل <code class="inline-code" dir="ltr">Maven</code>.</li><li>تخزن القيم الحساسة في <code class="inline-code" dir="ltr">GitHub</code> Secrets.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">GitHub Actions</code></strong> — منصة automation المدمجة في <code class="inline-code" dir="ltr">GitHub</code>.</li><li><strong>Workflow</strong> — عملية أوتوماتيك متعرّفة في ملف <code class="inline-code" dir="ltr">YAML</code>.</li><li><strong>Job</strong> — مجموعة steps بتشتغل على runner.</li><li><strong>Runner</strong> — الجهاز اللي بينفذ الـ job.</li><li><strong>Secret</strong> — قيمة حساسة <code class="inline-code" dir="ltr">GitHub</code> بيخزنها وبيحقنها وقت التشغيل.</li></ul>
+<p><strong>مثال — <code class="inline-code" dir="ltr">.github/workflows/ci.yml</code></strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">yaml</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-yaml">name: CI
+
+on:
+  push:
+    branches: [&quot;main&quot;]
+  pull_request:
+    branches: [&quot;main&quot;]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build and test
+        run: mvn -B verify
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' &amp;&amp; github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Deploy (placeholder)
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          echo &quot;Deploy step goes here.&quot;
+          echo &quot;Example: build and push an image, then call your platform's deploy command.&quot;
+          echo &quot;Use a real deploy command from your hosting provider's official docs.&quot;</code></pre></div>
+<p><strong>تشغّله إزاي.</strong> اعمل <code class="inline-code" dir="ltr">commit</code> للملف ده، وادفعه لـ <code class="inline-code" dir="ltr">GitHub</code>، وافتح تبويب <strong>Actions</strong>.</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">git add .github/workflows/ci.yml
+git commit -m &quot;Add CI workflow&quot;
+git push</code></pre></div>
+<p><strong>الناتج المتوقع.</strong> في <code class="inline-code" dir="ltr">GitHub Actions</code>، الـ job اسمها <code class="inline-code" dir="ltr">build</code> هتظهر بخطوات خضراء. ولوج الـ <code class="inline-code" dir="ltr">build</code> هيكون فيه:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">[INFO] BUILD SUCCESS</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">on: push/pull_request</code> — بيشتغل على pushes وPRs على <code class="inline-code" dir="ltr">main</code>.</li><li><code class="inline-code" dir="ltr">actions/checkout@v4</code> — بينزل كود الـ <code class="inline-code" dir="ltr">repository</code>. اتأكد من نسخة الـ action الرسمية قبل الاستخدام.</li><li><code class="inline-code" dir="ltr">actions/setup-java@v4</code> — بيثبت <code class="inline-code" dir="ltr">Java</code>. و<code class="inline-code" dir="ltr">cache: maven</code> بيسرّع تحميل <code class="inline-code" dir="ltr">dependencies</code>. اتأكد من إصدار الـ action الحالي وإن <code class="inline-code" dir="ltr">Java</code> 25 متاح على الـ runner.</li><li><code class="inline-code" dir="ltr">mvn -B verify</code> — بيشغّل الاختبارات والفحوصات في batch mode (من غير تفاعل).</li><li><code class="inline-code" dir="ltr">needs: build</code> — الـ deploy مش هيشتغل غير لو <code class="inline-code" dir="ltr">build</code> نجحت.</li><li><code class="inline-code" dir="ltr">if: github.ref == ...</code> — الـ deploy بيشتغل بس على pushes لـ <code class="inline-code" dir="ltr">main</code>، مش على PRs.</li><li><code class="inline-code" dir="ltr">${{ secrets.DEPLOY_TOKEN }}</code> — بيقرأ secret بشكل آمن؛ متكتبش <code class="inline-code" dir="ltr">tokens</code> في الكود أبدًا.</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>تكتب secrets جوه ملفات الـ workflow ← secrets تتسرّب في تاريخ <code class="inline-code" dir="ltr">Git</code> ← استخدم <code class="inline-code" dir="ltr">GitHub</code> Secrets.</li><li>تشغّل deploy على pull <code class="inline-code" dir="ltr">requests</code> ← كود مش متراجع ممكن يتنشر ← قيّد deploy jobs بالفرع/الحدث الصح.</li></ul>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> يستخدم ده؟</strong> لأي مشروع فيه <code class="inline-code" dir="ltr">tests</code>. <code class="inline-code" dir="ltr">CI</code> هو الحد الأدنى الاحترافي.</p>
+<h3 id="الدرس-273-أساسيات-الـ-deployment-والتشغيل">الدرس 27.3 — أساسيات الـ Deployment والتشغيل</h3>
+<p><strong>إيه المشكلة اللي ده بيحلها؟</strong> بعد ما <code class="inline-code" dir="ltr">CI</code> تعدّي، محتاج توصّل التطبيق شغال بأمان للمستخدمين الحقيقيين، وتعرف تتصرف لما حاجة تغلط.</p>
+<p><strong>ده بيشتغل إزاي؟ خطوة خطوة.</strong></p>
+<ol><li>تختار deployment target.</li><li>تضبط <code class="inline-code" dir="ltr">environment variables</code>/secrets على المنصة.</li><li>تعمل deploy لـ <code class="inline-code" dir="ltr">JAR</code> أو <code class="inline-code" dir="ltr">container</code> <code class="inline-code" dir="ltr">image</code>.</li><li>تتأكد بـ health <code class="inline-code" dir="ltr">check/smoke</code> <code class="inline-code" dir="ltr">test</code>.</li><li>تراقب <code class="inline-code" dir="ltr">logs</code> والـ metrics؛ ولو في مشكلة تعمل rollback.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Deployment</strong> — إنك تخلي نسخة من التطبيق متاحة في بيئة معينة.</li><li><strong>Registry</strong> — خدمة تخزين لـ <code class="inline-code" dir="ltr">container</code> <code class="inline-code" dir="ltr">images</code>.</li><li><strong>Health check / readiness</strong> — <code class="inline-code" dir="ltr">endpoint</code> أو probe بيورّي هل التطبيق جاهز يستقبل traffic.</li><li><strong>Rollback</strong> — الرجوع لنسخة سابقة معروفة إنها سليمة.</li><li><strong>Rolling restart</strong> — استبدال <code class="inline-code" dir="ltr">instances</code> تدريجيًا عشان ما يحصلش downtime.</li></ul>
+<p><strong>مقارنة بسيطة بين أهداف deployment</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">PaaS (Render/Fly.io etc.)  Easy start, less server management, platform limits/cost.
+VPS + Docker Compose       More control, you manage OS/security/updates.
+Kubernetes                 Powerful for large-scale orchestration; later topic (not now).</code></pre></div>
+<p><strong>تشغّله إزاي.</strong> مفيش أمر واحد ينفع لكل الحالات؛ الـ deployment بيعتمد على الـ provider. flow شائع للصور بيكون كده:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">docker build -t ghcr.io/your-user/shop-api:1.0 .
+docker push ghcr.io/your-user/shop-api:1.0
+# Then run your provider's deploy command from official docs.</code></pre></div>
+<p><strong>الناتج المتوقع.</strong> smoke <code class="inline-code" dir="ltr">test</code> مفروض يأكد إن الـ app شغال:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">curl https://your-app.example.com/actuator/health</code></pre></div>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">{&quot;status&quot;:&quot;UP&quot;}</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">Build/push</code> <code class="inline-code" dir="ltr">image</code> بيخلّي نفس الـ artifact متاح بالضبط.</li><li>أمر deploy بتاع الـ provider بيشغّل الـ artifact ده مع <code class="inline-code" dir="ltr">config</code> بتاع <code class="inline-code" dir="ltr">production</code>.</li><li>Smoke <code class="inline-code" dir="ltr">test</code> بيأكد التوفر الأساسي بعد الإصدار.</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>مفيش خطة rollback ← أي deploy وحش يتحول لعطل طويل ← خلّي النسخة السابقة متاحة.</li><li>تستخدم admin <code class="inline-code" dir="ltr">tokens</code> في <code class="inline-code" dir="ltr">CI</code> مع إن <code class="inline-code" dir="ltr">tokens</code> أقل صلاحية تكفي ← لو اتسرّبت الضرر يبقى أكبر ← استخدم least privilege.</li></ul>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> يستخدم ده؟</strong> لما تطلق features، أو تصلح bugs في <code class="inline-code" dir="ltr">production</code>، أو تجهز <code class="inline-code" dir="ltr">services</code> جديدة.</p>
+<h2 id="شرح-بصري">شرح بصري</h2>
+<figure class="diagram-block"><div class="diagram-label">مخطط <span dir="ltr">Mermaid</span></div><pre class="code-block mermaid-source" dir="ltr"><code>flowchart LR
+    P[Push / PR] --&gt; B[Build]
+    B --&gt; T[Test: mvn -B verify]
+    T --&gt; PK[Package image]
+    PK --&gt; R[Push to registry]
+    R --&gt; D[Deploy]
+    D --&gt; S[Smoke test / health check]
+    S --&gt; M[Monitor logs and alerts]</code></pre></figure>
+<p>كل مرحلة هنا زي بوابة. لو الـ <code class="inline-code" dir="ltr">tests</code> فشلت، ممنوع يحصل packaging أو deployment. ولو الـ smoke <code class="inline-code" dir="ltr">test</code> فشل بعد الـ deploy، ساعتها تراجع <code class="inline-code" dir="ltr">logs</code> وترجع للنسخة السابقة.</p>
+<h2 id="معمل-عملي-ضيف-ci-للـ-repository-بتاعك">معمل عملي — ضيف <code class="inline-code" dir="ltr">CI</code> للـ <code class="inline-code" dir="ltr">repository</code> بتاعك</h2>
+<p><strong>الهدف.</strong> تضيف <code class="inline-code" dir="ltr">GitHub Actions</code> workflow يبني ويختبر تطبيق <code class="inline-code" dir="ltr">Spring Boot</code> بتاعك.</p>
+<p><strong>المتطلبات.</strong></p>
+<ul><li>ملف workflow في <code class="inline-code" dir="ltr">.github/workflows/ci.yml</code>.</li><li>إعداد <code class="inline-code" dir="ltr">Java</code> 25.</li><li>يشغّل <code class="inline-code" dir="ltr">mvn -B verify</code>.</li><li>job الـ deploy متقيّدة بـ pushes على <code class="inline-code" dir="ltr">main</code>.</li><li>مفيش secrets متخزنة جوه الـ repo.</li></ul>
+<p><strong>الخطوات.</strong></p>
+<ol><li>اعمل <code class="inline-code" dir="ltr">.github/workflows/ci.yml</code> بالمثال اللي فوق.</li><li>اتأكد إن المشروع بيبني locally عندك باستخدام <code class="inline-code" dir="ltr">mvn -B verify</code>.</li><li>اعمل push لفرع وافتح pull <code class="inline-code" dir="ltr">request</code>.</li><li>راقب تشغيل Actions واقرأ اللوجات.</li><li>ضيف <code class="inline-code" dir="ltr">test</code> فاشل بشكل متعمد locally، شوفه بيفشل، وبعدين أصلحه.</li><li>ضيف اسم <code class="inline-code" dir="ltr">repository</code> secret (من غير قيمته في الكود) ووثّق فين بيتستخدم.</li></ol>
+<p><strong>إزاي تشغّل وتتأكد.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">mvn -B verify
+git push</code></pre></div>
+<p>راجع تبويب Actions وشوف <code class="inline-code" dir="ltr">build</code> خضراء.</p>
+<p><strong>السلوك أو الناتج المتوقع.</strong> الـ pull <code class="inline-code" dir="ltr">requests</code> بتشغّل job الـ <code class="inline-code" dir="ltr">build</code>. والـ pushes على <code class="inline-code" dir="ltr">main</code> كمان بتخلّي job الـ <code class="inline-code" dir="ltr">deploy</code> مؤهلة للتشغيل.</p>
+<p><strong>تلميحات.</strong></p>
+<details class="content-details"><summary>تلميح 1</summary><div class="details-body"><p>لو Actions فشلت بسبب نسخة <code class="inline-code" dir="ltr">Java</code>، اتأكد إن <code class="inline-code" dir="ltr">java-version: '25'</code> متوافق مع إعدادات <code class="inline-code" dir="ltr">Java</code> في <code class="inline-code" dir="ltr">pom.xml</code>.</p></div></details>
+<details class="content-details"><summary>تلميح 2</summary><div class="details-body"><p>اقرأ أول خطأ حقيقي في اللوج، مش آخر سطر فيه "exit code 1".</p></div></details>
+<details class="content-details"><summary>تلميح 3</summary><div class="details-body"><p>لو عايز خطوة smoke <code class="inline-code" dir="ltr">test</code>، أمر بسيط زي <code class="inline-code" dir="ltr">curl -f https://.../actuator/health</code> هيخلي الـ job تفشل لو الـ <code class="inline-code" dir="ltr">endpoint</code> مش healthy.</p></div></details>
+<h2 id="تمارين">تمارين</h2>
+<p>جرّب التمارين دي قبل ما تقرأ أي إجابات. الحلول مش متضمنة في الفصل ده (شوف <code class="inline-code" dir="ltr">../exercises/exercise-solutions-policy.md</code>).</p>
+<h3 id="سهل-مصطلحات-ci">سهل — مصطلحات <code class="inline-code" dir="ltr">CI</code></h3>
+<p>عرّف <code class="inline-code" dir="ltr">CI</code> وartifact وrunner وsmoke <code class="inline-code" dir="ltr">test</code> بكلماتك.</p>
+<h3 id="متوسط-توقع-تشغيل-الـ-workflow">متوسط — توقّع تشغيل الـ workflow</h3>
+<p>أنهي jobs هتشتغل في الحالات دي: pull <code class="inline-code" dir="ltr">request</code> على <code class="inline-code" dir="ltr">main</code>؟ push على <code class="inline-code" dir="ltr">main</code>؟ push على feature <code class="inline-code" dir="ltr">branch</code>؟</p>
+<h3 id="تحدي-ضيف-خطوة-smoke-test">تحدي — ضيف خطوة smoke <code class="inline-code" dir="ltr">test</code></h3>
+<p>ضيف step تفحص <code class="inline-code" dir="ltr">/actuator/health</code> بعد الـ deployment. واشرح المفروض يحصل إيه لو فشلت.</p>
+<h3 id="مراجعة-docker-compose-الفصل-26">مراجعة — <code class="inline-code" dir="ltr">Docker</code> Compose (الفصل 26)</h3>
+<p>اشرح الفرق بين إنك تعمل deploy لـ <code class="inline-code" dir="ltr">JAR</code> مباشرة وبين إنك تعمل deploy لـ <code class="inline-code" dir="ltr">container</code> <code class="inline-code" dir="ltr">image</code>. أنهي واحد فيهم بيغلّف الـ <code class="inline-code" dir="ltr">runtime</code> <code class="inline-code" dir="ltr">environment</code>؟</p>
+<h2 id="اختبار-سريع">اختبار سريع</h2>
+<p>حاول تجاوب على كل الأسئلة قبل ما تفتح الإجابات.</p>
+<ol><li>إيه الفرق بين <code class="inline-code" dir="ltr">CI</code> وcontinuous delivery؟</li><li>توقّع: هل job الـ <code class="inline-code" dir="ltr">deploy</code> هتشتغل على pull <code class="inline-code" dir="ltr">request</code> في الـ workflow اللي فوق؟ ليه أو ليه لأ؟</li><li>لقّي الغلطة: workflow مكتوب فيها <code class="inline-code" dir="ltr">DEPLOY_TOKEN: &quot;abc123&quot;</code> جوه ملف <code class="inline-code" dir="ltr">YAML</code>. إيه الغلط؟</li><li>ليه <code class="inline-code" dir="ltr">mvn -B verify</code> مفيد في <code class="inline-code" dir="ltr">CI</code>؟</li><li>يعني إيه smoke <code class="inline-code" dir="ltr">test</code> بعد الـ deployment؟</li><li>مشكلة صغيرة: الـ deployment نجح لكن المستخدمين شايفين أخطاء. إيه أول 3 حاجات تفحصها؟</li><li>ليه <code class="inline-code" dir="ltr">Kubernetes</code> مش الاختيار الافتراضي في الفصل ده؟</li></ol>
+<details class="content-details"><summary>الإجابات</summary><div class="details-body"><ol><li><code class="inline-code" dir="ltr">CI</code> بيبني ويختبر التغييرات أوتوماتيك. أما continuous delivery فبيخلّي السوفتوير جاهز للإصدار وغالبًا بيضيف خطوة release متحكم فيها.</li><li>لأ. شرط <code class="inline-code" dir="ltr">if</code> بيطلب push على <code class="inline-code" dir="ltr">main</code>، وكمان الـ job معتمدة على نجاح <code class="inline-code" dir="ltr">build</code>.</li><li>الـ secret مكتوب بشكل صريح في source control. الصح إنه يتخزن في <code class="inline-code" dir="ltr">GitHub</code> Secrets ويتشار له بـ <code class="inline-code" dir="ltr">${{ secrets.DEPLOY_TOKEN }}</code>.</li><li>لأنه بيشغّل الـ <code class="inline-code" dir="ltr">build</code> والـ <code class="inline-code" dir="ltr">tests</code> في وضع <code class="inline-code" dir="ltr">non-interactive</code>، وده مناسب وموثوق للـ automation.</li><li>هو فحص سريع يتأكد إن التطبيق اللي اتعمله deploy شغال بشكل أساسي، زي استدعاء <code class="inline-code" dir="ltr">/actuator/health</code>.</li><li>افحص <code class="inline-code" dir="ltr">endpoint</code> الـ <code class="inline-code" dir="ltr">health/smoke</code>، وبعدين راجع <code class="inline-code" dir="ltr">logs</code> التطبيق، وبعدها اتأكد من <code class="inline-code" dir="ltr">environment variables</code>/secrets واتصال قاعدة البيانات.</li><li><code class="inline-code" dir="ltr">Kubernetes</code> قوي لكنه معقد. المبتدئ محتاج يفهم مفاهيم <code class="inline-code" dir="ltr">CI/CD</code> والـ deployment الأساسية الأول؛ وPaaS بسيط أو <code class="inline-code" dir="ltr">VPS</code> + Compose غالبًا كفاية.</li></ol></div></details>
+<h2 id="ملخص-الفصل">ملخص الفصل</h2>
+<ul><li><code class="inline-code" dir="ltr">CI/CD</code> بيعمل automation للبناء والاختبار وتسليم السوفتوير.</li><li><code class="inline-code" dir="ltr">GitHub Actions</code> workflows بتعرّف triggers وjobs وsteps وrunners في <code class="inline-code" dir="ltr">YAML</code>.</li><li><code class="inline-code" dir="ltr">mvn -B verify</code> أمر <code class="inline-code" dir="ltr">CI</code> قوي لمشاريع <code class="inline-code" dir="ltr">Maven</code>.</li><li>الـ secrets مكانها secret stores مش ملفات الـ workflow.</li><li>أهداف deployment البسيطة كفاية لمعظم مشاريع المبتدئين.</li><li>health checks والـ <code class="inline-code" dir="ltr">logs</code> وخطط rollback بتخلّي الـ deployments أأمن.</li></ul>
+<h2 id="checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</h2>
+<ul><li>[ ] أقدر أشرح <code class="inline-code" dir="ltr">CI</code> وcontinuous delivery وcontinuous deployment.</li><li>[ ] أقدر أوصف pipeline بسيط من push لحد smoke <code class="inline-code" dir="ltr">test</code>.</li><li>[ ] أقدر أكتب <code class="inline-code" dir="ltr">GitHub Actions</code> workflow بسيط لـ <code class="inline-code" dir="ltr">Maven</code>.</li><li>[ ] أقدر أشرح ليه secrets و<code class="inline-code" dir="ltr">branch</code> gating مهمين في الـ workflows.</li><li>[ ] أقدر أقارن بشكل عالي المستوى بين PaaS و<code class="inline-code" dir="ltr">VPS</code> مع <code class="inline-code" dir="ltr">Docker</code> Compose و<code class="inline-code" dir="ltr">Kubernetes</code>.</li><li>[ ] أقدر أوصف flow أساسي للـ rollback والـ troubleshooting.</li></ul>
+<h2 id="الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</h2>
+<p>بعد ما تطبيقك بقى متعمله deploy، السؤال اللي بعد كده: أداؤه عامل إزاي تحت الاستخدام الحقيقي؟ <a href="28-caching-and-performance-fundamentals.html">الفصل 28 — أساسيات Caching والـ Performance</a> هيبني على كل اللي اتعلمته لحد دلوقتي ويوضح الوقت بيروح فين جوه <code class="inline-code" dir="ltr">request</code>، وإزاي تعمل تحسينات أداء مدروسة ومحسوبة.</p>
+<h2 id="مصادر-إضافية">مصادر إضافية</h2>
+<ul><li><a href="https://docs.github.com/en/actions" target="_blank" rel="noopener">undefined Documentation</a> — توثيق <code class="inline-code" dir="ltr">GitHub Actions</code> الرسمي.</li><li><a href="https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions" target="_blank" rel="noopener">Workflow syntax for undefined</a> — المرجع الرسمي لصيغة <code class="inline-code" dir="ltr">YAML</code>.</li><li><a href="https://github.com/actions/setup-java" target="_blank" rel="noopener">undefined</a> — التوثيق الرسمي لـ <code class="inline-code" dir="ltr">setup-java</code> action.</li><li><a href="https://docs.spring.io/spring-boot/reference/deployment/index.html" target="_blank" rel="noopener">undefined - Deployment</a> — إرشادات <code class="inline-code" dir="ltr">Spring Boot</code> الرسمية للـ deployment.</li></ul>
+<hr>
+<h2 id="التنقل">التنقل</h2>
+<ul><li><a href="26-docker-and-containerization.html">السابق: الفصل 26 — undefined والـ Containerization</a></li><li><a href="../index.html">صفحة الكورس الرئيسية</a></li><li><a href="28-caching-and-performance-fundamentals.html">التالي: الفصل 28 — أساسيات Caching والـ Performance</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="26-docker-and-containerization.html"><span class="pager-label">السابق</span><span class="pager-title">26 — Docker والـ Containerization</span></a>
+            <a class="pager-link next" href="28-caching-and-performance-fundamentals.html"><span class="pager-label">التالي</span><span class="pager-title">28 — أساسيات Caching والـ Performance</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</a>
+<a class="toc-link toc-l2" href="#أهداف-التعلم">أهداف التعلم</a>
+<a class="toc-link toc-l2" href="#الدروس">الدروس</a>
+<a class="toc-link toc-l3" href="#الدرس-271-يعني-إيه-cicd">الدرس 27.1 — يعني إيه CI/CD</a>
+<a class="toc-link toc-l3" href="#الدرس-272-github-actions-workflow">الدرس 27.2 — GitHub Actions workflow</a>
+<a class="toc-link toc-l3" href="#الدرس-273-أساسيات-الـ-deployment-والتشغيل">الدرس 27.3 — أساسيات الـ Deployment والتشغيل</a>
+<a class="toc-link toc-l2" href="#شرح-بصري">شرح بصري</a>
+<a class="toc-link toc-l2" href="#معمل-عملي-ضيف-ci-للـ-repository-بتاعك">معمل عملي — ضيف CI للـ repository بتاعك</a>
+<a class="toc-link toc-l2" href="#تمارين">تمارين</a>
+<a class="toc-link toc-l3" href="#سهل-مصطلحات-ci">سهل — مصطلحات CI</a>
+<a class="toc-link toc-l3" href="#متوسط-توقع-تشغيل-الـ-workflow">متوسط — توقّع تشغيل الـ workflow</a>
+<a class="toc-link toc-l3" href="#تحدي-ضيف-خطوة-smoke-test">تحدي — ضيف خطوة smoke test</a>
+<a class="toc-link toc-l3" href="#مراجعة-docker-compose-الفصل-26">مراجعة — Docker Compose (الفصل 26)</a>
+<a class="toc-link toc-l2" href="#اختبار-سريع">اختبار سريع</a>
+<a class="toc-link toc-l2" href="#ملخص-الفصل">ملخص الفصل</a>
+<a class="toc-link toc-l2" href="#checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</a>
+<a class="toc-link toc-l2" href="#الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</a>
+<a class="toc-link toc-l2" href="#مصادر-إضافية">مصادر إضافية</a>
+<a class="toc-link toc-l2" href="#التنقل">التنقل</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

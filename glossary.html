@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قاموس المصطلحات — Java Backend From Zero</title>
+  <meta name="description" content="قاموس المصطلحات - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item active" href="glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="chapters/00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="chapters/01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="chapters/02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="chapters/03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="chapters/04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="chapters/05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="chapters/06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="chapters/07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="chapters/08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="chapters/09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="chapters/10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="chapters/11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="chapters/12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="chapters/13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="chapters/14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="chapters/15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="chapters/16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="chapters/17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="chapters/18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="chapters/19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="chapters/20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="chapters/21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="chapters/22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="chapters/23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="chapters/24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="chapters/25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="chapters/26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="chapters/27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="chapters/28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="chapters/29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="chapters/30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="chapters/31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="chapters/32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="chapters/33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">قاموس المصطلحات</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="glossary.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>البداية</span>
+          </div>
+          <h1 id="قاموس-المصطلحات-glossary">قاموس المصطلحات (Glossary)</h1>
+<p>ده قاموس بسيط للمصطلحات المهمة اللي هتقابلها في الكورس.</p>
+<p>لكل مصطلح هتلاقي: <strong>اسم المصطلح</strong>، و<strong>تعريف</strong> بسيط، و<strong>مثال</strong> قصير لما يكون مفيد، وكمان ظهر <strong>أول مرة فين</strong>.</p>
+<blockquote><p><strong>نصيحة:</strong> لو قابلتك كلمة مش واضحة، دور عليها هنا، وبعدين ارجع للفصل اللي ظهرت فيه أول مرة.</p></blockquote>
+<h2 id="فهرس-سريع">فهرس سريع</h2>
+<p><a href="#a">A</a> • <a href="#b">B</a> • <a href="#c">C</a> • <a href="#d">D</a> • <a href="#e">E</a> • <a href="#f">F</a> • <a href="#g">G</a> • <a href="#h">H</a> • <a href="#i">I</a> • <a href="#j">J</a> • <a href="#k">K</a> • <a href="#l">L</a> • <a href="#m">M</a> • <a href="#n">N</a> • <a href="#o">O</a> • <a href="#p">P</a> • <a href="#q">Q</a> • <a href="#r">R</a> • <a href="#s">S</a> • <a href="#t">T</a> • <a href="#u">U</a> • <a href="#v">V</a> • <a href="#w">W</a> • <a href="#x">X</a></p>
+<hr>
+<h2 id="a">A</h2>
+<h3 id="abstraction"><code class="inline-code" dir="ltr">Abstraction</code></h3>
+<p><strong>التعريف:</strong> إنك تخبّي التفاصيل اللي مش لازمة وتظهر بس اللي الشخص محتاجه عشان يستخدم الحاجة. <strong>مثال:</strong> تقدر تسوق عربية بالبدالات والدريكسيون من غير ما تكون فاهم المحرك شغال إزاي من جوه. <strong>أول ظهور:</strong> <a href="chapters/07-object-oriented-programming.html">فصل 07 — undefined</a></p>
+<h3 id="acid"><code class="inline-code" dir="ltr">ACID</code></h3>
+<p><strong>التعريف:</strong> مجموعة 4 خصائص بتخلّي معاملات الـ <code class="inline-code" dir="ltr">database</code> موثوقة: Atomicity وConsistency وIsolation وDurability. <strong>مثال:</strong> تحويل فلوس لازم يا ينجح بالكامل يا يفشل بالكامل — ما ينفعش نصه يحصل ونصه لأ. <strong>أول ظهور:</strong> <a href="chapters/14-database-design-and-normalization.html">فصل 14 — تصميم undefined والـ Normalization</a></p>
+<h3 id="api"><code class="inline-code" dir="ltr">API</code></h3>
+<p><strong>التعريف:</strong> اختصار Application Programming <code class="inline-code" dir="ltr">Interface</code> — وده طريقة متفق عليها يخلي برنامج يطلب من برنامج تاني يعمل حاجة أو يديه بيانات. <strong>مثال:</strong> تطبيق الطقس بيستخدم <code class="inline-code" dir="ltr">API</code> بتاعة خدمة طقس عشان يطلب حالة الجو النهارده. <strong>أول ظهور:</strong> <a href="chapters/12-http-and-rest-api-fundamentals.html">فصل 12 — أساسيات undefined وundefined</a></p>
+<h3 id="argument"><code class="inline-code" dir="ltr">Argument</code></h3>
+<p><strong>التعريف:</strong> القيمة الفعلية اللي بتبعتها للـ <code class="inline-code" dir="ltr">method</code> لما بتناديها. <strong>مثال:</strong> في <code class="inline-code" dir="ltr">greet(&quot;Amira&quot;)</code>، القيمة <code class="inline-code" dir="ltr">&quot;Amira&quot;</code> هي الـ <code class="inline-code" dir="ltr">argument</code>. <strong>أول ظهور:</strong> <a href="chapters/05-methods-and-code-organization.html">فصل 05 — undefined وتنظيم الكود</a></p>
+<h3 id="array"><code class="inline-code" dir="ltr">Array</code></h3>
+<p><strong>التعريف:</strong> حاوية حجمها ثابت بتشيل كذا قيمة من نفس النوع ورا بعض بترتيب. <strong>مثال:</strong> <code class="inline-code" dir="ltr">int[] scores = {10, 20, 30};</code> بيخزن 3 أرقام integers. <strong>أول ظهور:</strong> <a href="chapters/06-arrays-strings-and-basic-data-structures.html">فصل 06 — undefined وundefined وundefined Structures الأساسية</a></p>
+<h3 id="authentication"><code class="inline-code" dir="ltr">Authentication</code></h3>
+<p><strong>التعريف:</strong> إنك تثبت أنت مين. <strong>مثال:</strong> تسجيل الدخول بالإيميل والباسورد ده authentication. <strong>أول ظهور:</strong> <a href="chapters/23-authentication-and-authorization.html">فصل 23 — undefined وundefined</a></p>
+<h3 id="authorization"><code class="inline-code" dir="ltr">Authorization</code></h3>
+<p><strong>التعريف:</strong> تحديد المستخدم الموثّق ده مسموح له يعمل إيه. <strong>مثال:</strong> مستخدم عادي يقدر يشوف البروفايل بتاعه، بس الـ admin بس اللي يقدر يمسح مستخدمين. <strong>أول ظهور:</strong> <a href="chapters/23-authentication-and-authorization.html">فصل 23 — undefined وundefined</a></p>
+<h3 id="auto-configuration"><code class="inline-code" dir="ltr">Auto-configuration</code></h3>
+<p><strong>التعريف:</strong> ميزة في <code class="inline-code" dir="ltr">Spring Boot</code> بتجهّز أجزاء من التطبيق تلقائيًا بناءً على الـ <code class="inline-code" dir="ltr">libraries</code> والإعدادات اللي لاقيها. <strong>مثال:</strong> لو <code class="inline-code" dir="ltr">Spring Boot</code> شاف web <code class="inline-code" dir="ltr">dependency</code>، يقدر يجهّز web <code class="inline-code" dir="ltr">server</code> لوحده. <strong>أول ظهور:</strong> <a href="chapters/18-spring-boot-and-rest-apis.html">فصل 18 — undefined وundefined undefined</a></p>
+<h2 id="b">B</h2>
+<h3 id="bcrypt"><code class="inline-code" dir="ltr">BCrypt</code></h3>
+<p><strong>التعريف:</strong> خوارزمية hashing للباسوردات معمولة عشان تخزن الباسورد بشكل آمن عن طريق تحويله لقيمة صعب ترجعها للأصل. <strong>مثال:</strong> بدل ما النظام يخزن <code class="inline-code" dir="ltr">mypassword</code>، بيخزن <code class="inline-code" dir="ltr">BCrypt</code> hash زي <code class="inline-code" dir="ltr">$2a$10$...</code>. <strong>أول ظهور:</strong> <a href="chapters/23-authentication-and-authorization.html">فصل 23 — undefined وundefined</a></p>
+<h3 id="bean"><code class="inline-code" dir="ltr">Bean</code></h3>
+<p><strong>التعريف:</strong> <code class="inline-code" dir="ltr">object</code> الـ <code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">container</code> هو اللي بيعمله ويديره ويوصّله. <strong>مثال:</strong> <code class="inline-code" dir="ltr">UserService</code> معمول بطريقة <code class="inline-code" dir="ltr">Spring</code> تفهمها ممكن يبقى <code class="inline-code" dir="ltr">bean</code> والـ <code class="inline-code" dir="ltr">Spring</code> يحقنه في المكان اللي محتاجه. <strong>أول ظهور:</strong> <a href="chapters/17-spring-framework-fundamentals.html">فصل 17 — أساسيات undefined undefined</a></p>
+<h3 id="branch"><code class="inline-code" dir="ltr">Branch</code></h3>
+<p><strong>التعريف:</strong> خط شغل منفصل في <code class="inline-code" dir="ltr">Git</code> بيسمح لك تغيّر من غير ما تأثر على الخط الرئيسي لحد ما تكون جاهز. <strong>مثال:</strong> تعمل <code class="inline-code" dir="ltr">branch</code> اسمه <code class="inline-code" dir="ltr">feature/login</code> عشان تشتغل على login من غير ما تكسر <code class="inline-code" dir="ltr">main</code>. <strong>أول ظهور:</strong> <a href="chapters/10-git-and-github-fundamentals.html">فصل 10 — أساسيات undefined وundefined</a></p>
+<h3 id="build-tool"><code class="inline-code" dir="ltr">Build</code> tool</h3>
+<p><strong>التعريف:</strong> برنامج بيعمل تلقائيًا مهام المشروع المتكررة زي <code class="inline-code" dir="ltr">compile</code> للكود، وتشغيل <code class="inline-code" dir="ltr">tests</code>، وتجهيز التطبيق. <strong>مثال:</strong> <code class="inline-code" dir="ltr">Maven</code> يقدر يعمل <code class="inline-code" dir="ltr">compile</code> للمشروع وينزّل <code class="inline-code" dir="ltr">libraries</code> بأمر واحد. <strong>أول ظهور:</strong> <a href="chapters/16-build-tools-and-dependency-management.html">فصل 16 — undefined Tools وإدارة undefined</a></p>
+<h3 id="bytecode">Bytecode</h3>
+<p><strong>التعريف:</strong> التعليمات الوسيطة اللي الـ <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">compiler</code> بيطلعها واللي الـ <code class="inline-code" dir="ltr">JVM</code> يقدر يشغلها. <strong>مثال:</strong> <code class="inline-code" dir="ltr">javac</code> بيحوّل <code class="inline-code" dir="ltr">HelloWorld.java</code> لملف <code class="inline-code" dir="ltr">bytecode</code> اسمه <code class="inline-code" dir="ltr">HelloWorld.class</code>. <strong>أول ظهور:</strong> <a href="chapters/02-your-first-steps-with-programming.html">فصل 02 — أول خطواتك في البرمجة</a></p>
+<h2 id="c">C</h2>
+<h3 id="cache"><code class="inline-code" dir="ltr">Cache</code></h3>
+<p><strong>التعريف:</strong> مكان تخزين مؤقت وسريع لبيانات غالية أو بطيئة إنك تحسبها أو تجيبها تاني. <strong>مثال:</strong> تخزين قائمة منتجات مشهورة في الذاكرة عشان ما نروحش للـ <code class="inline-code" dir="ltr">database</code> كل مرة. <strong>أول ظهور:</strong> <a href="chapters/28-caching-and-performance-fundamentals.html">فصل 28 — أساسيات Caching والـ Performance</a></p>
+<h3 id="caching">Caching</h3>
+<p><strong>التعريف:</strong> أسلوب إنك تخزن وتعيد استخدام بيانات سبق إنك جبتها أو حسبتها عشان تزود السرعة. <strong>مثال:</strong> تعمل <code class="inline-code" dir="ltr">caching</code> لبروفايل مستخدم لفترة قصيرة فيقلل قراءات <code class="inline-code" dir="ltr">database</code> المتكررة. <strong>أول ظهور:</strong> <a href="chapters/28-caching-and-performance-fundamentals.html">فصل 28 — أساسيات Caching والـ Performance</a></p>
+<h3 id="cap-theorem"><code class="inline-code" dir="ltr">CAP</code> theorem</h3>
+<p><strong>التعريف:</strong> فكرة في <code class="inline-code" dir="ltr">system design</code> بتقول إن نظام بيانات موزّع يقدر يضمن كاملاً اتنين بس من تلاتة وقت network partition: Consistency وAvailability وPartition tolerance. <strong>مثال:</strong> وقت مشكلة في الشبكة، النظام ممكن يختار يفضل متاح بس يرجّع بيانات أقدم شوية. <strong>أول ظهور:</strong> <a href="chapters/31-backend-system-design-fundamentals.html">فصل 31 — أساسيات undefined System undefined</a></p>
+<h3 id="cicd"><code class="inline-code" dir="ltr">CI/CD</code></h3>
+<p><strong>التعريف:</strong> اختصار Continuous Integration / Continuous Delivery (أو Deployment) — ممارسات وأتمتة عشان تبني وتختبر وتطلق البرنامج بشكل منتظم. <strong>مثال:</strong> workflow على <code class="inline-code" dir="ltr">GitHub Actions</code> يشغّل <code class="inline-code" dir="ltr">tests</code> مع كل push وممكن يعمل deploy بعد ما يعدّوا. <strong>أول ظهور:</strong> <a href="chapters/27-deployment-and-ci-cd-fundamentals.html">فصل 27 — أساسيات Deployment وundefined</a></p>
+<h3 id="class"><code class="inline-code" dir="ltr">Class</code></h3>
+<p><strong>التعريف:</strong> <code class="inline-code" dir="ltr">blueprint</code> بيوصف البيانات والسلوك اللي الـ <code class="inline-code" dir="ltr">objects</code> من النوع ده هيكون عندها. <strong>مثال:</strong> <code class="inline-code" dir="ltr">Car</code> <code class="inline-code" dir="ltr">class</code> ممكن يعرّف <code class="inline-code" dir="ltr">fields</code> زي <code class="inline-code" dir="ltr">color</code> و<code class="inline-code" dir="ltr">methods</code> زي <code class="inline-code" dir="ltr">drive()</code>. <strong>أول ظهور:</strong> <a href="chapters/07-object-oriented-programming.html">فصل 07 — undefined</a></p>
+<h3 id="client"><code class="inline-code" dir="ltr">Client</code></h3>
+<p><strong>التعريف:</strong> برنامج بيطلب خدمة أو بيانات من برنامج تاني (<code class="inline-code" dir="ltr">server</code>). <strong>مثال:</strong> المتصفح بتاعك بيبقى <code class="inline-code" dir="ltr">client</code> لما يطلب صفحة ويب. <strong>أول ظهور:</strong> <a href="chapters/11-how-the-internet-and-web-work.html">فصل 11 — الإنترنت والويب بيشتغلوا إزاي</a></p>
+<h3 id="collection"><code class="inline-code" dir="ltr">Collection</code></h3>
+<p><strong>التعريف:</strong> <code class="inline-code" dir="ltr">object</code> في <code class="inline-code" dir="ltr">Java</code> بيجمّع كذا قيمة مع بعض، زي list أو set أو map. <strong>مثال:</strong> <code class="inline-code" dir="ltr">ArrayList&lt;String&gt;</code> يقدر يخزن أسماء كتير. <strong>أول ظهور:</strong> <a href="chapters/08-core-java-and-the-collections-framework.html">فصل 08 — Core undefined والـ undefined undefined</a></p>
+<h3 id="commit"><code class="inline-code" dir="ltr">Commit</code></h3>
+<p><strong>التعريف:</strong> لقطة محفوظة من التغييرات في <code class="inline-code" dir="ltr">Git</code> <code class="inline-code" dir="ltr">repository</code>، ومعاها رسالة بتوضح إيه اللي اتغير. <strong>مثال:</strong> <code class="inline-code" dir="ltr">git commit -m &quot;Add login validation&quot;</code> بيسجّل تغييراتك. <strong>أول ظهور:</strong> <a href="chapters/10-git-and-github-fundamentals.html">فصل 10 — أساسيات undefined وundefined</a></p>
+<h3 id="compiler"><code class="inline-code" dir="ltr">Compiler</code></h3>
+<p><strong>التعريف:</strong> برنامج بيترجم <code class="inline-code" dir="ltr">source code</code> لشكل تاني يقدر يشتغل أو يتعالج بعد كده. <strong>مثال:</strong> <code class="inline-code" dir="ltr">javac</code> بيعمل <code class="inline-code" dir="ltr">compile</code> لكود <code class="inline-code" dir="ltr">Java</code> ويحوّله لـ <code class="inline-code" dir="ltr">bytecode</code>. <strong>أول ظهور:</strong> <a href="chapters/02-your-first-steps-with-programming.html">فصل 02 — أول خطواتك في البرمجة</a></p>
+<h3 id="concurrency"><code class="inline-code" dir="ltr">Concurrency</code></h3>
+<p><strong>التعريف:</strong> التعامل مع أكتر من مهمة في أوقات متداخلة، وده ممكن يخلّيهم يبانوا كأنهم شغالين مع بعض. <strong>مثال:</strong> web <code class="inline-code" dir="ltr">server</code> بيخدم طلبات كتير من مستخدمين في نفس الوقت. <strong>أول ظهور:</strong> <a href="chapters/29-concurrency-and-asynchronous-programming.html">فصل 29 — undefined والبرمجة غير المتزامنة</a></p>
+<h3 id="container"><code class="inline-code" dir="ltr">Container</code></h3>
+<p><strong>التعريف:</strong> بيئة خفيفة ومعزولة بتشغّل تطبيق ومعاه <code class="inline-code" dir="ltr">dependencies</code> بتاعته. <strong>مثال:</strong> <code class="inline-code" dir="ltr">Docker</code> <code class="inline-code" dir="ltr">container</code> يقدر يشغّل <code class="inline-code" dir="ltr">PostgreSQL</code> من غير ما تثبّته مباشرة على جهازك. <strong>أول ظهور:</strong> <a href="chapters/26-docker-and-containerization.html">فصل 26 — undefined والـ Containerization</a></p>
+<h3 id="controller"><code class="inline-code" dir="ltr">Controller</code></h3>
+<p><strong>التعريف:</strong> مكوّن بيستقبل الطلبات اللي داخلة (غالبًا <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">requests</code>) ويرجع <code class="inline-code" dir="ltr">response</code>. <strong>مثال:</strong> <code class="inline-code" dir="ltr">@RestController</code> في <code class="inline-code" dir="ltr">Spring</code> بيتعامل مع <code class="inline-code" dir="ltr">GET /api/books</code>. <strong>أول ظهور:</strong> <a href="chapters/18-spring-boot-and-rest-apis.html">فصل 18 — undefined وundefined undefined</a></p>
+<h3 id="cors"><code class="inline-code" dir="ltr">CORS</code></h3>
+<p><strong>التعريف:</strong> اختصار <code class="inline-code" dir="ltr">Cross-Origin</code> Resource Sharing — قواعد في المتصفح بتحدد هل صفحة ويب من origin معين ينفع تكلم <code class="inline-code" dir="ltr">API</code> على origin تاني ولا لأ. <strong>مثال:</strong> <code class="inline-code" dir="ltr">frontend</code> شغال على <code class="inline-code" dir="ltr">localhost:3000</code> ممكن يحتاج إذن عشان ينادي <code class="inline-code" dir="ltr">API</code> على <code class="inline-code" dir="ltr">localhost:8080</code>. <strong>أول ظهور:</strong> <a href="chapters/24-security-fundamentals-for-backend-developers.html">فصل 24 — أساسيات Security لمطوري undefined</a></p>
+<h3 id="csrf"><code class="inline-code" dir="ltr">CSRF</code></h3>
+<p><strong>التعريف:</strong> اختصار <code class="inline-code" dir="ltr">Cross-Site</code> <code class="inline-code" dir="ltr">Request</code> Forgery — هجوم بيتم فيه خداع متصفح المستخدم عشان يبعت <code class="inline-code" dir="ltr">request</code> مش مقصود لموقع هو عامل له login فيه. <strong>مثال:</strong> صفحة خبيثة ممكن تحاول تبعت form لموقع البنك بتاعك باستخدام الـ <code class="inline-code" dir="ltr">session</code> اللي شغالة عندك. <strong>أول ظهور:</strong> <a href="chapters/24-security-fundamentals-for-backend-developers.html">فصل 24 — أساسيات Security لمطوري undefined</a></p>
+<h2 id="d">D</h2>
+<h3 id="debugger"><code class="inline-code" dir="ltr">Debugger</code></h3>
+<p><strong>التعريف:</strong> أداة بتخلّيك توقف البرنامج، وتبص على القيم، وتمشي في الكود خطوة خطوة عشان تلاقي المشاكل. <strong>مثال:</strong> تحط breakpoint وتشوف ليه <code class="inline-code" dir="ltr">total</code> بقى غلط. <strong>أول ظهور:</strong> <a href="chapters/09-errors-exceptions-and-debugging.html">فصل 09 — undefined وundefined والـ undefined</a></p>
+<h3 id="dependency"><code class="inline-code" dir="ltr">Dependency</code></h3>
+<p><strong>التعريف:</strong> كود خارجي مشروعك محتاجه عشان يشتغل. <strong>مثال:</strong> مشروعك ممكن يعتمد على <code class="inline-code" dir="ltr">PostgreSQL</code> <code class="inline-code" dir="ltr">JDBC</code> driver. <strong>أول ظهور:</strong> <a href="chapters/16-build-tools-and-dependency-management.html">فصل 16 — undefined Tools وإدارة undefined</a></p>
+<h3 id="dependency-injection-di"><code class="inline-code" dir="ltr">Dependency Injection</code> (<code class="inline-code" dir="ltr">DI</code>)</h3>
+<p><strong>التعريف:</strong> تقنية تصميم فيها الـ <code class="inline-code" dir="ltr">object</code> بياخد الحاجات اللي محتاجها من برّه بدل ما يعملها هو بنفسه. <strong>مثال:</strong> <code class="inline-code" dir="ltr">controller</code> يستقبل <code class="inline-code" dir="ltr">service</code> عن طريق <code class="inline-code" dir="ltr">constructor</code> بدل ما يستخدم <code class="inline-code" dir="ltr">new</code>. <strong>أول ظهور:</strong> <a href="chapters/17-spring-framework-fundamentals.html">فصل 17 — أساسيات undefined undefined</a></p>
+<h3 id="di"><code class="inline-code" dir="ltr">DI</code></h3>
+<p><strong>التعريف:</strong> اختصار <code class="inline-code" dir="ltr">Dependency Injection</code>. <strong>مثال:</strong> <code class="inline-code" dir="ltr">Spring</code> بيستخدم <code class="inline-code" dir="ltr">DI</code> عشان يدي <code class="inline-code" dir="ltr">service</code> الـ <code class="inline-code" dir="ltr">repository</code> اللي محتاجه. <strong>أول ظهور:</strong> <a href="chapters/17-spring-framework-fundamentals.html">فصل 17 — أساسيات undefined undefined</a></p>
+<h3 id="dns"><code class="inline-code" dir="ltr">DNS</code></h3>
+<p><strong>التعريف:</strong> اختصار Domain <code class="inline-code" dir="ltr">Name</code> System — نظام على الإنترنت بيحوّل الأسماء اللي البشر بيفهموها لعناوين <code class="inline-code" dir="ltr">IP</code>. <strong>مثال:</strong> <code class="inline-code" dir="ltr">DNS</code> بيساعد المتصفح يلاقي الـ <code class="inline-code" dir="ltr">server</code> بتاع <code class="inline-code" dir="ltr">www.example.com</code>. <strong>أول ظهور:</strong> <a href="chapters/11-how-the-internet-and-web-work.html">فصل 11 — الإنترنت والويب بيشتغلوا إزاي</a></p>
+<h3 id="docker"><code class="inline-code" dir="ltr">Docker</code></h3>
+<p><strong>التعريف:</strong> منصة لبناء وتشغيل ونقل التطبيقات داخل <code class="inline-code" dir="ltr">containers</code>. <strong>مثال:</strong> تقدر تشغّل تطبيقك و<code class="inline-code" dir="ltr">PostgreSQL</code> مع بعض بأمر <code class="inline-code" dir="ltr">docker compose up</code>. <strong>أول ظهور:</strong> <a href="chapters/26-docker-and-containerization.html">فصل 26 — undefined والـ Containerization</a></p>
+<h3 id="dto"><code class="inline-code" dir="ltr">DTO</code></h3>
+<p><strong>التعريف:</strong> اختصار <code class="inline-code" dir="ltr">Data</code> Transfer <code class="inline-code" dir="ltr">Object</code> — <code class="inline-code" dir="ltr">object</code> بسيط بيتستخدم لنقل البيانات بين الطبقات أو عبر حدود <code class="inline-code" dir="ltr">API</code>. <strong>مثال:</strong> <code class="inline-code" dir="ltr">DTO</code> اسمه <code class="inline-code" dir="ltr">BookCreateRequest</code> بيشيل الحقول المطلوبة عشان تنشئ كتاب. <strong>أول ظهور:</strong> <a href="chapters/18-spring-boot-and-rest-apis.html">فصل 18 — undefined وundefined undefined</a></p>
+<h2 id="e">E</h2>
+<h3 id="encapsulation"><code class="inline-code" dir="ltr">Encapsulation</code></h3>
+<p><strong>التعريف:</strong> إنك تجمع بيانات الـ <code class="inline-code" dir="ltr">object</code> مع القواعد اللي بتغيّرها، وتحدّ من الوصول المباشر ليها من برّه. <strong>مثال:</strong> <code class="inline-code" dir="ltr">class</code> يخلي <code class="inline-code" dir="ltr">field</code> اسمه <code class="inline-code" dir="ltr">private</code> ويوفر <code class="inline-code" dir="ltr">method</code> بتعمل validation قبل التغيير. <strong>أول ظهور:</strong> <a href="chapters/07-object-oriented-programming.html">فصل 07 — undefined</a></p>
+<h3 id="entity"><code class="inline-code" dir="ltr">Entity</code></h3>
+<p><strong>التعريف:</strong> <code class="inline-code" dir="ltr">class</code> بيمثّل بيانات متخزنة كسجل في جدول <code class="inline-code" dir="ltr">database</code> (وغالبًا بنستخدمه مع <code class="inline-code" dir="ltr">JPA</code>). <strong>مثال:</strong> <code class="inline-code" dir="ltr">Book</code> <code class="inline-code" dir="ltr">entity</code> بيتربط بصفوف في جدول اسمه <code class="inline-code" dir="ltr">books</code>. <strong>أول ظهور:</strong> <a href="chapters/20-spring-data-jpa-and-hibernate.html">فصل 20 — undefined undefined undefined وundefined</a></p>
+<h3 id="enum"><code class="inline-code" dir="ltr">Enum</code></h3>
+<p><strong>التعريف:</strong> نوع في <code class="inline-code" dir="ltr">Java</code> بيمثّل مجموعة ثابتة من قيم ليها أسماء. <strong>مثال:</strong> <code class="inline-code" dir="ltr">enum Status { AVAILABLE, LOANED, LOST }</code>. <strong>أول ظهور:</strong> <a href="chapters/08-core-java-and-the-collections-framework.html">فصل 08 — Core undefined والـ undefined undefined</a></p>
+<h3 id="environment-variable"><code class="inline-code" dir="ltr">Environment</code> <code class="inline-code" dir="ltr">variable</code></h3>
+<p><strong>التعريف:</strong> قيمة ليها اسم متخزنة في نظام التشغيل أو في بيئة التشغيل والبرامج تقدر تقراها. <strong>مثال:</strong> <code class="inline-code" dir="ltr">DB_PASSWORD</code> ممكن يشيل باسورد قاعدة البيانات من غير ما تحطه في <code class="inline-code" dir="ltr">source code</code>. <strong>أول ظهور:</strong> <a href="chapters/25-logging-configuration-and-environments.html">فصل 25 — Logging وundefined والـ undefined</a></p>
+<h3 id="event-driven"><code class="inline-code" dir="ltr">Event-driven</code></h3>
+<p><strong>التعريف:</strong> أسلوب تصميم أجزاء النظام فيه بتتفاعل مع events (حاجات حصلت) بدل ما يكون في نداءات مباشرة خطوة خطوة لكل حاجة. <strong>مثال:</strong> لما order يتعمل، event اسمه <code class="inline-code" dir="ltr">OrderCreated</code> يقدر يشغّل معالجة الإيميل والمخزون. <strong>أول ظهور:</strong> <a href="chapters/30-messaging-and-event-driven-fundamentals.html">فصل 30 — أساسيات Messaging والـ undefined</a></p>
+<h3 id="eventual-consistency">Eventual consistency</h3>
+<p><strong>التعريف:</strong> نموذج البيانات فيه ممكن تبقى مش متزامنة لحظيًا بين أنظمة مختلفة، بس بتتظبط وتبقى متوافقة بعد شوية. <strong>مثال:</strong> تعديل البروفايل ممكن يظهر على شاشة قبل شاشة تانية لحد ما التاني يلحق. <strong>أول ظهور:</strong> <a href="chapters/31-backend-system-design-fundamentals.html">فصل 31 — أساسيات undefined System undefined</a></p>
+<h3 id="exception"><code class="inline-code" dir="ltr">Exception</code></h3>
+<p><strong>التعريف:</strong> <code class="inline-code" dir="ltr">object</code> بيشير إن مشكلة حصلت وأثناء تشغيل البرنامج. <strong>مثال:</strong> القسمة على صفر ممكن ترمي <code class="inline-code" dir="ltr">ArithmeticException</code>. <strong>أول ظهور:</strong> <a href="chapters/09-errors-exceptions-and-debugging.html">فصل 09 — undefined وundefined والـ undefined</a></p>
+<h2 id="f">F</h2>
+<h3 id="foreign-key">Foreign <code class="inline-code" dir="ltr">key</code></h3>
+<p><strong>التعريف:</strong> عمود في جدول بيشير للـ primary <code class="inline-code" dir="ltr">key</code> في جدول تاني عشان يعمل علاقة. <strong>مثال:</strong> <code class="inline-code" dir="ltr">orders.customer_id</code> ممكن يشير لـ <code class="inline-code" dir="ltr">customers.id</code>. <strong>أول ظهور:</strong> <a href="chapters/13-sql-and-relational-databases.html">فصل 13 — undefined وقواعد البيانات العلائقية</a></p>
+<h2 id="g">G</h2>
+<h3 id="generic"><code class="inline-code" dir="ltr">Generic</code></h3>
+<p><strong>التعريف:</strong> ميزة في <code class="inline-code" dir="ltr">Java</code> بتخلّي <code class="inline-code" dir="ltr">class</code> أو <code class="inline-code" dir="ltr">method</code> يشتغل مع أنواع مختلفة مع الحفاظ على <code class="inline-code" dir="ltr">type</code> safety. <strong>مثال:</strong> <code class="inline-code" dir="ltr">List&lt;String&gt;</code> معناها list بتشيل <code class="inline-code" dir="ltr">strings</code>. <strong>أول ظهور:</strong> <a href="chapters/08-core-java-and-the-collections-framework.html">فصل 08 — Core undefined والـ undefined undefined</a></p>
+<h3 id="git"><code class="inline-code" dir="ltr">Git</code></h3>
+<p><strong>التعريف:</strong> نظام version control موزّع بيتستخدم لتتبع التغييرات في الملفات مع الوقت. <strong>مثال:</strong> <code class="inline-code" dir="ltr">Git</code> بيخلّيك تحفظ <code class="inline-code" dir="ltr">commits</code> وترجع لنسخ أقدم من الكود. <strong>أول ظهور:</strong> <a href="chapters/10-git-and-github-fundamentals.html">فصل 10 — أساسيات undefined وundefined</a></p>
+<h2 id="h">H</h2>
+<h3 id="http"><code class="inline-code" dir="ltr">HTTP</code></h3>
+<p><strong>التعريف:</strong> اختصار Hypertext Transfer Protocol — البروتوكول اللي الـ <code class="inline-code" dir="ltr">clients</code> والـ <code class="inline-code" dir="ltr">servers</code> بيستخدموه عشان يتبادلوا <code class="inline-code" dir="ltr">requests</code> و<code class="inline-code" dir="ltr">responses</code> على الويب. <strong>مثال:</strong> المتصفح بيبعت <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">GET</code> <code class="inline-code" dir="ltr">request</code> عشان يحمّل صفحة. <strong>أول ظهور:</strong> <a href="chapters/11-how-the-internet-and-web-work.html">فصل 11 — الإنترنت والويب بيشتغلوا إزاي</a></p>
+<h3 id="https"><code class="inline-code" dir="ltr">HTTPS</code></h3>
+<p><strong>التعريف:</strong> <code class="inline-code" dir="ltr">HTTP</code> فوق اتصال آمن ومشفّر (<code class="inline-code" dir="ltr">TLS</code>). <strong>مثال:</strong> <code class="inline-code" dir="ltr">https://</code> بيساعد يحمي البيانات وهي ماشية في الشبكة من إن حد يقرأها أو يغيّرها. <strong>أول ظهور:</strong> <a href="chapters/11-how-the-internet-and-web-work.html">فصل 11 — الإنترنت والويب بيشتغلوا إزاي</a></p>
+<h2 id="i">I</h2>
+<h3 id="ide"><code class="inline-code" dir="ltr">IDE</code></h3>
+<p><strong>التعريف:</strong> اختصار Integrated <code class="inline-code" dir="ltr">Development</code> <code class="inline-code" dir="ltr">Environment</code> — تطبيق بيساعدك تكتب وتشغّل وتعمل debug للكود. <strong>مثال:</strong> <code class="inline-code" dir="ltr">IntelliJ IDEA</code> ده <code class="inline-code" dir="ltr">IDE</code> مشهور لـ <code class="inline-code" dir="ltr">Java</code>. <strong>أول ظهور:</strong> <a href="chapters/02-your-first-steps-with-programming.html">فصل 02 — أول خطواتك في البرمجة</a></p>
+<h3 id="idempotency">Idempotency</h3>
+<p><strong>التعريف:</strong> خاصية معناها إن تكرار نفس العملية كذا مرة ليه نفس تأثير إنك تعملها مرة واحدة. <strong>مثال:</strong> لو بعت نفس <code class="inline-code" dir="ltr">request</code> "امسح order 123" مرتين، المفروض ما يحصلش مسحين منفصلين. <strong>أول ظهور:</strong> <a href="chapters/31-backend-system-design-fundamentals.html">فصل 31 — أساسيات undefined System undefined</a></p>
+<h3 id="image"><code class="inline-code" dir="ltr">Image</code></h3>
+<p><strong>التعريف:</strong> قالب متجهز بيتستخدم عشان ينشئ <code class="inline-code" dir="ltr">containers</code>، وبيحتوي على التطبيق وكل اللي محتاجه عشان يشتغل. <strong>مثال:</strong> <code class="inline-code" dir="ltr">Docker</code> <code class="inline-code" dir="ltr">image</code> ممكن يحتوي على تطبيق <code class="inline-code" dir="ltr">Java</code> بتاعك ومعاه الـ <code class="inline-code" dir="ltr">runtime</code>. <strong>أول ظهور:</strong> <a href="chapters/26-docker-and-containerization.html">فصل 26 — undefined والـ Containerization</a></p>
+<h3 id="index"><code class="inline-code" dir="ltr">Index</code></h3>
+<p><strong>التعريف:</strong> هيكل في الـ <code class="inline-code" dir="ltr">database</code> بيساعدها تلاقي الصفوف أسرع. <strong>مثال:</strong> <code class="inline-code" dir="ltr">index</code> على <code class="inline-code" dir="ltr">email</code> ممكن يسرّع البحث بالإيميل. <strong>أول ظهور:</strong> <a href="chapters/14-database-design-and-normalization.html">فصل 14 — تصميم undefined والـ Normalization</a></p>
+<h3 id="inheritance"><code class="inline-code" dir="ltr">Inheritance</code></h3>
+<p><strong>التعريف:</strong> ميزة في الـ <code class="inline-code" dir="ltr">object-oriented</code> بتخلّي <code class="inline-code" dir="ltr">class</code> يورّث ويعيد استخدام ويوسّع <code class="inline-code" dir="ltr">class</code> تاني. <strong>مثال:</strong> <code class="inline-code" dir="ltr">SavingsAccount</code> يقدر يورّث من <code class="inline-code" dir="ltr">BankAccount</code>. <strong>أول ظهور:</strong> <a href="chapters/07-object-oriented-programming.html">فصل 07 — undefined</a></p>
+<h3 id="integration-test">Integration <code class="inline-code" dir="ltr">test</code></h3>
+<p><strong>التعريف:</strong> <code class="inline-code" dir="ltr">test</code> بيتأكد إن أكتر من جزء شغالين مع بعض صح (مثلاً <code class="inline-code" dir="ltr">controller</code> + <code class="inline-code" dir="ltr">database</code>). <strong>مثال:</strong> <code class="inline-code" dir="ltr">test</code> يشغّل جزء من تطبيق <code class="inline-code" dir="ltr">Spring</code> ويتأكد إن <code class="inline-code" dir="ltr">query</code> حقيقي على <code class="inline-code" dir="ltr">repository</code> شغال. <strong>أول ظهور:</strong> <a href="chapters/21-testing-and-test-driven-thinking.html">فصل 21 — Testing والتفكير بأسلوب undefined</a></p>
+<h3 id="interface"><code class="inline-code" dir="ltr">Interface</code></h3>
+<p><strong>التعريف:</strong> نوع في <code class="inline-code" dir="ltr">Java</code> بيعرّف مجموعة <code class="inline-code" dir="ltr">methods</code> الـ <code class="inline-code" dir="ltr">class</code> بيتعهد إنه يقدّمها. <strong>مثال:</strong> <code class="inline-code" dir="ltr">PaymentProcessor</code> <code class="inline-code" dir="ltr">interface</code> ممكن يبقى فيه <code class="inline-code" dir="ltr">pay()</code> وتنفذها <code class="inline-code" dir="ltr">classes</code> مختلفة. <strong>أول ظهور:</strong> <a href="chapters/07-object-oriented-programming.html">فصل 07 — undefined</a></p>
+<h3 id="ioc"><code class="inline-code" dir="ltr">IoC</code></h3>
+<p><strong>التعريف:</strong> اختصار Inversion of Control — مبدأ تصميم فيه <code class="inline-code" dir="ltr">framework</code> هو اللي بيتحكم في إنشاء الـ <code class="inline-code" dir="ltr">objects</code> وسير الشغل بدل ما كودك يعمل كل حاجة يدويًا. <strong>مثال:</strong> <code class="inline-code" dir="ltr">Spring</code> بينشئ ويوصّل الـ <code class="inline-code" dir="ltr">beans</code> بدل ما أنت تنادي <code class="inline-code" dir="ltr">new</code> في كل مكان. <strong>أول ظهور:</strong> <a href="chapters/17-spring-framework-fundamentals.html">فصل 17 — أساسيات undefined undefined</a></p>
+<h3 id="ip-address"><code class="inline-code" dir="ltr">IP</code> address</h3>
+<p><strong>التعريف:</strong> عنوان رقمي بيعرّف جهاز على شبكة. <strong>مثال:</strong> <code class="inline-code" dir="ltr">192.168.1.10</code> ده عنوان IPv4. <strong>أول ظهور:</strong> <a href="chapters/11-how-the-internet-and-web-work.html">فصل 11 — الإنترنت والويب بيشتغلوا إزاي</a></p>
+<h2 id="j">J</h2>
+<h3 id="jdbc"><code class="inline-code" dir="ltr">JDBC</code></h3>
+<p><strong>التعريف:</strong> اختصار <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">Database</code> Connectivity — الـ <code class="inline-code" dir="ltr">API</code> القياسي في <code class="inline-code" dir="ltr">Java</code> للاتصال بقواعد البيانات العلائقية وتشغيل <code class="inline-code" dir="ltr">SQL</code>. <strong>مثال:</strong> <code class="inline-code" dir="ltr">JDBC</code> بيخلّي كود <code class="inline-code" dir="ltr">Java</code> يبعت <code class="inline-code" dir="ltr">query</code> <code class="inline-code" dir="ltr">SELECT</code> لـ <code class="inline-code" dir="ltr">PostgreSQL</code>. <strong>أول ظهور:</strong> <a href="chapters/15-jdbc-and-database-access.html">فصل 15 — undefined والوصول للـ undefined</a></p>
+<h3 id="jdk"><code class="inline-code" dir="ltr">JDK</code></h3>
+<p><strong>التعريف:</strong> اختصار <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">Development</code> Kit — مجموعة الأدوات الكاملة لتطوير برامج <code class="inline-code" dir="ltr">Java</code>، وبتشمل <code class="inline-code" dir="ltr">compiler</code> والـ <code class="inline-code" dir="ltr">runtime</code>. <strong>مثال:</strong> بتثبّت الـ <code class="inline-code" dir="ltr">JDK</code> عشان ييجي معاه <code class="inline-code" dir="ltr">javac</code> و<code class="inline-code" dir="ltr">java</code>. <strong>أول ظهور:</strong> <a href="chapters/02-your-first-steps-with-programming.html">فصل 02 — أول خطواتك في البرمجة</a></p>
+<h3 id="jit"><code class="inline-code" dir="ltr">JIT</code></h3>
+<p><strong>التعريف:</strong> اختصار <code class="inline-code" dir="ltr">Just-In-Time</code> <code class="inline-code" dir="ltr">compiler</code> — جزء في <code class="inline-code" dir="ltr">JVM</code> بيحوّل <code class="inline-code" dir="ltr">bytecode</code> اللي بيتستخدم كتير لـ machine code سريع أثناء تشغيل البرنامج. <strong>مثال:</strong> <code class="inline-code" dir="ltr">loop</code> بتتكرر كتير ممكن تشتغل أسرع بعد ما الـ <code class="inline-code" dir="ltr">JIT</code> يحسّنها. <strong>أول ظهور:</strong> <a href="chapters/02-your-first-steps-with-programming.html">فصل 02 — أول خطواتك في البرمجة</a></p>
+<h3 id="jpa"><code class="inline-code" dir="ltr">JPA</code></h3>
+<p><strong>التعريف:</strong> اختصار <code class="inline-code" dir="ltr">Java</code> Persistence <code class="inline-code" dir="ltr">API</code> — مواصفة في <code class="inline-code" dir="ltr">Java</code> لربط <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">objects</code> بجداول قاعدة بيانات علائقية. <strong>مثال:</strong> <code class="inline-code" dir="ltr">JPA</code> بيخلّيك تحفظ <code class="inline-code" dir="ltr">entity</code> <code class="inline-code" dir="ltr">object</code> بدل ما تكتب كل <code class="inline-code" dir="ltr">SQL</code> statement بإيدك. <strong>أول ظهور:</strong> <a href="chapters/20-spring-data-jpa-and-hibernate.html">فصل 20 — undefined undefined undefined وundefined</a></p>
+<h3 id="jpql"><code class="inline-code" dir="ltr">JPQL</code></h3>
+<p><strong>التعريف:</strong> اختصار <code class="inline-code" dir="ltr">Java</code> Persistence <code class="inline-code" dir="ltr">Query</code> Language — لغة استعلام شبه <code class="inline-code" dir="ltr">SQL</code> بس بتتكتب على <code class="inline-code" dir="ltr">JPA</code> <code class="inline-code" dir="ltr">entities</code> والـ <code class="inline-code" dir="ltr">fields</code> بتاعتها. <strong>مثال:</strong> <code class="inline-code" dir="ltr">SELECT b FROM Book b WHERE b.author = :author</code>. <strong>أول ظهور:</strong> <a href="chapters/20-spring-data-jpa-and-hibernate.html">فصل 20 — undefined undefined undefined وundefined</a></p>
+<h3 id="json"><code class="inline-code" dir="ltr">JSON</code></h3>
+<p><strong>التعريف:</strong> اختصار <code class="inline-code" dir="ltr">JavaScript</code> <code class="inline-code" dir="ltr">Object</code> Notation — صيغة نص لبيانات منظمة سهلة للإنسان يقرأها ولسهلة للبرامج تعالجها. <strong>مثال:</strong> <code class="inline-code" dir="ltr">{&quot;name&quot;:&quot;Amira&quot;,&quot;age&quot;:25}</code>. <strong>أول ظهور:</strong> <a href="chapters/12-http-and-rest-api-fundamentals.html">فصل 12 — أساسيات undefined وundefined</a></p>
+<h3 id="jre"><code class="inline-code" dir="ltr">JRE</code></h3>
+<p><strong>التعريف:</strong> اختصار <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">Runtime</code> <code class="inline-code" dir="ltr">Environment</code> — أجزاء التشغيل اللي محتاجة لتشغيل برامج <code class="inline-code" dir="ltr">Java</code> (بس مش كفاية إنك تعمل <code class="inline-code" dir="ltr">compile</code>). <strong>مثال:</strong> <code class="inline-code" dir="ltr">JRE</code> يقدر يشغّل تطبيق <code class="inline-code" dir="ltr">Java</code>، بس المطور غالبًا بيثبّت <code class="inline-code" dir="ltr">JDK</code>. <strong>أول ظهور:</strong> <a href="chapters/02-your-first-steps-with-programming.html">فصل 02 — أول خطواتك في البرمجة</a></p>
+<h3 id="junit"><code class="inline-code" dir="ltr">JUnit</code></h3>
+<p><strong>التعريف:</strong> <code class="inline-code" dir="ltr">framework</code> مشهور لاختبار <code class="inline-code" dir="ltr">Java</code> بيتستخدم لكتابة وتشغيل automated <code class="inline-code" dir="ltr">tests</code>. <strong>مثال:</strong> <code class="inline-code" dir="ltr">test</code> في <code class="inline-code" dir="ltr">JUnit</code> بيتأكد إن <code class="inline-code" dir="ltr">add(2, 3)</code> بترجع <code class="inline-code" dir="ltr">5</code>. <strong>أول ظهور:</strong> <a href="chapters/21-testing-and-test-driven-thinking.html">فصل 21 — Testing والتفكير بأسلوب undefined</a></p>
+<h3 id="jvm"><code class="inline-code" dir="ltr">JVM</code></h3>
+<p><strong>التعريف:</strong> اختصار <code class="inline-code" dir="ltr">Java</code> Virtual Machine — الـ <code class="inline-code" dir="ltr">runtime</code> اللي بيشغّل <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">bytecode</code>. <strong>مثال:</strong> أمر <code class="inline-code" dir="ltr">java</code> بيشغّل الـ <code class="inline-code" dir="ltr">JVM</code> عشان يشغّل برنامجك. <strong>أول ظهور:</strong> <a href="chapters/02-your-first-steps-with-programming.html">فصل 02 — أول خطواتك في البرمجة</a></p>
+<h3 id="jwt"><code class="inline-code" dir="ltr">JWT</code></h3>
+<p><strong>التعريف:</strong> اختصار <code class="inline-code" dir="ltr">JSON</code> Web <code class="inline-code" dir="ltr">Token</code> — صيغة <code class="inline-code" dir="ltr">token</code> مدمجة وموقعة غالبًا بتستخدم لنقل معلومات <code class="inline-code" dir="ltr">authentication/authorization</code> بين الأنظمة. <strong>مثال:</strong> بعد login، الـ <code class="inline-code" dir="ltr">API</code> ممكن يرجّع <code class="inline-code" dir="ltr">JWT</code> والـ <code class="inline-code" dir="ltr">client</code> يبعتها مع الطلبات اللي بعدها. <strong>أول ظهور:</strong> <a href="chapters/23-authentication-and-authorization.html">فصل 23 — undefined وundefined</a></p>
+<h3 id="jwt-claim"><code class="inline-code" dir="ltr">JWT</code> claim</h3>
+<p><strong>التعريف:</strong> معلومة محطوطة جوه <code class="inline-code" dir="ltr">JWT</code>. <strong>مثال:</strong> claim اسمه <code class="inline-code" dir="ltr">sub</code> ممكن يشيل <code class="inline-code" dir="ltr">ID</code> المستخدم، وclaim اسمه <code class="inline-code" dir="ltr">exp</code> ممكن يشيل وقت الانتهاء. <strong>أول ظهور:</strong> <a href="chapters/23-authentication-and-authorization.html">فصل 23 — undefined وundefined</a></p>
+<h2 id="k">K</h2>
+<h3 id="key-cache-key"><code class="inline-code" dir="ltr">Key</code> (<code class="inline-code" dir="ltr">cache</code> <code class="inline-code" dir="ltr">key</code>)</h3>
+<p><strong>التعريف:</strong> قيمة بتستخدم عشان تحدد جزء معين من البيانات المخزنة، زي في <code class="inline-code" dir="ltr">Map</code> أو <code class="inline-code" dir="ltr">cache</code>. <strong>مثال:</strong> في <code class="inline-code" dir="ltr">cache.get(&quot;product:42&quot;)</code>، القيمة <code class="inline-code" dir="ltr">&quot;product:42&quot;</code> هي الـ <code class="inline-code" dir="ltr">key</code>. <strong>أول ظهور:</strong> <a href="chapters/28-caching-and-performance-fundamentals.html">فصل 28 — أساسيات Caching والـ Performance</a></p>
+<h3 id="kubernetes"><code class="inline-code" dir="ltr">Kubernetes</code></h3>
+<p><strong>التعريف:</strong> منصة لتشغيل وإدارة عدد كبير من <code class="inline-code" dir="ltr">containers</code> على أكتر من جهاز. ده موضوع متقدم مش مطلوب في الكورس ده. <strong>مثال:</strong> فريق ممكن يستخدم <code class="inline-code" dir="ltr">Kubernetes</code> عشان يعيد تشغيل <code class="inline-code" dir="ltr">containers</code> تلقائيًا لما واحدة تقع. <strong>أول ظهور:</strong> <a href="chapters/27-deployment-and-ci-cd-fundamentals.html">فصل 27 — أساسيات Deployment وundefined</a></p>
+<h2 id="l">L</h2>
+<h3 id="lazy-loading">Lazy loading</h3>
+<p><strong>التعريف:</strong> تحميل البيانات المرتبطة وقت ما نحتاجها فعلاً بس، بدل ما نحمّل كل حاجة من الأول. <strong>مثال:</strong> <code class="inline-code" dir="ltr">Loan</code> ممكن يحمّل تفاصيل <code class="inline-code" dir="ltr">Member</code> بس لما نوصل لها. <strong>أول ظهور:</strong> <a href="chapters/20-spring-data-jpa-and-hibernate.html">فصل 20 — undefined undefined undefined وundefined</a></p>
+<h3 id="literal">Literal</h3>
+<p><strong>التعريف:</strong> قيمة ثابتة مكتوبة مباشرة في الكود. <strong>مثال:</strong> <code class="inline-code" dir="ltr">42</code> و<code class="inline-code" dir="ltr">&quot;hello&quot;</code> و<code class="inline-code" dir="ltr">true</code> دول literals. <strong>أول ظهور:</strong> <a href="chapters/03-java-fundamentals.html">فصل 03 — أساسيات undefined</a></p>
+<h3 id="load-balancer">Load balancer</h3>
+<p><strong>التعريف:</strong> مكوّن بيوزّع الطلبات اللي داخلة على أكتر من <code class="inline-code" dir="ltr">server</code>. <strong>مثال:</strong> <code class="inline-code" dir="ltr">load balancer</code> يقدر يبعّت الطلبات على 3 <code class="inline-code" dir="ltr">instances</code> من التطبيق بدل واحدة. <strong>أول ظهور:</strong> <a href="chapters/31-backend-system-design-fundamentals.html">فصل 31 — أساسيات undefined System undefined</a></p>
+<h3 id="logging">Logging</h3>
+<p><strong>التعريف:</strong> تسجيل معلومات عن اللي التطبيق بيعمله وهو شغال. <strong>مثال:</strong> تسجيل "user 42 created order 99" بيساعدك تشخّص المشاكل بعدين. <strong>أول ظهور:</strong> <a href="chapters/25-logging-configuration-and-environments.html">فصل 25 — Logging وundefined والـ undefined</a></p>
+<h2 id="m">M</h2>
+<h3 id="maven"><code class="inline-code" dir="ltr">Maven</code></h3>
+<p><strong>التعريف:</strong> <code class="inline-code" dir="ltr">build</code> tool لـ <code class="inline-code" dir="ltr">Java</code> بيدير <code class="inline-code" dir="ltr">dependencies</code> ومهام المشروع باستخدام ملف <code class="inline-code" dir="ltr">pom.xml</code>. <strong>مثال:</strong> <code class="inline-code" dir="ltr">mvn test</code> بيشغّل <code class="inline-code" dir="ltr">tests</code> المشروع باستخدام <code class="inline-code" dir="ltr">Maven</code>. <strong>أول ظهور:</strong> <a href="chapters/16-build-tools-and-dependency-management.html">فصل 16 — undefined Tools وإدارة undefined</a></p>
+<h3 id="merge"><code class="inline-code" dir="ltr">Merge</code></h3>
+<p><strong>التعريف:</strong> دمج تغييرات من <code class="inline-code" dir="ltr">Git</code> <code class="inline-code" dir="ltr">branch</code> في <code class="inline-code" dir="ltr">branch</code> تانية. <strong>مثال:</strong> دمج <code class="inline-code" dir="ltr">feature/login</code> في <code class="inline-code" dir="ltr">main</code> بينقل شغل login للـ <code class="inline-code" dir="ltr">branch</code> الرئيسية. <strong>أول ظهور:</strong> <a href="chapters/10-git-and-github-fundamentals.html">فصل 10 — أساسيات undefined وundefined</a></p>
+<h3 id="message-queue">Message <code class="inline-code" dir="ltr">queue</code></h3>
+<p><strong>التعريف:</strong> نظام بيحتفظ بالرسائل لحد ما consumer يعالجها، وده بيسمح بتواصل asynchronous. <strong>مثال:</strong> خدمة الطلبات تحط رسالة في <code class="inline-code" dir="ltr">queue</code> عشان خدمة الإيميل تعالجها بعدين. <strong>أول ظهور:</strong> <a href="chapters/30-messaging-and-event-driven-fundamentals.html">فصل 30 — أساسيات Messaging والـ undefined</a></p>
+<h3 id="method"><code class="inline-code" dir="ltr">Method</code></h3>
+<p><strong>التعريف:</strong> بلوك كود ليه اسم بيعمل مهمة وممكن تناديه وقت ما تحتاجه. <strong>مثال:</strong> <code class="inline-code" dir="ltr">method</code> اسمها <code class="inline-code" dir="ltr">calculateTotal()</code> بتحسب السعر الإجمالي. <strong>أول ظهور:</strong> <a href="chapters/05-methods-and-code-organization.html">فصل 05 — undefined وتنظيم الكود</a></p>
+<h3 id="microservices">Microservices</h3>
+<p><strong>التعريف:</strong> أسلوب architecture التطبيق فيه بيتقسم لخدمات صغيرة كل واحدة ممكن تتنشر بشكل مستقل. <strong>مثال:</strong> خدمات منفصلة للمستخدمين والطلبات والمدفوعات. <strong>أول ظهور:</strong> <a href="chapters/31-backend-system-design-fundamentals.html">فصل 31 — أساسيات undefined System undefined</a></p>
+<h3 id="mock">Mock</h3>
+<p><strong>التعريف:</strong> <code class="inline-code" dir="ltr">object</code> وهمي بيتستخدم في <code class="inline-code" dir="ltr">tests</code> عشان يمثّل <code class="inline-code" dir="ltr">dependency</code> حقيقي. <strong>مثال:</strong> <code class="inline-code" dir="ltr">test</code> يقدر يعمل mock لـ <code class="inline-code" dir="ltr">repository</code> عشان يختبر الـ <code class="inline-code" dir="ltr">service</code> من غير <code class="inline-code" dir="ltr">database</code> حقيقي. <strong>أول ظهور:</strong> <a href="chapters/21-testing-and-test-driven-thinking.html">فصل 21 — Testing والتفكير بأسلوب undefined</a></p>
+<h3 id="monolith">Monolith</h3>
+<p><strong>التعريف:</strong> تطبيق متبني ومتنشر كوحدة واحدة. <strong>مثال:</strong> تطبيق <code class="inline-code" dir="ltr">Spring Boot</code> واحد بيتعامل مع المستخدمين والطلبات والمدفوعات مع بعض. <strong>أول ظهور:</strong> <a href="chapters/31-backend-system-design-fundamentals.html">فصل 31 — أساسيات undefined System undefined</a></p>
+<h2 id="n">N</h2>
+<h3 id="normalization">Normalization</h3>
+<p><strong>التعريف:</strong> تنظيم جداول <code class="inline-code" dir="ltr">database</code> عشان تقلل التكرار وتحسّن اتساق البيانات. <strong>مثال:</strong> تخزن بيانات العميل مرة واحدة في جدول <code class="inline-code" dir="ltr">customers</code> بدل ما تكررها في كل صف order. <strong>أول ظهور:</strong> <a href="chapters/14-database-design-and-normalization.html">فصل 14 — تصميم undefined والـ Normalization</a></p>
+<h3 id="null">Null</h3>
+<p><strong>التعريف:</strong> قيمة خاصة معناها "مفيش <code class="inline-code" dir="ltr">object/reference</code> هنا". <strong>مثال:</strong> <code class="inline-code" dir="ltr">String name = null;</code> معناها إن الـ <code class="inline-code" dir="ltr">variable</code> مش شايل دلوقتي أي <code class="inline-code" dir="ltr">string</code> <code class="inline-code" dir="ltr">object</code>. <strong>أول ظهور:</strong> <a href="chapters/03-java-fundamentals.html">فصل 03 — أساسيات undefined</a></p>
+<h2 id="o">O</h2>
+<h3 id="object"><code class="inline-code" dir="ltr">Object</code></h3>
+<p><strong>التعريف:</strong> نسخة معينة (<code class="inline-code" dir="ltr">instance</code>) معمولِة من <code class="inline-code" dir="ltr">class</code>، وليها بياناتها الخاصة. <strong>مثال:</strong> <code class="inline-code" dir="ltr">new Car()</code> بيعمل <code class="inline-code" dir="ltr">object</code> من نوع car. <strong>أول ظهور:</strong> <a href="chapters/07-object-oriented-programming.html">فصل 07 — undefined</a></p>
+<h3 id="operator">Operator</h3>
+<p><strong>التعريف:</strong> رمز بيعمل عملية على قيم. <strong>مثال:</strong> <code class="inline-code" dir="ltr">+</code> بيجمع أرقام، و<code class="inline-code" dir="ltr">==</code> بيقارن قيم (بس لازم تتعامل معاه بحذر في <code class="inline-code" dir="ltr">Java</code>). <strong>أول ظهور:</strong> <a href="chapters/03-java-fundamentals.html">فصل 03 — أساسيات undefined</a></p>
+<h3 id="orm"><code class="inline-code" dir="ltr">ORM</code></h3>
+<p><strong>التعريف:</strong> اختصار <code class="inline-code" dir="ltr">Object</code>-Relational <code class="inline-code" dir="ltr">Mapping</code> — تقنية بتركب/تربط الـ <code class="inline-code" dir="ltr">objects</code> في الكود بالصفوف في الجداول العلائقية. <strong>مثال:</strong> <code class="inline-code" dir="ltr">ORM</code> يقدر يربط <code class="inline-code" dir="ltr">object</code> من نوع <code class="inline-code" dir="ltr">Book</code> بجدول <code class="inline-code" dir="ltr">books</code>. <strong>أول ظهور:</strong> <a href="chapters/20-spring-data-jpa-and-hibernate.html">فصل 20 — undefined undefined undefined وundefined</a></p>
+<h3 id="owasp"><code class="inline-code" dir="ltr">OWASP</code></h3>
+<p><strong>التعريف:</strong> اختصار Open Web Application Security Project — مؤسسة معروفة بتنشر إرشادات أمنية وقوائم بالمخاطر. <strong>مثال:</strong> المطورين بيستخدموا <code class="inline-code" dir="ltr">OWASP</code> Top 10 عشان يتعلموا مخاطر أمان الويب الشائعة. <strong>أول ظهور:</strong> <a href="chapters/24-security-fundamentals-for-backend-developers.html">فصل 24 — أساسيات Security لمطوري undefined</a></p>
+<h2 id="p">P</h2>
+<h3 id="parameter"><code class="inline-code" dir="ltr">Parameter</code></h3>
+<p><strong>التعريف:</strong> متغير دخل ليه اسم الـ <code class="inline-code" dir="ltr">method</code> بتعرّفه. <strong>مثال:</strong> في <code class="inline-code" dir="ltr">void greet(String name)</code>، <code class="inline-code" dir="ltr">name</code> ده <code class="inline-code" dir="ltr">parameter</code>. <strong>أول ظهور:</strong> <a href="chapters/05-methods-and-code-organization.html">فصل 05 — undefined وتنظيم الكود</a></p>
+<h3 id="polymorphism"><code class="inline-code" dir="ltr">Polymorphism</code></h3>
+<p><strong>التعريف:</strong> القدرة على استخدام <code class="inline-code" dir="ltr">interface</code> واحد أو <code class="inline-code" dir="ltr">type</code> أب عشان تتعامل مع أنواع <code class="inline-code" dir="ltr">objects</code> مختلفة. <strong>مثال:</strong> <code class="inline-code" dir="ltr">variable</code> من نوع <code class="inline-code" dir="ltr">PaymentProcessor</code> ممكن يشير لمعالج كارت أو لمعالج <code class="inline-code" dir="ltr">PayPal</code>. <strong>أول ظهور:</strong> <a href="chapters/07-object-oriented-programming.html">فصل 07 — undefined</a></p>
+<h3 id="pom"><code class="inline-code" dir="ltr">POM</code></h3>
+<p><strong>التعريف:</strong> اختصار Project <code class="inline-code" dir="ltr">Object</code> <code class="inline-code" dir="ltr">Model</code> — ملف <code class="inline-code" dir="ltr">pom.xml</code> بتاع <code class="inline-code" dir="ltr">Maven</code> اللي بيوصف المشروع والـ <code class="inline-code" dir="ltr">dependencies</code> وإعدادات الـ <code class="inline-code" dir="ltr">build</code>. <strong>مثال:</strong> الـ <code class="inline-code" dir="ltr">POM</code> بيعرّف <code class="inline-code" dir="ltr">Spring Boot</code> <code class="inline-code" dir="ltr">dependencies</code> اللي المشروع بيستخدمها. <strong>أول ظهور:</strong> <a href="chapters/16-build-tools-and-dependency-management.html">فصل 16 — undefined Tools وإدارة undefined</a></p>
+<h3 id="port"><code class="inline-code" dir="ltr">Port</code></h3>
+<p><strong>التعريف:</strong> "باب" مرقّم على جهاز بيستخدم لتوجيه حركة الشبكة للبرنامج الصح. <strong>مثال:</strong> تطبيق ويب ممكن يسمع على <code class="inline-code" dir="ltr">port</code> رقم <code class="inline-code" dir="ltr">8080</code>. <strong>أول ظهور:</strong> <a href="chapters/11-how-the-internet-and-web-work.html">فصل 11 — الإنترنت والويب بيشتغلوا إزاي</a></p>
+<h3 id="primary-key">Primary <code class="inline-code" dir="ltr">key</code></h3>
+<p><strong>التعريف:</strong> عمود (أو مجموعة أعمدة) بيعرّف كل صف في الجدول بشكل فريد. <strong>مثال:</strong> <code class="inline-code" dir="ltr">id</code> غالبًا بيكون الـ primary <code class="inline-code" dir="ltr">key</code> في جدول <code class="inline-code" dir="ltr">users</code>. <strong>أول ظهور:</strong> <a href="chapters/13-sql-and-relational-databases.html">فصل 13 — undefined وقواعد البيانات العلائقية</a></p>
+<h3 id="profiling">Profiling</h3>
+<p><strong>التعريف:</strong> قياس البرنامج بيصرف وقته أو موارده فين عشان تحسّن الأداء بناءً على دليل مش تخمين. <strong>مثال:</strong> profiler يوضح لك أنهي <code class="inline-code" dir="ltr">method</code> بطيئة وقت معالجة <code class="inline-code" dir="ltr">request</code>. <strong>أول ظهور:</strong> <a href="chapters/28-caching-and-performance-fundamentals.html">فصل 28 — أساسيات Caching والـ Performance</a></p>
+<h2 id="q">Q</h2>
+<h3 id="query"><code class="inline-code" dir="ltr">Query</code></h3>
+<p><strong>التعريف:</strong> طلب بيانات، وغالبًا بيتكتب بـ <code class="inline-code" dir="ltr">SQL</code> لما بنتكلم مع relational <code class="inline-code" dir="ltr">database</code>. <strong>مثال:</strong> <code class="inline-code" dir="ltr">SELECT name FROM customers WHERE city = 'Cairo'</code> ده <code class="inline-code" dir="ltr">query</code>. <strong>أول ظهور:</strong> <a href="chapters/13-sql-and-relational-databases.html">فصل 13 — undefined وقواعد البيانات العلائقية</a></p>
+<h3 id="query-parameter"><code class="inline-code" dir="ltr">Query</code> <code class="inline-code" dir="ltr">parameter</code></h3>
+<p><strong>التعريف:</strong> قيمة ليها اسم بتتحط بعد <code class="inline-code" dir="ltr">?</code> في <code class="inline-code" dir="ltr">URL</code>، وبتستخدم لتمرير مدخل اختياري لـ <code class="inline-code" dir="ltr">endpoint</code>. <strong>مثال:</strong> في <code class="inline-code" dir="ltr">/api/products?category=books</code>، الجزء <code class="inline-code" dir="ltr">category=books</code> ده <code class="inline-code" dir="ltr">query</code> <code class="inline-code" dir="ltr">parameter</code>. <strong>أول ظهور:</strong> <a href="chapters/12-http-and-rest-api-fundamentals.html">فصل 12 — أساسيات undefined وundefined</a></p>
+<h2 id="r">R</h2>
+<h3 id="record"><code class="inline-code" dir="ltr">Record</code></h3>
+<p><strong>التعريف:</strong> نوع في <code class="inline-code" dir="ltr">Java</code> (ظهر كميزة حديثة) مناسب لبيانات بسيطة immutable. <strong>مثال:</strong> <code class="inline-code" dir="ltr">record Point(int x, int y) {}</code>. <strong>أول ظهور:</strong> <a href="chapters/08-core-java-and-the-collections-framework.html">فصل 08 — Core undefined والـ undefined undefined</a></p>
+<h3 id="refresh-token">Refresh <code class="inline-code" dir="ltr">token</code></h3>
+<p><strong>التعريف:</strong> credential عمره أطول بيتستخدم عشان تجيب <code class="inline-code" dir="ltr">access token</code> جديد من غير ما المستخدم يعمل login تاني. <strong>مثال:</strong> لما <code class="inline-code" dir="ltr">JWT</code> قصير العمر يخلص، التطبيق يستخدم <code class="inline-code" dir="ltr">refresh token</code> عشان يجيب واحد جديد. <strong>أول ظهور:</strong> <a href="chapters/23-authentication-and-authorization.html">فصل 23 — undefined وundefined</a></p>
+<h3 id="replication">Replication</h3>
+<p><strong>التعريف:</strong> نسخ البيانات من database/<code class="inline-code" dir="ltr">server</code> لغيره عشان تزود التوافر أو قدرة القراءة. <strong>مثال:</strong> <code class="inline-code" dir="ltr">database</code> أساسي بينسخ التغييرات لـ read replicas. <strong>أول ظهور:</strong> <a href="chapters/31-backend-system-design-fundamentals.html">فصل 31 — أساسيات undefined System undefined</a></p>
+<h3 id="repository"><code class="inline-code" dir="ltr">Repository</code></h3>
+<p><strong>التعريف:</strong> (1) مكان تخزين في <code class="inline-code" dir="ltr">Git</code> لملفات المشروع وتاريخه. (2) مكوّن في الكود مسؤول عن الوصول للبيانات. <strong>مثال:</strong> <code class="inline-code" dir="ltr">GitHub</code> <code class="inline-code" dir="ltr">repository</code> بيشيل الكود بتاعك؛ و<code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">repository</code> بيحمّل <code class="inline-code" dir="ltr">entities</code> من الـ <code class="inline-code" dir="ltr">database</code>. <strong>أول ظهور:</strong> <a href="chapters/10-git-and-github-fundamentals.html">فصل 10 — أساسيات undefined وundefined</a></p>
+<h3 id="repository-layer"><code class="inline-code" dir="ltr">Repository</code> <code class="inline-code" dir="ltr">layer</code></h3>
+<p><strong>التعريف:</strong> الجزء في التطبيق المسؤول عن قراءة وكتابة البيانات في التخزين. <strong>مثال:</strong> <code class="inline-code" dir="ltr">BookRepository</code> بيحفظ ويلاقي الكتب في الـ <code class="inline-code" dir="ltr">database</code>. <strong>أول ظهور:</strong> <a href="chapters/22-application-architecture-and-clean-code.html">فصل 22 — Architecture للتطبيق وClean Code</a></p>
+<h3 id="rest"><code class="inline-code" dir="ltr">REST</code></h3>
+<p><strong>التعريف:</strong> اختصار Representational <code class="inline-code" dir="ltr">State</code> Transfer — أسلوب لتصميم web <code class="inline-code" dir="ltr">APIs</code> حول resources واستخدام <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">methods</code> القياسية. <strong>مثال:</strong> <code class="inline-code" dir="ltr">GET /api/books/1</code> بيجيب الكتاب رقم 1. <strong>أول ظهور:</strong> <a href="chapters/12-http-and-rest-api-fundamentals.html">فصل 12 — أساسيات undefined وundefined</a></p>
+<h3 id="return-value">Return <code class="inline-code" dir="ltr">value</code></h3>
+<p><strong>التعريف:</strong> القيمة اللي الـ <code class="inline-code" dir="ltr">method</code> بترجعها للكود اللي ناداها. <strong>مثال:</strong> <code class="inline-code" dir="ltr">method</code> بتجمع رقمين ممكن ترجع <code class="inline-code" dir="ltr">7</code>. <strong>أول ظهور:</strong> <a href="chapters/05-methods-and-code-organization.html">فصل 05 — undefined وتنظيم الكود</a></p>
+<h2 id="s">S</h2>
+<h3 id="scope">Scope</h3>
+<p><strong>التعريف:</strong> الجزء من البرنامج اللي تقدر تستخدم فيه <code class="inline-code" dir="ltr">variable</code> أو اسم معين. <strong>مثال:</strong> <code class="inline-code" dir="ltr">variable</code> متعرّف جوه <code class="inline-code" dir="ltr">method</code> ما ينفعش تستخدمه برا الـ <code class="inline-code" dir="ltr">method</code> دي. <strong>أول ظهور:</strong> <a href="chapters/05-methods-and-code-organization.html">فصل 05 — undefined وتنظيم الكود</a></p>
+<h3 id="server"><code class="inline-code" dir="ltr">Server</code></h3>
+<p><strong>التعريف:</strong> برنامج (أو جهاز شايل البرنامج ده) بيستقبل <code class="inline-code" dir="ltr">requests</code> ويرجع <code class="inline-code" dir="ltr">responses</code>. <strong>مثال:</strong> تطبيق <code class="inline-code" dir="ltr">Spring Boot</code> بيبقى <code class="inline-code" dir="ltr">server</code> لما يتعامل مع <code class="inline-code" dir="ltr">API</code> <code class="inline-code" dir="ltr">requests</code>. <strong>أول ظهور:</strong> <a href="chapters/11-how-the-internet-and-web-work.html">فصل 11 — الإنترنت والويب بيشتغلوا إزاي</a></p>
+<h3 id="service-layer"><code class="inline-code" dir="ltr">Service</code> <code class="inline-code" dir="ltr">layer</code></h3>
+<p><strong>التعريف:</strong> الجزء في التطبيق اللي بيحتوي على business rules وبينسّق الشغل بين <code class="inline-code" dir="ltr">controllers</code> و<code class="inline-code" dir="ltr">repositories</code>. <strong>مثال:</strong> <code class="inline-code" dir="ltr">LoanService</code> بيتأكد إن النسخة متاحة قبل ما يعمل loan. <strong>أول ظهور:</strong> <a href="chapters/22-application-architecture-and-clean-code.html">فصل 22 — Architecture للتطبيق وClean Code</a></p>
+<h3 id="sharding">Sharding</h3>
+<p><strong>التعريف:</strong> تقسيم البيانات على أكتر من <code class="inline-code" dir="ltr">database</code> أو جهاز بحيث كل واحد يشيل جزء بس من البيانات. <strong>مثال:</strong> العملاء من A–M يروحوا لـ <code class="inline-code" dir="ltr">database</code> والعملاء من N–Z يروحوا لتانية. <strong>أول ظهور:</strong> <a href="chapters/31-backend-system-design-fundamentals.html">فصل 31 — أساسيات undefined System undefined</a></p>
+<h3 id="sla"><code class="inline-code" dir="ltr">SLA</code></h3>
+<p><strong>التعريف:</strong> اختصار <code class="inline-code" dir="ltr">Service</code> Level Agreement — التزام بمستوى خدمة معين، زي uptime أو وقت الاستجابة. <strong>مثال:</strong> <code class="inline-code" dir="ltr">API</code> ممكن توعد بـ 99.9% uptime. <strong>أول ظهور:</strong> <a href="chapters/31-backend-system-design-fundamentals.html">فصل 31 — أساسيات undefined System undefined</a></p>
+<h3 id="spring-boot"><code class="inline-code" dir="ltr">Spring Boot</code></h3>
+<p><strong>التعريف:</strong> <code class="inline-code" dir="ltr">framework</code> مبني على <code class="inline-code" dir="ltr">Spring</code> بيخلّي إنشاء تطبيقات <code class="inline-code" dir="ltr">Java</code> مستقلة وجاهزة للإنتاج أسهل بdefaults معقولة. <strong>مثال:</strong> <code class="inline-code" dir="ltr">Spring Boot</code> يقدر يشغّل web <code class="inline-code" dir="ltr">server</code> بإعدادات قليلة جدًا. <strong>أول ظهور:</strong> <a href="chapters/18-spring-boot-and-rest-apis.html">فصل 18 — undefined وundefined undefined</a></p>
+<h3 id="sql"><code class="inline-code" dir="ltr">SQL</code></h3>
+<p><strong>التعريف:</strong> اختصار Structured <code class="inline-code" dir="ltr">Query</code> Language — اللغة القياسية للتعامل مع relational <code class="inline-code" dir="ltr">databases</code>. <strong>مثال:</strong> <code class="inline-code" dir="ltr">SELECT * FROM books;</code> بيجيب الصفوف من جدول <code class="inline-code" dir="ltr">books</code>. <strong>أول ظهور:</strong> <a href="chapters/13-sql-and-relational-databases.html">فصل 13 — undefined وقواعد البيانات العلائقية</a></p>
+<h3 id="stack-trace">Stack trace</h3>
+<p><strong>التعريف:</strong> تقرير الخطأ اللي بيورّيك سلسلة نداءات الـ <code class="inline-code" dir="ltr">methods</code> اللي وصلت للـ <code class="inline-code" dir="ltr">exception</code>. <strong>مثال:</strong> <code class="inline-code" dir="ltr">stack trace</code> يقدر يوصلك للملف والسطر اللي حصل فيه <code class="inline-code" dir="ltr">NullPointerException</code> بالظبط. <strong>أول ظهور:</strong> <a href="chapters/09-errors-exceptions-and-debugging.html">فصل 09 — undefined وundefined والـ undefined</a></p>
+<h3 id="status-code"><code class="inline-code" dir="ltr">Status</code> code</h3>
+<p><strong>التعريف:</strong> رقم في <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">response</code> بيقول للـ <code class="inline-code" dir="ltr">client</code> إيه اللي حصل. <strong>مثال:</strong> <code class="inline-code" dir="ltr">200</code> معناها <code class="inline-code" dir="ltr">OK</code>، و<code class="inline-code" dir="ltr">404</code> معناها مش موجود، و<code class="inline-code" dir="ltr">500</code> معناها خطأ في السيرفر. <strong>أول ظهور:</strong> <a href="chapters/12-http-and-rest-api-fundamentals.html">فصل 12 — أساسيات undefined وundefined</a></p>
+<h3 id="system-design">System <code class="inline-code" dir="ltr">design</code></h3>
+<p><strong>التعريف:</strong> عملية اتخاذ قرارات عن إزاي أجزاء النظام تتركب مع بعض عشان تحقق متطلبات زي الموثوقية والـ scale وسهولة الصيانة. <strong>مثال:</strong> تختار إزاي <code class="inline-code" dir="ltr">clients</code> و<code class="inline-code" dir="ltr">APIs</code> و<code class="inline-code" dir="ltr">databases</code> وqueues هيتعاملوا مع بعض. <strong>أول ظهور:</strong> <a href="chapters/31-backend-system-design-fundamentals.html">فصل 31 — أساسيات undefined System undefined</a></p>
+<h2 id="t">T</h2>
+<h3 id="terminal"><code class="inline-code" dir="ltr">Terminal</code></h3>
+<p><strong>التعريف:</strong> واجهة نصية بتكتب فيها commands للكمبيوتر ينفذها. <strong>مثال:</strong> تقدر تشغّل <code class="inline-code" dir="ltr">java -version</code> في <code class="inline-code" dir="ltr">terminal</code>. <strong>أول ظهور:</strong> <a href="chapters/01-how-computers-and-programs-work.html">فصل 01 — الكمبيوتر والبرامج بيشتغلوا إزاي</a></p>
+<h3 id="thread"><code class="inline-code" dir="ltr">Thread</code></h3>
+<p><strong>التعريف:</strong> مسار تنفيذ واحد جوه برنامج. <strong>مثال:</strong> <code class="inline-code" dir="ltr">server</code> ممكن يستخدم <code class="inline-code" dir="ltr">threads</code> كتير عشان يخدم <code class="inline-code" dir="ltr">requests</code> كتير. <strong>أول ظهور:</strong> <a href="chapters/29-concurrency-and-asynchronous-programming.html">فصل 29 — undefined والبرمجة غير المتزامنة</a></p>
+<h3 id="thread-pool"><code class="inline-code" dir="ltr">Thread</code> pool</h3>
+<p><strong>التعريف:</strong> مجموعة <code class="inline-code" dir="ltr">threads</code> جاهزة ومدارة بتُعاد استخدامها عشان تشغّل tasks من غير ما تعمل <code class="inline-code" dir="ltr">thread</code> جديد لكل task. <strong>مثال:</strong> web <code class="inline-code" dir="ltr">server</code> بيستخدم <code class="inline-code" dir="ltr">thread pool</code> عشان يتعامل مع <code class="inline-code" dir="ltr">requests</code> بكفاءة. <strong>أول ظهور:</strong> <a href="chapters/29-concurrency-and-asynchronous-programming.html">فصل 29 — undefined والبرمجة غير المتزامنة</a></p>
+<h3 id="transaction"><code class="inline-code" dir="ltr">Transaction</code></h3>
+<p><strong>التعريف:</strong> مجموعة عمليات على <code class="inline-code" dir="ltr">database</code> لازم تنجح أو تفشل كوحدة واحدة. <strong>مثال:</strong> تحويل فلوس بيخصم من حساب ويزوّد حساب تاني في نفس الـ <code class="inline-code" dir="ltr">transaction</code>. <strong>أول ظهور:</strong> <a href="chapters/14-database-design-and-normalization.html">فصل 14 — تصميم undefined والـ Normalization</a></p>
+<h2 id="u">U</h2>
+<h3 id="unit-test">Unit <code class="inline-code" dir="ltr">test</code></h3>
+<p><strong>التعريف:</strong> <code class="inline-code" dir="ltr">test</code> بيختبر جزء صغير من الكود (زي <code class="inline-code" dir="ltr">method</code> أو <code class="inline-code" dir="ltr">class</code> واحدة) بشكل معزول. <strong>مثال:</strong> unit <code class="inline-code" dir="ltr">test</code> بيتأكد إن <code class="inline-code" dir="ltr">method</code> حساب السعر شغالة صح من غير ما يشغّل <code class="inline-code" dir="ltr">Spring</code> أو <code class="inline-code" dir="ltr">database</code>. <strong>أول ظهور:</strong> <a href="chapters/21-testing-and-test-driven-thinking.html">فصل 21 — Testing والتفكير بأسلوب undefined</a></p>
+<h2 id="v">V</h2>
+<h3 id="validation">Validation</h3>
+<p><strong>التعريف:</strong> التأكد إن الدخل أو البيانات مطابقة لقواعد مطلوبة قبل ما نستخدمها. <strong>مثال:</strong> ترفض <code class="inline-code" dir="ltr">request</code> لإنشاء كتاب لو <code class="inline-code" dir="ltr">title</code> فاضي. <strong>أول ظهور:</strong> <a href="chapters/19-validation-error-handling-and-api-design.html">فصل 19 — Validation وundefined Handling وتصميم undefined</a></p>
+<h3 id="variable"><code class="inline-code" dir="ltr">Variable</code></h3>
+<p><strong>التعريف:</strong> مكان ليه اسم في البرنامج بيشيل قيمة. <strong>مثال:</strong> <code class="inline-code" dir="ltr">int age = 25;</code> بيخزن القيمة <code class="inline-code" dir="ltr">25</code> في <code class="inline-code" dir="ltr">variable</code> اسمه <code class="inline-code" dir="ltr">age</code>. <strong>أول ظهور:</strong> <a href="chapters/03-java-fundamentals.html">فصل 03 — أساسيات undefined</a></p>
+<h3 id="virtual-thread">Virtual <code class="inline-code" dir="ltr">thread</code></h3>
+<p><strong>التعريف:</strong> <code class="inline-code" dir="ltr">thread</code> خفيف الـ <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">runtime</code> بيديره، معمولة عشان تخلي برامج الـ concurrency العالي أسهل وأكفأ. <strong>مثال:</strong> virtual <code class="inline-code" dir="ltr">threads</code> تقدر تتعامل مع tasks كتير بتستنى <code class="inline-code" dir="ltr">I/O</code> من غير ما تحتاج <code class="inline-code" dir="ltr">OS</code> <code class="inline-code" dir="ltr">thread</code> غالي لكل task. <strong>أول ظهور:</strong> <a href="chapters/29-concurrency-and-asynchronous-programming.html">فصل 29 — undefined والبرمجة غير المتزامنة</a></p>
+<h2 id="w">W</h2>
+<h3 id="web">Web</h3>
+<p><strong>التعريف:</strong> نظام صفحات وخدمات الويب اللي بنوصل لها عبر الإنترنت باستخدام تقنيات زي <code class="inline-code" dir="ltr">HTTP</code>/<code class="inline-code" dir="ltr">HTTPS</code>. <strong>مثال:</strong> مواقع الويب و<code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">APIs</code> جزء من منظومة الويب. <strong>أول ظهور:</strong> <a href="chapters/11-how-the-internet-and-web-work.html">فصل 11 — الإنترنت والويب بيشتغلوا إزاي</a></p>
+<h2 id="x">X</h2>
+<h3 id="xss"><code class="inline-code" dir="ltr">XSS</code></h3>
+<p><strong>التعريف:</strong> اختصار <code class="inline-code" dir="ltr">Cross-Site</code> Scripting — ثغرة أمنية المهاجم فيها بيخلّي script خبيث يشتغل في متصفح مستخدم تاني. <strong>مثال:</strong> حقل تعليق بيعرض script مش موثوق ممكن يسرق بيانات <code class="inline-code" dir="ltr">session</code> لمستخدم. <strong>أول ظهور:</strong> <a href="chapters/24-security-fundamentals-for-backend-developers.html">فصل 24 — أساسيات Security لمطوري undefined</a></p>
+<hr>
+<h2 id="ملاحظات-على-الاستخدام">ملاحظات على الاستخدام</h2>
+<ul><li>التعريفات هنا بسيطة عن قصد عشان تناسب المبتدئ. الفصول اللي بعد كده بتضيف عمق أكتر.</li><li>في مصطلحات بتظهر في أكتر من فصل؛ رابط "أول ظهور" بيشاور على أول فصل مخطط يظهر فيه المصطلح.</li><li>للمراجع الرسمية، شوف قسم <strong>مصادر إضافية</strong> في كل فصل، ومصادر موثوقة زي:</li><li><a href="https://docs.oracle.com/en/java/" target="_blank" rel="noopener">Oracle undefined Documentation</a></li><li><a href="https://spring.io/projects/spring-boot" target="_blank" rel="noopener">undefined Documentation</a></li><li><a href="https://www.postgresql.org/docs/" target="_blank" rel="noopener">undefined Documentation</a></li><li><a href="https://git-scm.com/doc" target="_blank" rel="noopener">undefined Documentation</a></li><li><a href="https://docs.docker.com/" target="_blank" rel="noopener">undefined Documentation</a></li><li><a href="https://owasp.org/" target="_blank" rel="noopener">undefined</a></li></ul>
+<h2 id="التنقل">التنقل</h2>
+<ul><li><a href="index.html">صفحة الكورس الرئيسية</a></li><li><a href="study-roadmap.html">خريطة الدراسة (Study Roadmap)</a></li><li><a href="progress-tracker.html">متتبع التقدم (Progress Tracker)</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="progress-tracker.html"><span class="pager-label">السابق</span><span class="pager-title">متتبع التقدم</span></a>
+            <a class="pager-link next" href="localization-notes.html"><span class="pager-label">التالي</span><span class="pager-title">ملاحظات التعريب</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#فهرس-سريع">فهرس سريع</a>
+<a class="toc-link toc-l2" href="#a">A</a>
+<a class="toc-link toc-l3" href="#abstraction">Abstraction</a>
+<a class="toc-link toc-l3" href="#acid">ACID</a>
+<a class="toc-link toc-l3" href="#api">API</a>
+<a class="toc-link toc-l3" href="#argument">Argument</a>
+<a class="toc-link toc-l3" href="#array">Array</a>
+<a class="toc-link toc-l3" href="#authentication">Authentication</a>
+<a class="toc-link toc-l3" href="#authorization">Authorization</a>
+<a class="toc-link toc-l3" href="#auto-configuration">Auto-configuration</a>
+<a class="toc-link toc-l2" href="#b">B</a>
+<a class="toc-link toc-l3" href="#bcrypt">BCrypt</a>
+<a class="toc-link toc-l3" href="#bean">Bean</a>
+<a class="toc-link toc-l3" href="#branch">Branch</a>
+<a class="toc-link toc-l3" href="#build-tool">Build tool</a>
+<a class="toc-link toc-l3" href="#bytecode">Bytecode</a>
+<a class="toc-link toc-l2" href="#c">C</a>
+<a class="toc-link toc-l3" href="#cache">Cache</a>
+<a class="toc-link toc-l3" href="#caching">Caching</a>
+<a class="toc-link toc-l3" href="#cap-theorem">CAP theorem</a>
+<a class="toc-link toc-l3" href="#cicd">CI/CD</a>
+<a class="toc-link toc-l3" href="#class">Class</a>
+<a class="toc-link toc-l3" href="#client">Client</a>
+<a class="toc-link toc-l3" href="#collection">Collection</a>
+<a class="toc-link toc-l3" href="#commit">Commit</a>
+<a class="toc-link toc-l3" href="#compiler">Compiler</a>
+<a class="toc-link toc-l3" href="#concurrency">Concurrency</a>
+<a class="toc-link toc-l3" href="#container">Container</a>
+<a class="toc-link toc-l3" href="#controller">Controller</a>
+<a class="toc-link toc-l3" href="#cors">CORS</a>
+<a class="toc-link toc-l3" href="#csrf">CSRF</a>
+<a class="toc-link toc-l2" href="#d">D</a>
+<a class="toc-link toc-l3" href="#debugger">Debugger</a>
+<a class="toc-link toc-l3" href="#dependency">Dependency</a>
+<a class="toc-link toc-l3" href="#dependency-injection-di">Dependency Injection (DI)</a>
+<a class="toc-link toc-l3" href="#di">DI</a>
+<a class="toc-link toc-l3" href="#dns">DNS</a>
+<a class="toc-link toc-l3" href="#docker">Docker</a>
+<a class="toc-link toc-l3" href="#dto">DTO</a>
+<a class="toc-link toc-l2" href="#e">E</a>
+<a class="toc-link toc-l3" href="#encapsulation">Encapsulation</a>
+<a class="toc-link toc-l3" href="#entity">Entity</a>
+<a class="toc-link toc-l3" href="#enum">Enum</a>
+<a class="toc-link toc-l3" href="#environment-variable">Environment variable</a>
+<a class="toc-link toc-l3" href="#event-driven">Event-driven</a>
+<a class="toc-link toc-l3" href="#eventual-consistency">Eventual consistency</a>
+<a class="toc-link toc-l3" href="#exception">Exception</a>
+<a class="toc-link toc-l2" href="#f">F</a>
+<a class="toc-link toc-l3" href="#foreign-key">Foreign key</a>
+<a class="toc-link toc-l2" href="#g">G</a>
+<a class="toc-link toc-l3" href="#generic">Generic</a>
+<a class="toc-link toc-l3" href="#git">Git</a>
+<a class="toc-link toc-l2" href="#h">H</a>
+<a class="toc-link toc-l3" href="#http">HTTP</a>
+<a class="toc-link toc-l3" href="#https">HTTPS</a>
+<a class="toc-link toc-l2" href="#i">I</a>
+<a class="toc-link toc-l3" href="#ide">IDE</a>
+<a class="toc-link toc-l3" href="#idempotency">Idempotency</a>
+<a class="toc-link toc-l3" href="#image">Image</a>
+<a class="toc-link toc-l3" href="#index">Index</a>
+<a class="toc-link toc-l3" href="#inheritance">Inheritance</a>
+<a class="toc-link toc-l3" href="#integration-test">Integration test</a>
+<a class="toc-link toc-l3" href="#interface">Interface</a>
+<a class="toc-link toc-l3" href="#ioc">IoC</a>
+<a class="toc-link toc-l3" href="#ip-address">IP address</a>
+<a class="toc-link toc-l2" href="#j">J</a>
+<a class="toc-link toc-l3" href="#jdbc">JDBC</a>
+<a class="toc-link toc-l3" href="#jdk">JDK</a>
+<a class="toc-link toc-l3" href="#jit">JIT</a>
+<a class="toc-link toc-l3" href="#jpa">JPA</a>
+<a class="toc-link toc-l3" href="#jpql">JPQL</a>
+<a class="toc-link toc-l3" href="#json">JSON</a>
+<a class="toc-link toc-l3" href="#jre">JRE</a>
+<a class="toc-link toc-l3" href="#junit">JUnit</a>
+<a class="toc-link toc-l3" href="#jvm">JVM</a>
+<a class="toc-link toc-l3" href="#jwt">JWT</a>
+<a class="toc-link toc-l3" href="#jwt-claim">JWT claim</a>
+<a class="toc-link toc-l2" href="#k">K</a>
+<a class="toc-link toc-l3" href="#key-cache-key">Key (cache key)</a>
+<a class="toc-link toc-l3" href="#kubernetes">Kubernetes</a>
+<a class="toc-link toc-l2" href="#l">L</a>
+<a class="toc-link toc-l3" href="#lazy-loading">Lazy loading</a>
+<a class="toc-link toc-l3" href="#literal">Literal</a>
+<a class="toc-link toc-l3" href="#load-balancer">Load balancer</a>
+<a class="toc-link toc-l3" href="#logging">Logging</a>
+<a class="toc-link toc-l2" href="#m">M</a>
+<a class="toc-link toc-l3" href="#maven">Maven</a>
+<a class="toc-link toc-l3" href="#merge">Merge</a>
+<a class="toc-link toc-l3" href="#message-queue">Message queue</a>
+<a class="toc-link toc-l3" href="#method">Method</a>
+<a class="toc-link toc-l3" href="#microservices">Microservices</a>
+<a class="toc-link toc-l3" href="#mock">Mock</a>
+<a class="toc-link toc-l3" href="#monolith">Monolith</a>
+<a class="toc-link toc-l2" href="#n">N</a>
+<a class="toc-link toc-l3" href="#normalization">Normalization</a>
+<a class="toc-link toc-l3" href="#null">Null</a>
+<a class="toc-link toc-l2" href="#o">O</a>
+<a class="toc-link toc-l3" href="#object">Object</a>
+<a class="toc-link toc-l3" href="#operator">Operator</a>
+<a class="toc-link toc-l3" href="#orm">ORM</a>
+<a class="toc-link toc-l3" href="#owasp">OWASP</a>
+<a class="toc-link toc-l2" href="#p">P</a>
+<a class="toc-link toc-l3" href="#parameter">Parameter</a>
+<a class="toc-link toc-l3" href="#polymorphism">Polymorphism</a>
+<a class="toc-link toc-l3" href="#pom">POM</a>
+<a class="toc-link toc-l3" href="#port">Port</a>
+<a class="toc-link toc-l3" href="#primary-key">Primary key</a>
+<a class="toc-link toc-l3" href="#profiling">Profiling</a>
+<a class="toc-link toc-l2" href="#q">Q</a>
+<a class="toc-link toc-l3" href="#query">Query</a>
+<a class="toc-link toc-l3" href="#query-parameter">Query parameter</a>
+<a class="toc-link toc-l2" href="#r">R</a>
+<a class="toc-link toc-l3" href="#record">Record</a>
+<a class="toc-link toc-l3" href="#refresh-token">Refresh token</a>
+<a class="toc-link toc-l3" href="#replication">Replication</a>
+<a class="toc-link toc-l3" href="#repository">Repository</a>
+<a class="toc-link toc-l3" href="#repository-layer">Repository layer</a>
+<a class="toc-link toc-l3" href="#rest">REST</a>
+<a class="toc-link toc-l3" href="#return-value">Return value</a>
+<a class="toc-link toc-l2" href="#s">S</a>
+<a class="toc-link toc-l3" href="#scope">Scope</a>
+<a class="toc-link toc-l3" href="#server">Server</a>
+<a class="toc-link toc-l3" href="#service-layer">Service layer</a>
+<a class="toc-link toc-l3" href="#sharding">Sharding</a>
+<a class="toc-link toc-l3" href="#sla">SLA</a>
+<a class="toc-link toc-l3" href="#spring-boot">Spring Boot</a>
+<a class="toc-link toc-l3" href="#sql">SQL</a>
+<a class="toc-link toc-l3" href="#stack-trace">Stack trace</a>
+<a class="toc-link toc-l3" href="#status-code">Status code</a>
+<a class="toc-link toc-l3" href="#system-design">System design</a>
+<a class="toc-link toc-l2" href="#t">T</a>
+<a class="toc-link toc-l3" href="#terminal">Terminal</a>
+<a class="toc-link toc-l3" href="#thread">Thread</a>
+<a class="toc-link toc-l3" href="#thread-pool">Thread pool</a>
+<a class="toc-link toc-l3" href="#transaction">Transaction</a>
+<a class="toc-link toc-l2" href="#u">U</a>
+<a class="toc-link toc-l3" href="#unit-test">Unit test</a>
+<a class="toc-link toc-l2" href="#v">V</a>
+<a class="toc-link toc-l3" href="#validation">Validation</a>
+<a class="toc-link toc-l3" href="#variable">Variable</a>
+<a class="toc-link toc-l3" href="#virtual-thread">Virtual thread</a>
+<a class="toc-link toc-l2" href="#w">W</a>
+<a class="toc-link toc-l3" href="#web">Web</a>
+<a class="toc-link toc-l2" href="#x">X</a>
+<a class="toc-link toc-l3" href="#xss">XSS</a>
+<a class="toc-link toc-l2" href="#ملاحظات-على-الاستخدام">ملاحظات على الاستخدام</a>
+<a class="toc-link toc-l2" href="#التنقل">التنقل</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

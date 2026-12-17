@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25 — Logging وConfiguration والـ Environments — Java Backend From Zero</title>
+  <meta name="description" content="25 — Logging وConfiguration والـ Environments - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="../setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item active" href="25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="../projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="../projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="../projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="../projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="../exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">25 — Logging وConfiguration والـ Environments</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="chapters/25-logging-configuration-and-environments.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>الفصول</span>
+          </div>
+          <h1 id="فصل-25-logging-والإعدادات-والـ-environments">فصل 25 — Logging والإعدادات والـ <code class="inline-code" dir="ltr">Environments</code></h1>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>مستوى الصعوبة</strong></td><td>متوسط</td></tr><tr><td><strong>الوقت المتوقع</strong></td><td>4–6 ساعات (تقدير، مش وعد)</td></tr><tr><td><strong>المتطلبات قبل الفصل</strong></td><td><a href="09-errors-exceptions-and-debugging.html">فصل 09 — الأخطاء والـ undefined والـ undefined</a>, <a href="19-validation-error-handling-and-api-design.html">فصل 19 — Validation ومعالجة الأخطاء وتصميم undefined</a>, <a href="24-security-fundamentals-for-backend-developers.html">فصل 24 — أساسيات الأمان لمطوري undefined</a></td></tr><tr><td><strong>بعد الفصل ده هتقدر</strong></td><td>تستخدم <code class="inline-code" dir="ltr">logging</code> منظم بمستويات واضحة، وتدير إعدادات التطبيق بأمان عبر بيئات <code class="inline-code" dir="ltr">development</code> و<code class="inline-code" dir="ltr">test</code> و<code class="inline-code" dir="ltr">production</code>.</td></tr></tbody></table></div>
+<h2 id="ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</h2>
+<p>لما تطبيقك شغال على اللابتوب بتاعك، أنت شايفه وهو بيقع. لما يشتغل على سيرفر، ممكن مايبقاش قدامك غير الـ <code class="inline-code" dir="ltr">logs</code>. لو الـ <code class="inline-code" dir="ltr">logs</code> دي دوشة، أو ناقصة، أو مليانة secrets، يبقى أنت أعمى. الـ <code class="inline-code" dir="ltr">logging</code> الكويس بيحوّل "في حاجة وقعت" لـ "الطلب ده فشل هنا، وللسبب ده".</p>
+<p>الإعدادات (<code class="inline-code" dir="ltr">configuration</code>) هي النص التاني من المشكلة. التطبيقات الحقيقية بتشتغل في <code class="inline-code" dir="ltr">environments</code> مختلفة: جهازك، جهاز زميلك، اختبارات أوتوماتيك، staging، و<code class="inline-code" dir="ltr">production</code>. كل <code class="inline-code" dir="ltr">environment</code> محتاجة إعدادات مختلفة، زي <code class="inline-code" dir="ltr">database</code> URLs ومستويات الـ <code class="inline-code" dir="ltr">log</code>. لو كتبت القيم دي ثابتة في الكود، هتعمل bugs ومخاطر أمان.</p>
+<p>الفصل ده بيعلّمك عادات التشغيل اليومية اللي بتخلّي أنظمة <code class="inline-code" dir="ltr">back-end</code> قابلة للدعم. مش الحاجات اللامعة، بس هي الفرق بين demo ونظام تقدر تشغّله وانت مطمّن.</p>
+<h2 id="أهداف-التعلم">أهداف التعلم</h2>
+<p>بنهاية الفصل ده هتقدر:</p>
+<ol><li>تشرح ليه <code class="inline-code" dir="ltr">System.out.println</code> مش كفاية للتطبيقات الحقيقية.</li><li>تختار <code class="inline-code" dir="ltr">log</code> levels مناسبة للأحداث الشائعة.</li><li>تستخدم <code class="inline-code" dir="ltr">SLF4J-style</code> parameterized <code class="inline-code" dir="ltr">logging</code> وتسجل <code class="inline-code" dir="ltr">exceptions</code> صح.</li><li>تحدد بيانات مينفعش تتسجل في <code class="inline-code" dir="ltr">logs</code> أبدًا.</li><li>تربط الإعدادات بـ <code class="inline-code" dir="ltr">@ConfigurationProperties</code> وتستخدم <code class="inline-code" dir="ltr">profiles</code> لقيم خاصة بكل <code class="inline-code" dir="ltr">environment</code>.</li><li>تشرح إزاي <code class="inline-code" dir="ltr">environment variables</code> بتعمل override لـ application properties وليه ده مهم.</li><li>تستخدم معلومات Actuator health الأساسية بأمان.</li></ol>
+<h2 id="الدروس">الدروس</h2>
+<h3 id="درس-251-logging-يساعدك-في-production">درس 25.1 — Logging يساعدك في <code class="inline-code" dir="ltr">production</code></h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> <code class="inline-code" dir="ltr">System.out.println</code> مالوش levels، ولا format قياسي، ولا routing سهل، ولا طريقة ثابتة للفلترة. في <code class="inline-code" dir="ltr">production</code> أنت محتاج <code class="inline-code" dir="ltr">logs</code> تقدر تدور فيها وتثق فيها.</p>
+<p><strong>إزاي ده بيشتغل خطوة خطوة.</strong></p>
+<ol><li>استخدم <code class="inline-code" dir="ltr">logging</code> facade (واجهة <code class="inline-code" dir="ltr">interface</code>) في كودك.</li><li>سيب <code class="inline-code" dir="ltr">logging</code> implementation يقرر الـ <code class="inline-code" dir="ltr">logs</code> تروح فين (console، <code class="inline-code" dir="ltr">file</code>، <code class="inline-code" dir="ltr">JSON</code>، نظام <code class="inline-code" dir="ltr">logs</code>).</li><li>اختار level يناسب أهمية الحدث.</li><li>ضيف <code class="inline-code" dir="ltr">context</code> مفيد (IDs، counts)، بس من غير secrets.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">Log</code></strong> — حدث متسجل بيوصف التطبيق عمل إيه.</li><li><strong><code class="inline-code" dir="ltr">Log</code> level</strong> — مستوى أهمية/خطورة رسالة الـ <code class="inline-code" dir="ltr">log</code>.</li><li><strong>SLF4J</strong> — <code class="inline-code" dir="ltr">logging</code> facade (Simple Logging Facade for <code class="inline-code" dir="ltr">Java</code>) بيستخدمه كود <code class="inline-code" dir="ltr">Spring Boot</code>.</li><li><strong>Logback</strong> — implementation الافتراضي للـ <code class="inline-code" dir="ltr">logging</code> في setups كتير من <code class="inline-code" dir="ltr">Spring Boot</code>.</li><li><strong>Parameterized <code class="inline-code" dir="ltr">logging</code></strong> — <code class="inline-code" dir="ltr">logging</code> باستخدام placeholders زي <code class="inline-code" dir="ltr">{}</code> بحيث القيم تتحط بشكل آمن وكفء.</li><li><strong>Correlation <code class="inline-code" dir="ltr">ID</code> / <code class="inline-code" dir="ltr">request</code> <code class="inline-code" dir="ltr">ID</code></strong> — معرّف بيتحط مع <code class="inline-code" dir="ltr">logs</code> الخاصة بطلب واحد عشان تقدر تتبع الطلب عبر السطور.</li></ul>
+<p><strong><code class="inline-code" dir="ltr">Log</code> levels</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">TRACE  very detailed, usually for deep debugging
+DEBUG  useful developer detail
+INFO   normal application events (&quot;started&quot;, &quot;order created&quot;)
+WARN   something unexpected, but the app can continue
+ERROR  something failed and needs attention</code></pre></div>
+<p><strong>مثال — <code class="inline-code" dir="ltr">GreetingService.java</code></strong></p>
+<p>الملف: <code class="inline-code" dir="ltr">src/main/java/com/example/demo/GreetingService.java</code></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">package com.example.demo;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+
+@Service
+public class GreetingService {
+
+    private static final Logger log = LoggerFactory.getLogger(GreetingService.class);
+    private final GreetingProperties properties;
+
+    public GreetingService(GreetingProperties properties) {
+        this.properties = properties;
+    }
+
+    public String greet(String name) {
+        log.debug(&quot;Preparing greeting for nameLength={}&quot;, name == null ? 0 : name.length());
+
+        if (name == null || name.isBlank()) {
+            log.warn(&quot;Greeting requested with missing name&quot;);
+            throw new IllegalArgumentException(&quot;Name is required&quot;);
+        }
+
+        String message = properties.getPrefix() + &quot;, &quot; + name + &quot;!&quot;;
+        log.info(&quot;Greeting created for userIdHint={}&quot;, name.toLowerCase());
+        return message;
+    }
+
+    public void demoError() {
+        try {
+            int result = 10 / 0;
+            log.info(&quot;Result was {}&quot;, result);
+        } catch (ArithmeticException ex) {
+            log.error(&quot;Failed to calculate demo value&quot;, ex);
+        }
+    }
+}</code></pre></div>
+<p><strong>إزاي تشغّله.</strong> حط ده في مشروع <code class="inline-code" dir="ltr">Spring Boot</code> ونادي الـ <code class="inline-code" dir="ltr">methods</code> من <code class="inline-code" dir="ltr">command-line</code> runner أو <code class="inline-code" dir="ltr">controller</code>. شغّل:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">mvn spring-boot:run</code></pre></div>
+<p><strong>النتيجة المتوقعة (أسطر <code class="inline-code" dir="ltr">log</code> مثال؛ الأوقات هتختلف).</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">2026-12-16T10:15:30.123Z  INFO 12345 --- [main] c.example.demo.GreetingService : Greeting created for userIdHint=alice
+2026-12-16T10:15:30.124Z  WARN 12345 --- [main] c.example.demo.GreetingService : Greeting requested with missing name
+2026-12-16T10:15:30.125Z ERROR 12345 --- [main] c.example.demo.GreetingService : Failed to calculate demo value
+java.lang.ArithmeticException: / by zero
+    at com.example.demo.GreetingService.demoError(GreetingService.java:35)</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">LoggerFactory.getLogger(...)</code> — بيعمل logger للـ <code class="inline-code" dir="ltr">class</code> دي. (Lombok <code class="inline-code" dir="ltr">@Slf4j</code> يقدر يولّد ده، بس Lombok اختياري ومحتاج <code class="inline-code" dir="ltr">annotation</code> processing.)</li><li><code class="inline-code" dir="ltr">log.debug(&quot;...{}&quot;, value)</code> — parameterized <code class="inline-code" dir="ltr">logging</code>؛ <code class="inline-code" dir="ltr">{}</code> بيتبدل بالقيمة.</li><li><code class="inline-code" dir="ltr">log.warn(...)</code> — بيحذّر من <code class="inline-code" dir="ltr">input</code> غلط، بس التطبيق يكمل.</li><li><code class="inline-code" dir="ltr">log.error(&quot;... &quot;, ex)</code> — بيسجل الرسالة والـ <code class="inline-code" dir="ltr">stack trace</code>. الـ <code class="inline-code" dir="ltr">exception</code> هو آخر <code class="inline-code" dir="ltr">argument</code>.</li><li>إحنا بنسجل <code class="inline-code" dir="ltr">nameLength</code> وتلميح بسيط، مش passwords ولا <code class="inline-code" dir="ltr">tokens</code>.</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>تستخدم <code class="inline-code" dir="ltr">string</code> concatenation زي <code class="inline-code" dir="ltr">&quot;User &quot; + id</code> في كل حتة → بتعمل <code class="inline-code" dir="ltr">strings</code> حتى لما المستوى مقفول وبتبقى ملخبطة → استخدم <code class="inline-code" dir="ltr">log.info(&quot;User {}&quot;, id)</code>.</li><li>تسجل secrets (passwords، JWTs، <code class="inline-code" dir="ltr">API</code> <code class="inline-code" dir="ltr">keys</code>، بيانات شخصية كاملة) → الـ <code class="inline-code" dir="ltr">logs</code> تبقى حادثة أمان → سجّل IDs ونتايج الأحداث بدل ده.</li></ul>
+<p><strong>متى تستخدمه في شغل <code class="inline-code" dir="ltr">back-end</code>؟</strong> أي <code class="inline-code" dir="ltr">service</code> شغالة في <code class="inline-code" dir="ltr">production</code> بتستخدم <code class="inline-code" dir="ltr">logs</code> للـ debugging والتدقيق والمراقبة. <code class="inline-code" dir="ltr">logs</code> كويسة بتوفر ساعات وقت الحوادث.</p>
+<h3 id="درس-252-configuration-والـ-profiles">درس 25.2 — <code class="inline-code" dir="ltr">Configuration</code> والـ <code class="inline-code" dir="ltr">Profiles</code></h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> نفس الكود لازم يشتغل بإعدادات مختلفة في <code class="inline-code" dir="ltr">environments</code> مختلفة. القيم المكتوبة ثابتًا بتخلّي ده خطر ومؤلم.</p>
+<p><strong>إزاي ده بيشتغل خطوة خطوة.</strong></p>
+<ol><li>حط الإعدادات الافتراضية في <code class="inline-code" dir="ltr">application.properties</code> أو <code class="inline-code" dir="ltr">application.yml</code>.</li><li>اربط القيم المرتبطة ببعض في <code class="inline-code" dir="ltr">class</code> typed باستخدام <code class="inline-code" dir="ltr">@ConfigurationProperties</code>.</li><li>اعمل ملفات خاصة بالـ <code class="inline-code" dir="ltr">profile</code> زي <code class="inline-code" dir="ltr">application-dev.yml</code> و<code class="inline-code" dir="ltr">application-prod.yml</code>.</li><li>فعّل <code class="inline-code" dir="ltr">profile</code> بـ <code class="inline-code" dir="ltr">spring.profiles.active</code> أو <code class="inline-code" dir="ltr">environment variable</code>.</li><li>اعمل override للقيم الحساسة بـ <code class="inline-code" dir="ltr">environment variables</code>.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">Configuration</code></strong> — إعدادات بتغيّر سلوك التطبيق من غير ما تغيّر الكود.</li><li><strong><code class="inline-code" dir="ltr">Profile</code></strong> — مجموعة إعدادات باسم معين لبيئة أو غرض، زي <code class="inline-code" dir="ltr">dev</code> أو <code class="inline-code" dir="ltr">prod</code>.</li><li><strong><code class="inline-code" dir="ltr">Environment</code> <code class="inline-code" dir="ltr">variable</code></strong> — زوج اسم/قيمة بييجي من نظام التشغيل أو بيئة التشغيل.</li><li><strong><code class="inline-code" dir="ltr">Type-safe</code> <code class="inline-code" dir="ltr">configuration</code></strong> — ربط الإعدادات بـ <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">class</code> عشان الأسماء والأنواع تتفحص.</li><li><strong>Precedence</strong> — ترتيب الأولوية اللي بيحدد أنهي مصدر إعداد يكسب لما نفس الخاصية تتحدد أكتر من مرة.</li></ul>
+<p><strong>مثال — إعداد <code class="inline-code" dir="ltr">type-safe</code> و<code class="inline-code" dir="ltr">profiles</code></strong></p>
+<p>الملف: <code class="inline-code" dir="ltr">src/main/java/com/example/demo/GreetingProperties.java</code></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">package com.example.demo;
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
+
+@ConfigurationProperties(prefix = &quot;app.greeting&quot;)
+public class GreetingProperties {
+
+    private String prefix = &quot;Hello&quot;;
+    private int maxNameLength = 50;
+
+    public String getPrefix() { return prefix; }
+    public void setPrefix(String prefix) { this.prefix = prefix; }
+
+    public int getMaxNameLength() { return maxNameLength; }
+    public void setMaxNameLength(int maxNameLength) { this.maxNameLength = maxNameLength; }
+}</code></pre></div>
+<p>الملف: <code class="inline-code" dir="ltr">src/main/java/com/example/demo/DemoApplication.java</code></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">package com.example.demo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
+
+@SpringBootApplication
+@ConfigurationPropertiesScan
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}</code></pre></div>
+<p>الملف: <code class="inline-code" dir="ltr">src/main/resources/application.yml</code></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">yaml</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-yaml">spring:
+  application:
+    name: demo
+app:
+  greeting:
+    prefix: Hello
+    max-name-length: 50
+logging:
+  level:
+    root: INFO
+    com.example.demo: DEBUG</code></pre></div>
+<p>الملف: <code class="inline-code" dir="ltr">src/main/resources/application-prod.yml</code></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">yaml</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-yaml">app:
+  greeting:
+    prefix: Welcome
+logging:
+  level:
+    root: INFO
+    com.example.demo: INFO</code></pre></div>
+<p><strong>إزاي تشغّله.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">mvn spring-boot:run</code></pre></div>
+<p>شغّل ب<code class="inline-code" dir="ltr">profile</code> بتاع prod:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">mvn spring-boot:run -Dspring-boot.run.profiles=prod</code></pre></div>
+<p><strong>النتيجة المتوقعة.</strong> مع الـ <code class="inline-code" dir="ltr">profile</code> الافتراضي، سطور <code class="inline-code" dir="ltr">DEBUG</code> من <code class="inline-code" dir="ltr">com.example.demo</code> ممكن تظهر. مع <code class="inline-code" dir="ltr">prod</code>، نفس سطر <code class="inline-code" dir="ltr">DEBUG</code> هيختفي لأن المستوى بقى <code class="inline-code" dir="ltr">INFO</code>.</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">INFO  ... Greeting created for userIdHint=alice</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">@ConfigurationProperties(prefix = &quot;app.greeting&quot;)</code> — بيربط properties اللي بتبدأ بـ <code class="inline-code" dir="ltr">app.greeting</code>.</li><li><code class="inline-code" dir="ltr">@ConfigurationPropertiesScan</code> — بيقول لـ <code class="inline-code" dir="ltr">Spring Boot</code> يدور على <code class="inline-code" dir="ltr">configuration</code> property <code class="inline-code" dir="ltr">classes</code>.</li><li><code class="inline-code" dir="ltr">application-prod.yml</code> — بيتطبق لما <code class="inline-code" dir="ltr">profile</code> <code class="inline-code" dir="ltr">prod</code> يكون مفعّل.</li><li><code class="inline-code" dir="ltr">com.example.demo: DEBUG</code> — بيحدد <code class="inline-code" dir="ltr">log</code> level على مستوى <code class="inline-code" dir="ltr">package</code>.</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>تكتب passwords بتاعة <code class="inline-code" dir="ltr">database</code> ثابتة في <code class="inline-code" dir="ltr">application.yml</code> → secrets تتسرّب في <code class="inline-code" dir="ltr">Git</code> → استخدم <code class="inline-code" dir="ltr">environment variables</code> أو secret manager.</li><li>تعدّل إعدادات prod عشان تصلح مشكلة محليًا وتنسى ترجعها → سلوك <code class="inline-code" dir="ltr">production</code> يبقى خطر → استخدم <code class="inline-code" dir="ltr">profiles</code>.</li></ul>
+<p><strong>متى تستخدمه في شغل <code class="inline-code" dir="ltr">back-end</code>؟</strong> بتستخدم <code class="inline-code" dir="ltr">profiles</code> للفروقات بين <code class="inline-code" dir="ltr">local/dev/test/prod</code>، و<code class="inline-code" dir="ltr">environment variables</code> للأسرار والقيم الخاصة بكل deployment.</p>
+<h3 id="درس-253-environments-والأولوية-وactuator">درس 25.3 — <code class="inline-code" dir="ltr">Environments</code> والأولوية وActuator</h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> في deployments الحقيقية محتاج تعرف أنهي <code class="inline-code" dir="ltr">configuration</code> شغال وهل التطبيق صحي، من غير ما تكشف secrets.</p>
+<p><strong>إزاي ده بيشتغل خطوة خطوة.</strong></p>
+<ol><li>خلّي <code class="inline-code" dir="ltr">config</code> بره الكود قدر الإمكان (أسلوب 12-factor: <code class="inline-code" dir="ltr">config</code> في <code class="inline-code" dir="ltr">environment</code>).</li><li>افهم precedence: <code class="inline-code" dir="ltr">command-line</code>/system properties و<code class="inline-code" dir="ltr">environment variables</code> ممكن يعملوا override لقيم الملفات.</li><li>استخدم أسماء <code class="inline-code" dir="ltr">environment variables</code> زي <code class="inline-code" dir="ltr">SPRING_DATASOURCE_URL</code> لخصائص <code class="inline-code" dir="ltr">Spring</code>.</li><li>اعرض <code class="inline-code" dir="ltr">endpoints</code> آمنة بس من Actuator.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Actuator</strong> — ميزة في <code class="inline-code" dir="ltr">Spring Boot</code> بتعرض <code class="inline-code" dir="ltr">endpoints</code> تشغيلية زي health وinfo.</li><li><strong>Health check</strong> — فحص بسيط بيقول هل التطبيق شغال.</li><li><strong>12-factor app</strong> — مجموعة مبادئ تصميم للتطبيقات القابلة للنشر؛ واحد منها تخزين <code class="inline-code" dir="ltr">config</code> في <code class="inline-code" dir="ltr">environment</code>.</li></ul>
+<p><strong>مثال — override بالـ <code class="inline-code" dir="ltr">environment</code> وhealth <code class="inline-code" dir="ltr">endpoint</code></strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash"># Environment variable style (name depends on shell/OS)
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/shop_dev</code></pre></div>
+<p>في <code class="inline-code" dir="ltr">application.yml</code>:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">yaml</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-yaml">management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never</code></pre></div>
+<p><strong>إزاي تشغّله.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">mvn spring-boot:run
+curl -i http://localhost:8080/actuator/health</code></pre></div>
+<p><strong>النتيجة المتوقعة.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">HTTP/1.1 200
+...
+{&quot;status&quot;:&quot;UP&quot;}</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">SPRING_DATASOURCE_URL</code> بيترجم لـ <code class="inline-code" dir="ltr">spring.datasource.url</code> (حسب قواعد relaxed binding في <code class="inline-code" dir="ltr">Spring</code>).</li><li><code class="inline-code" dir="ltr">include: health,info</code> بيعرض <code class="inline-code" dir="ltr">endpoint</code>ين بس.</li><li><code class="inline-code" dir="ltr">show-details: never</code> بيمنع تسريب تفاصيل داخلية للنداءات غير الموثوقة.</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>تعرض كل Actuator <code class="inline-code" dir="ltr">endpoints</code> للعامة → ممكن تسرّب <code class="inline-code" dir="ltr">config</code> أو تفاصيل داخلية حساسة → اعرض اللي محتاجه بس وأمّن الباقي.</li><li>تفترض إن local و<code class="inline-code" dir="ltr">production</code> بيتصرفوا نفس التصرف → الإعدادات والبيانات والشبكة مختلفين → اختبر بـ <code class="inline-code" dir="ltr">profiles</code> وإعدادات شبه البيئة الحقيقية.</li></ul>
+<p><strong>متى تستخدمه في شغل <code class="inline-code" dir="ltr">back-end</code>؟</strong> وقت الـ deployment، وإعداد <code class="inline-code" dir="ltr">containers</code>، وتشخيص الأعطال.</p>
+<h2 id="شرح-مرئي">شرح مرئي</h2>
+<figure class="diagram-block"><div class="diagram-label">مخطط <span dir="ltr">Mermaid</span></div><pre class="code-block mermaid-source" dir="ltr"><code>flowchart LR
+    Code[Application code] --&gt; Log[SLF4J API]
+    Log --&gt; LB[Logback]
+    LB --&gt; Console[Console / file / JSON logs]
+    Env[application.yml + profile + env vars] --&gt; App[Spring Boot app]
+    App --&gt; Act[Actuator health]</code></pre></figure>
+<p>الكود بيكتب لـ <code class="inline-code" dir="ltr">logging</code> <code class="inline-code" dir="ltr">API</code>، مش مباشرة لشكل ملف معين. الإعدادات بتيجي من مصادر متعددة وتدخل للتطبيق وهو شغال. Actuator بيديك نافذة تشغيلية صغيرة على health.</p>
+<h2 id="lab-عملي-ضيف-logging-وإعدادات-حسب-profile">Lab عملي — ضيف <code class="inline-code" dir="ltr">logging</code> وإعدادات حسب <code class="inline-code" dir="ltr">profile</code></h2>
+<p><strong>الهدف.</strong> تضيف <code class="inline-code" dir="ltr">logs</code> مفيدة وإعدادات تعتمد على <code class="inline-code" dir="ltr">environment</code> لـ <code class="inline-code" dir="ltr">API</code> بتاعتك.</p>
+<p><strong>المتطلبات.</strong></p>
+<ul><li>استبدل <code class="inline-code" dir="ltr">System.out.println</code> بـ SLF4J <code class="inline-code" dir="ltr">logs</code>.</li><li>استخدم 3 <code class="inline-code" dir="ltr">log</code> levels مختلفة على الأقل بشكل مناسب.</li><li>ضيف <code class="inline-code" dir="ltr">class</code> <code class="inline-code" dir="ltr">@ConfigurationProperties</code>.</li><li>اعمل إعدادات <code class="inline-code" dir="ltr">profile</code> لـ <code class="inline-code" dir="ltr">dev</code> و<code class="inline-code" dir="ltr">prod</code>.</li><li>اعرض <code class="inline-code" dir="ltr">/actuator/health</code>.</li></ul>
+<p><strong>الخطوات.</strong></p>
+<ol><li>ضيف logger في <code class="inline-code" dir="ltr">service</code> وسجّل حدث عادي (<code class="inline-code" dir="ltr">INFO</code>)، وحالة مريبة (<code class="inline-code" dir="ltr">WARN</code>)، وفشل (<code class="inline-code" dir="ltr">ERROR</code> مع <code class="inline-code" dir="ltr">exception</code>).</li><li>اعمل properties <code class="inline-code" dir="ltr">class</code> لميزة واحدة (مثلاً greeting prefix أو pagination size).</li><li>اعمل <code class="inline-code" dir="ltr">application-dev.yml</code> و<code class="inline-code" dir="ltr">application-prod.yml</code> بقيم مختلفة.</li><li>شغّل بكل <code class="inline-code" dir="ltr">profile</code> ولاحظ الفرق.</li><li>ضيف Actuator وتأكد من health <code class="inline-code" dir="ltr">endpoint</code>.</li></ol>
+<p><strong>إزاي تشغّل وتتحقق.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">mvn spring-boot:run -Dspring-boot.run.profiles=dev
+mvn spring-boot:run -Dspring-boot.run.profiles=prod
+curl http://localhost:8080/actuator/health</code></pre></div>
+<p><strong>السلوك أو النتيجة المتوقعة.</strong> التطبيق يشتغل في الـ <code class="inline-code" dir="ltr">profiles</code> الاتنين، والـ <code class="inline-code" dir="ltr">logs</code> تظهر مستويات/قيم مختلفة، وhealth يرجع <code class="inline-code" dir="ltr">{&quot;status&quot;:&quot;UP&quot;}</code>.</p>
+<p><strong>تلميحات.</strong></p>
+<details class="content-details"><summary>تلميح 1</summary><div class="details-body"><p>لو <code class="inline-code" dir="ltr">DEBUG</code> <code class="inline-code" dir="ltr">log</code> مش ظاهر، راجع <code class="inline-code" dir="ltr">logging.level</code> للـ <code class="inline-code" dir="ltr">package</code> بتاعتك.</p></div></details>
+<details class="content-details"><summary>تلميح 2</summary><div class="details-body"><p>استخدم <code class="inline-code" dir="ltr">constructor</code> injection لـ <code class="inline-code" dir="ltr">@ConfigurationProperties</code> <code class="inline-code" dir="ltr">classes</code> زي أي <code class="inline-code" dir="ltr">dependency</code> تانية.</p></div></details>
+<details class="content-details"><summary>تلميح 3</summary><div class="details-body"><p>خلّي secrets بره ملفات الـ <code class="inline-code" dir="ltr">profile</code> اللي بتترفع على <code class="inline-code" dir="ltr">Git</code>. استخدم env vars محلية للباسوردات.</p></div></details>
+<h2 id="تمارين">تمارين</h2>
+<p>جرّب التمارين دي قبل ما تقرأ أي إجابات. الحلول مش متضمنة في الفصل ده (شوف <code class="inline-code" dir="ltr">../exercises/exercise-solutions-policy.md</code>).</p>
+<h3 id="سهل-اختيار-المستوى">سهل — اختيار المستوى</h3>
+<p>اختار level المناسب لكل حدث: app started، invalid user <code class="inline-code" dir="ltr">input</code>، <code class="inline-code" dir="ltr">database</code> unavailable، <code class="inline-code" dir="ltr">SQL</code> <code class="inline-code" dir="ltr">query</code> timing detail.</p>
+<h3 id="متوسط-توقع-نتيجة-الـ-log">متوسط — توقّع نتيجة الـ <code class="inline-code" dir="ltr">log</code></h3>
+<p>لو root level هو <code class="inline-code" dir="ltr">INFO</code> ومستوى <code class="inline-code" dir="ltr">package</code> هو <code class="inline-code" dir="ltr">DEBUG</code>، أنهي اللي هيظهر: <code class="inline-code" dir="ltr">DEBUG</code> في نفس <code class="inline-code" dir="ltr">package</code>، <code class="inline-code" dir="ltr">DEBUG</code> في <code class="inline-code" dir="ltr">package</code> تانية، <code class="inline-code" dir="ltr">INFO</code> في root، <code class="inline-code" dir="ltr">TRACE</code> في أي مكان؟</p>
+<h3 id="تحدي-طلع-قيمة-config-بره-الكود">تحدي — طلّع قيمة <code class="inline-code" dir="ltr">config</code> بره الكود</h3>
+<p>انقل page size ثابتة من الكود لـ <code class="inline-code" dir="ltr">@ConfigurationProperties</code> واعملها override بـ <code class="inline-code" dir="ltr">environment variable</code>.</p>
+<h3 id="مراجعة-الأخطاء-والـ-debugging-فصول-09-و19">مراجعة — الأخطاء والـ debugging (فصول 09 و19)</h3>
+<p>خد <code class="inline-code" dir="ltr">exception</code> من فصل 09 واكتبله رسالة <code class="inline-code" dir="ltr">log</code> كويسة. وبعدين اشرح إزاي <code class="inline-code" dir="ltr">API</code> <code class="inline-code" dir="ltr">error</code> <code class="inline-code" dir="ltr">response</code> من فصل 19 المفروض تختلف عن الـ <code class="inline-code" dir="ltr">log</code>.</p>
+<h2 id="أسئلة-للمراجعة">أسئلة للمراجعة</h2>
+<p>حاول تجاوب على كل الأسئلة قبل ما تفتح الإجابات.</p>
+<ol><li>ليه <code class="inline-code" dir="ltr">System.out.println</code> مش كفاية لـ <code class="inline-code" dir="ltr">production</code> <code class="inline-code" dir="ltr">logging</code>؟</li><li>توقّع اللي هيحصل: <code class="inline-code" dir="ltr">DEBUG</code> <code class="inline-code" dir="ltr">log</code> لما المستوى المضبوط <code class="inline-code" dir="ltr">INFO</code>.</li><li>لقّي المشكلة: <code class="inline-code" dir="ltr">log.info(&quot;Login failed for password=&quot; + password);</code> إيه الغلط؟</li><li>إيه هدف <code class="inline-code" dir="ltr">@ConfigurationProperties</code>؟</li><li>إزاي ملف خاص بالـ <code class="inline-code" dir="ltr">profile</code> زي <code class="inline-code" dir="ltr">application-prod.yml</code> بيساعد؟</li><li>مشكلة صغيرة: تطبيقك شغال محليًا بس بيستخدم <code class="inline-code" dir="ltr">database</code> غلط في <code class="inline-code" dir="ltr">production</code>. أنهي مصادر <code class="inline-code" dir="ltr">configuration</code> لازم تراجعها؟</li><li>ليه تفاصيل Actuator لازم تتعرض بحذر؟</li></ol>
+<details class="content-details"><summary>الإجابات</summary><div class="details-body"><ol><li>لأنه مفيهوش levels ولا structure ولا formatting قياسي ولا <code class="inline-code" dir="ltr">configuration</code> ولا خيارات routing اللي الأنظمة الحقيقية محتاجاها.</li><li>مش هيتسجل لأنه <code class="inline-code" dir="ltr">DEBUG</code> أدق (أقل أهمية) من <code class="inline-code" dir="ltr">INFO</code>.</li><li>بيسجل secret (password) وبيستخدم <code class="inline-code" dir="ltr">string</code> concatenation. شيل السر واستخدم parameterized <code class="inline-code" dir="ltr">logging</code> للسياق الآمن.</li><li>بيربط إعدادات مرتبطة في <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">object</code> typed، فبيخلّي الإعدادات أوضح وأأمن في الاستخدام.</li><li>بيفصل القيم الخاصة بكل <code class="inline-code" dir="ltr">environment</code> عشان نفس الكود يشتغل بإعدادات مختلفة.</li><li>راجع <code class="inline-code" dir="ltr">application.yml</code>، وملفات <code class="inline-code" dir="ltr">profile</code> المفعّلة، و<code class="inline-code" dir="ltr">environment variables</code>، و<code class="inline-code" dir="ltr">command-line</code>/system properties، وإعدادات منصة الـ deployment.</li><li>لأن Actuator ممكن يكشف تفاصيل داخلية عن النظام؛ التعرض الزيادة ممكن يساعد مهاجم أو يسرّب معلومات حساسة.</li></ol></div></details>
+<h2 id="ملخص-الفصل">ملخص الفصل</h2>
+<ul><li>استخدم <code class="inline-code" dir="ltr">logging</code> بأسلوب SLF4J/Logback بدل <code class="inline-code" dir="ltr">System.out.println</code>.</li><li>اختار <code class="inline-code" dir="ltr">log</code> levels حسب الخطورة والقيمة التشغيلية.</li><li>parameterized <code class="inline-code" dir="ltr">logging</code> أوضح وبيمنع بناء <code class="inline-code" dir="ltr">strings</code> زيادة.</li><li>ما تسجلش secrets أو بيانات شخصية حساسة أبدًا.</li><li><code class="inline-code" dir="ltr">@ConfigurationProperties</code> بيخلّي الإعدادات typed ومنظمة.</li><li><code class="inline-code" dir="ltr">profiles</code> و<code class="inline-code" dir="ltr">environment variables</code> بيخلّوا نفس الكود يشتغل بأمان في <code class="inline-code" dir="ltr">environments</code> مختلفة.</li><li>Actuator health <code class="inline-code" dir="ltr">endpoints</code> مفيدة، بس اعرضها بشكل متعمد.</li></ul>
+<h2 id="checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</h2>
+<ul><li>[ ] أقدر أشرح الفرق بين <code class="inline-code" dir="ltr">System.out.println</code> والـ structured <code class="inline-code" dir="ltr">logging</code>.</li><li>[ ] أقدر أختار <code class="inline-code" dir="ltr">log</code> level مناسب لحدث معين.</li><li>[ ] أقدر أكتب parameterized <code class="inline-code" dir="ltr">logs</code> وأسجل <code class="inline-code" dir="ltr">exceptions</code> بشكل صحيح.</li><li>[ ] أقدر أعمل <code class="inline-code" dir="ltr">class</code> <code class="inline-code" dir="ltr">@ConfigurationProperties</code> وأربط القيم بيها.</li><li>[ ] أقدر أستخدم ملفات <code class="inline-code" dir="ltr">configuration</code> خاصة بالـ <code class="inline-code" dir="ltr">profile</code>.</li><li>[ ] أقدر أشرح إزاي <code class="inline-code" dir="ltr">environment variables</code> بتعمل override للإعدادات.</li><li>[ ] أقدر أعرض Actuator health <code class="inline-code" dir="ltr">endpoint</code> أساسي بأمان.</li></ul>
+<h2 id="الربط-بالفصل-اللي-جاي">الربط بالفصل اللي جاي</h2>
+<p>تطبيقك دلوقتي بقى له هيكل، وأساسيات أمان، و<code class="inline-code" dir="ltr">logs</code>، وإعدادات واعية بالـ <code class="inline-code" dir="ltr">environment</code>. الخطوة الجاية إنك تعبّيه وتشغّله بشكل ثابت على أي جهاز. <a href="26-docker-and-containerization.html">فصل 26 — undefined وContainerization</a> هيبني على ده عن طريق وضع التطبيق والـ <code class="inline-code" dir="ltr">dependencies</code> بتاعته في <code class="inline-code" dir="ltr">containers</code>.</p>
+<h2 id="مصادر-إضافية">مصادر إضافية</h2>
+<ul><li><a href="https://docs.spring.io/spring-boot/reference/features/logging.html" target="_blank" rel="noopener">undefined undefined - Logging</a> — التوثيق الرسمي لـ <code class="inline-code" dir="ltr">logging</code> في <code class="inline-code" dir="ltr">Spring Boot</code>.</li><li><a href="https://docs.spring.io/spring-boot/reference/features/external-config.html" target="_blank" rel="noopener">undefined undefined - Externalized undefined</a> — إزاي الإعدادات والأولوية بتشتغل.</li><li><a href="https://docs.spring.io/spring-boot/reference/actuator/endpoints.html" target="_blank" rel="noopener">undefined undefined - Actuator undefined</a> — التوثيق الرسمي لـ Actuator <code class="inline-code" dir="ltr">endpoints</code>.</li><li><a href="https://www.slf4j.org/manual.html" target="_blank" rel="noopener">SLF4J Manual</a> — دليل SLF4J الرسمي.</li></ul>
+<hr>
+<h2 id="navigation">Navigation</h2>
+<ul><li><a href="24-security-fundamentals-for-backend-developers.html">← السابق: فصل 24 — أساسيات الأمان لمطوري undefined</a></li><li><a href="../index.html">صفحة الكورس الرئيسية</a></li><li><a href="26-docker-and-containerization.html">التالي: فصل 26 — undefined وContainerization</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="24-security-fundamentals-for-backend-developers.html"><span class="pager-label">السابق</span><span class="pager-title">24 — أساسيات Security لمطوري Back-End</span></a>
+            <a class="pager-link next" href="26-docker-and-containerization.html"><span class="pager-label">التالي</span><span class="pager-title">26 — Docker والـ Containerization</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</a>
+<a class="toc-link toc-l2" href="#أهداف-التعلم">أهداف التعلم</a>
+<a class="toc-link toc-l2" href="#الدروس">الدروس</a>
+<a class="toc-link toc-l3" href="#درس-251-logging-يساعدك-في-production">درس 25.1 — Logging يساعدك في production</a>
+<a class="toc-link toc-l3" href="#درس-252-configuration-والـ-profiles">درس 25.2 — Configuration والـ Profiles</a>
+<a class="toc-link toc-l3" href="#درس-253-environments-والأولوية-وactuator">درس 25.3 — Environments والأولوية وActuator</a>
+<a class="toc-link toc-l2" href="#شرح-مرئي">شرح مرئي</a>
+<a class="toc-link toc-l2" href="#lab-عملي-ضيف-logging-وإعدادات-حسب-profile">Lab عملي — ضيف logging وإعدادات حسب profile</a>
+<a class="toc-link toc-l2" href="#تمارين">تمارين</a>
+<a class="toc-link toc-l3" href="#سهل-اختيار-المستوى">سهل — اختيار المستوى</a>
+<a class="toc-link toc-l3" href="#متوسط-توقع-نتيجة-الـ-log">متوسط — توقّع نتيجة الـ log</a>
+<a class="toc-link toc-l3" href="#تحدي-طلع-قيمة-config-بره-الكود">تحدي — طلّع قيمة config بره الكود</a>
+<a class="toc-link toc-l3" href="#مراجعة-الأخطاء-والـ-debugging-فصول-09-و19">مراجعة — الأخطاء والـ debugging (فصول 09 و19)</a>
+<a class="toc-link toc-l2" href="#أسئلة-للمراجعة">أسئلة للمراجعة</a>
+<a class="toc-link toc-l2" href="#ملخص-الفصل">ملخص الفصل</a>
+<a class="toc-link toc-l2" href="#checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</a>
+<a class="toc-link toc-l2" href="#الربط-بالفصل-اللي-جاي">الربط بالفصل اللي جاي</a>
+<a class="toc-link toc-l2" href="#مصادر-إضافية">مصادر إضافية</a>
+<a class="toc-link toc-l2" href="#navigation">Navigation</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

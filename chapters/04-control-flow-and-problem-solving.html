@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04 — Control Flow وحل المشكلات — Java Backend From Zero</title>
+  <meta name="description" content="04 — Control Flow وحل المشكلات - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="../setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item active" href="04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="../projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="../projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="../projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="../projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="../exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">04 — Control Flow وحل المشكلات</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="chapters/04-control-flow-and-problem-solving.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>الفصول</span>
+          </div>
+          <h1 id="فصل-04-control-flow-وحل-المشكلات">فصل 04 — Control Flow وحل المشكلات</h1>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>مستوى الصعوبة</strong></td><td>مبتدئ</td></tr><tr><td><strong>الوقت المتوقع</strong></td><td>5–7 ساعات (تقدير تقريبي مش وعد)</td></tr><tr><td><strong>المتطلبات قبل الفصل</strong></td><td><a href="03-java-fundamentals.html">فصل 03 — أساسيات undefined</a></td></tr><tr><td><strong>بعد الفصل ده هتقدر</strong></td><td>هتقدر تكتب برامج تاخد قرارات، تكرر خطوات بأمان، وتحل مشاكل صغيرة خطوة خطوة.</td></tr></tbody></table></div>
+<h2 id="ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</h2>
+<p>لحد دلوقتي برامجك بتمشي من فوق لتحت، سطر ورا سطر. ده مفيد، بس المشاكل الحقيقية محتاجة اختيارات وتكرار: "لو الباسورد غلط، ارفضه." "فضل اسأل لحد ما الـ <code class="inline-code" dir="ltr">input</code> يبقى صح." "اجمع كل عنصر في الطلب."</p>
+<p>القدرة دي اسمها <strong>control flow</strong> — يعني تتحكم أنهي سطور تشتغل، وإمتى، وكام مرة. كود الـ <code class="inline-code" dir="ltr">back-end</code> مليان control flow: التحقق من الطلبات، فحص الصلاحيات، اللف على <code class="inline-code" dir="ltr">records</code>، إعادة المحاولة للعمليات الآمنة، وتطبيق قواعد الشغل.</p>
+<p>الفصل ده كمان بيعلمك عادة مهمة في حل المشكلات: قبل ما تكتب <code class="inline-code" dir="ltr">loops</code> و <code class="inline-code" dir="ltr">conditions</code>، قرر البرنامج المفروض يعمل إيه في كل حالة. خطة صغيرة بتمنع كود ملخبط.</p>
+<h2 id="أهداف-التعلم">أهداف التعلم</h2>
+<p>بنهاية الفصل ده هتكون قادر إنك:</p>
+<ol><li>تستخدم <code class="inline-code" dir="ltr">if</code> و <code class="inline-code" dir="ltr">else if</code> و <code class="inline-code" dir="ltr">else</code> علشان تاخد قرارات.</li><li>تكتب <code class="inline-code" dir="ltr">conditions</code> باستخدام comparison operators و logical operators.</li><li>تستخدم traditional <code class="inline-code" dir="ltr">switch</code> و modern switch expression.</li><li>تختار بين <code class="inline-code" dir="ltr">loops</code> نوع <code class="inline-code" dir="ltr">for</code> و <code class="inline-code" dir="ltr">while</code> و <code class="inline-code" dir="ltr">do-while</code>.</li><li>تستخدم <code class="inline-code" dir="ltr">break</code> و <code class="inline-code" dir="ltr">continue</code> بحذر.</li><li>تطبق <code class="inline-code" dir="ltr">patterns</code> شائعة: <code class="inline-code" dir="ltr">input</code> validation، running total، <code class="inline-code" dir="ltr">min/max</code>، و counting.</li><li>تتجنب أخطاء <code class="inline-code" dir="ltr">loops</code> الشائعة زي infinite <code class="inline-code" dir="ltr">loops</code> و <code class="inline-code" dir="ltr">off-by-one</code> <code class="inline-code" dir="ltr">errors</code>.</li></ol>
+<h2 id="الدروس">الدروس</h2>
+<h3 id="الدرس-041-القرارات-باستخدام-if-والشروط-المنطقية">الدرس 04.1 — القرارات باستخدام <code class="inline-code" dir="ltr">if</code> والشروط المنطقية</h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> البرامج محتاجة تتصرف بشكل مختلف حسب الـ <code class="inline-code" dir="ltr">data</code>.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>اكتب <code class="inline-code" dir="ltr">condition</code> تطلع <code class="inline-code" dir="ltr">true</code> أو <code class="inline-code" dir="ltr">false</code>.</li><li>استخدم <code class="inline-code" dir="ltr">if</code> علشان تشغل كود بس لما الشرط يبقى true.</li><li>ضيف <code class="inline-code" dir="ltr">else if</code> لحالات أكتر.</li><li>ضيف <code class="inline-code" dir="ltr">else</code> لحالة "أي حاجة غير كده".</li><li>اجمع <code class="inline-code" dir="ltr">conditions</code> مع logical operators لما تحتاج.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Control flow</strong> — الترتيب اللي statements البرنامج بتشتغل بيه.</li><li><strong><code class="inline-code" dir="ltr">Condition</code></strong> — expression نتيجته يا إما <code class="inline-code" dir="ltr">true</code> يا إما <code class="inline-code" dir="ltr">false</code>.</li><li><strong>Comparison operator</strong> — بيقارن قيم: <code class="inline-code" dir="ltr">==</code>, <code class="inline-code" dir="ltr">!=</code>, <code class="inline-code" dir="ltr">&gt;</code>, <code class="inline-code" dir="ltr">&lt;</code>, <code class="inline-code" dir="ltr">&gt;=</code>, <code class="inline-code" dir="ltr">&lt;=</code>.</li><li><strong>Logical operator</strong> — بيجمع <code class="inline-code" dir="ltr">conditions</code>: <code class="inline-code" dir="ltr">&amp;&amp;</code> (and), <code class="inline-code" dir="ltr">||</code> (or), <code class="inline-code" dir="ltr">!</code> (not).</li><li><strong><code class="inline-code" dir="ltr">Short-circuiting</code></strong> — مع <code class="inline-code" dir="ltr">&amp;&amp;</code> <code class="inline-code" dir="ltr">Java</code> بتوقف بدري لو الجزء الأول false؛ ومع <code class="inline-code" dir="ltr">||</code> بتوقف بدري لو الجزء الأول true. ده بيوفر شغل غير لازم وممكن يمنع أخطاء.</li><li><strong>Block</strong> — كود جوه <code class="inline-code" dir="ltr">{ ... }</code>.</li></ul>
+<p><strong>مثال — <code class="inline-code" dir="ltr">GradeChecker.java</code></strong></p>
+<p>احفظه باسم <code class="inline-code" dir="ltr">GradeChecker.java</code>.</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">public class GradeChecker {
+    public static void main(String[] args) {
+        int score = 78;
+
+        if (score &lt; 0 || score &gt; 100) {
+            System.out.println(&quot;Invalid score&quot;);
+        } else if (score &gt;= 90) {
+            System.out.println(&quot;Grade: A&quot;);
+        } else if (score &gt;= 70) {
+            System.out.println(&quot;Grade: B&quot;);
+        } else if (score &gt;= 50) {
+            System.out.println(&quot;Grade: C&quot;);
+        } else {
+            System.out.println(&quot;Grade: F&quot;);
+        }
+
+        boolean passed = score &gt;= 50 &amp;&amp; score &lt;= 100;
+        System.out.println(&quot;Passed: &quot; + passed);
+    }
+}</code></pre></div>
+<p><strong>تشغّله إزاي.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac GradeChecker.java
+java GradeChecker</code></pre></div>
+<p><strong>الـ <code class="inline-code" dir="ltr">output</code> المتوقع.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Grade: B
+Passed: true</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">int score = 78;</code> — بيخزن الدرجة اللي هنفحصها.</li><li><code class="inline-code" dir="ltr">if (score &lt; 0 || score &gt; 100)</code> — بيفحص القيم غير الصحيحة الأول. <code class="inline-code" dir="ltr">||</code> معناها "or".</li><li><code class="inline-code" dir="ltr">else if (score &gt;= 90)</code> — بتشتغل بس لما الشرط اللي قبلها كان false.</li><li>باقي فروع <code class="inline-code" dir="ltr">else if</code> / <code class="inline-code" dir="ltr">else</code> بتتعامل مع النطاقات التانية.</li><li><code class="inline-code" dir="ltr">boolean passed = score &gt;= 50 &amp;&amp; score &lt;= 100;</code> — <code class="inline-code" dir="ltr">&amp;&amp;</code> معناها "and": لازم الجزئين يبقوا true.</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>تستخدم <code class="inline-code" dir="ltr">=</code> بدل <code class="inline-code" dir="ltr">==</code> في <code class="inline-code" dir="ltr">condition</code> → <code class="inline-code" dir="ltr">=</code> بتعمل assignment لقيمة → استخدم <code class="inline-code" dir="ltr">==</code> لمقارنة الأرقام/الـ booleans.</li><li>تكتب الشروط بترتيب غلط → شرط عام يمسك حالات بدري → افحص النطاق الأكثر تحديدًا أو الأعلى الأول لما النطاقات تتداخل.</li></ul>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> بيستخدم ده.</strong> التحقق من بيانات الطلب، فحص الـ roles والصلاحيات، واختيار <code class="inline-code" dir="ltr">status</code> codes للـ <code class="inline-code" dir="ltr">response</code> كلها معتمدة على <code class="inline-code" dir="ltr">conditions</code>.</p>
+<h3 id="الدرس-042-switch-و-loops-والتكرار">الدرس 04.2 — <code class="inline-code" dir="ltr">switch</code> و <code class="inline-code" dir="ltr">Loops</code> والتكرار</h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> بعض القرارات بتختار خيار واحد من قيم كتير. وبعض المهام محتاجة تتكرر لحد ما نوصل لهدف.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li>استخدم <code class="inline-code" dir="ltr">switch</code> لما تكون بتختار بناءً على قيمة واحدة.</li><li>استخدم <code class="inline-code" dir="ltr">for</code> <code class="inline-code" dir="ltr">loop</code> لما تكون عارف هتكرر كام مرة.</li><li>استخدم <code class="inline-code" dir="ltr">while</code> <code class="inline-code" dir="ltr">loop</code> لما هتكرر طول ما شرط معين true.</li><li>استخدم <code class="inline-code" dir="ltr">do-while</code> <code class="inline-code" dir="ltr">loop</code> لما جسم الـ <code class="inline-code" dir="ltr">loop</code> لازم يشتغل مرة واحدة على الأقل.</li><li>استخدم <code class="inline-code" dir="ltr">break</code> علشان تخرج من <code class="inline-code" dir="ltr">loop/switch</code> بدري؛ واستخدم <code class="inline-code" dir="ltr">continue</code> علشان تتخطى لبداية اللفة اللي بعدها.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong><code class="inline-code" dir="ltr">Loop</code></strong> — تركيب بيكرر كود.</li><li><strong>Iteration</strong> — لفة واحدة جوه <code class="inline-code" dir="ltr">loop</code>.</li><li><strong><code class="inline-code" dir="ltr">for</code> <code class="inline-code" dir="ltr">loop</code></strong> — <code class="inline-code" dir="ltr">loop</code> فيها initialization و <code class="inline-code" dir="ltr">condition</code> و update في سطر واحد.</li><li><strong><code class="inline-code" dir="ltr">while</code> <code class="inline-code" dir="ltr">loop</code></strong> — بتكرر طول ما الشرط true.</li><li><strong><code class="inline-code" dir="ltr">do-while</code> <code class="inline-code" dir="ltr">loop</code></strong> — بتشتغل مرة، وبعدين تكرر طول ما الشرط true.</li><li><strong><code class="inline-code" dir="ltr">break</code></strong> — بتخرج فورًا من الـ <code class="inline-code" dir="ltr">loop</code> أو الـ switch الحالي.</li><li><strong><code class="inline-code" dir="ltr">continue</code></strong> — بتتخطى باقي اللفة الحالية وتروح للي بعدها.</li><li><strong>Infinite <code class="inline-code" dir="ltr">loop</code></strong> — <code class="inline-code" dir="ltr">loop</code> عمرها ما بتقف لأن شرط الوقوف عمره ما بيتحقق.</li></ul>
+<p><strong>مثال — <code class="inline-code" dir="ltr">NumberMenu.java</code></strong></p>
+<p>احفظه باسم <code class="inline-code" dir="ltr">NumberMenu.java</code>.</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">import java.util.Scanner;
+
+public class NumberMenu {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int total = 0;
+        int count = 0;
+
+        while (true) {
+            System.out.print(&quot;Enter a number (0 to stop): &quot;);
+            int number = scanner.nextInt();
+
+            if (number == 0) {
+                break;
+            }
+
+            if (number &lt; 0) {
+                System.out.println(&quot;Negative numbers are ignored.&quot;);
+                continue;
+            }
+
+            total = total + number;
+            count++;
+        }
+
+        System.out.println(&quot;Count: &quot; + count);
+        System.out.println(&quot;Total: &quot; + total);
+
+        int day = 3;
+        String dayName = switch (day) {
+            case 1 -&gt; &quot;Monday&quot;;
+            case 2 -&gt; &quot;Tuesday&quot;;
+            case 3 -&gt; &quot;Wednesday&quot;;
+            default -&gt; &quot;Unknown day&quot;;
+        };
+        System.out.println(&quot;Day: &quot; + dayName);
+
+        scanner.close();
+    }
+}</code></pre></div>
+<p><strong>تشغّله إزاي.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac NumberMenu.java
+java NumberMenu</code></pre></div>
+<p><strong>الـ <code class="inline-code" dir="ltr">output</code> المتوقع.</strong> (الـ <code class="inline-code" dir="ltr">input</code> من المستخدم ظاهر بعد الـ prompts)</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Enter a number (0 to stop): 5
+Enter a number (0 to stop): -2
+Negative numbers are ignored.
+Enter a number (0 to stop): 7
+Enter a number (0 to stop): 0
+Count: 2
+Total: 12
+Day: Wednesday</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">while (true)</code> — بيبدأ <code class="inline-code" dir="ltr">loop</code> كانت هتفضل شغالة للأبد إلا لو وقفناها.</li><li><code class="inline-code" dir="ltr">if (number == 0) { break; }</code> — بيوقف الـ <code class="inline-code" dir="ltr">loop</code> لما المستخدم يدخل 0.</li><li><code class="inline-code" dir="ltr">continue</code> — بيتخطى باقي اللفة دي لما الرقم يبقى سالب.</li><li><code class="inline-code" dir="ltr">total = total + number;</code> — بيجمّع running total.</li><li><code class="inline-code" dir="ltr">count++;</code> — بيزود العداد 1 (نفس معنى <code class="inline-code" dir="ltr">count = count + 1</code>).</li><li><code class="inline-code" dir="ltr">switch (day) { ... }</code> — ده modern <strong>switch expression</strong> (متاح في <code class="inline-code" dir="ltr">Java</code> الحديثة؛ والكورس ده بيستخدم <code class="inline-code" dir="ltr">Java</code> 25 فده مدعوم). بيختار قيمة بناءً على <code class="inline-code" dir="ltr">day</code>.</li><li><code class="inline-code" dir="ltr">-&gt;</code> — بيشاور على النتيجة الخاصة بالحالة دي.</li><li><code class="inline-code" dir="ltr">default</code> — بيتعامل مع أي قيمة ما اتطابقتش فوق.</li></ul>
+<p><strong>Traditional switch (برضه صحيح):</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">String label;
+switch (day) {
+    case 1:
+        label = &quot;Monday&quot;;
+        break;
+    case 2:
+        label = &quot;Tuesday&quot;;
+        break;
+    default:
+        label = &quot;Unknown day&quot;;
+        break;
+}</code></pre></div>
+<p>استخدم الـ modern switch expression لما تكون عايز تطلع قيمة بشكل نضيف. واستخدم الشكل التقليدي لما تحتاج أسلوب أقدم أو أكتر من statement في كل case.</p>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>تنسى تحدّث شرط/متغير الـ <code class="inline-code" dir="ltr">loop</code> → infinite <code class="inline-code" dir="ltr">loop</code> → اتأكد إن في حاجة بتتغير كل iteration.</li><li>تنسى <code class="inline-code" dir="ltr">break</code> في traditional switch → التنفيذ "يقع" على الـ case اللي بعدها (fall through) → ضيف <code class="inline-code" dir="ltr">break</code> أو استخدم switch expression.</li><li><code class="inline-code" dir="ltr">off-by-one</code> <code class="inline-code" dir="ltr">errors</code> (<code class="inline-code" dir="ltr">&lt;</code> مقابل <code class="inline-code" dir="ltr">&lt;=</code>) → الـ <code class="inline-code" dir="ltr">loop</code> تشتغل مرة زيادة أو مرة ناقصة → اختبر بقيم صغيرة.</li></ul>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> بيستخدم ده.</strong> الـ <code class="inline-code" dir="ltr">loops</code> بتعالج قوائم <code class="inline-code" dir="ltr">records</code>. والـ switches بتربط قيم زي <code class="inline-code" dir="ltr">status</code> codes أو roles أو أنواع أوامر.</p>
+<h3 id="الدرس-043-patterns-لحل-المشكلات">الدرس 04.3 — <code class="inline-code" dir="ltr">Patterns</code> لحل المشكلات</h3>
+<p><strong>المشكلة اللي ده بيحلها.</strong> مشاكل كتير للمبتدئين شكلها جديد بس بتستخدم نفس الـ <code class="inline-code" dir="ltr">patterns</code>. لما تعرف الـ <code class="inline-code" dir="ltr">patterns</code> دي، هتبقى أسرع وأهدى.</p>
+<p><strong>إزاي ده بيشتغل، خطوة خطوة.</strong></p>
+<ol><li><strong>Validate <code class="inline-code" dir="ltr">input</code></strong> — افحص القيم قبل ما تستخدمها.</li><li><strong>Accumulate total</strong> — ابدأ من 0 واجمع كل قيمة.</li><li><strong>Count matches</strong> — ابدأ من 0 وزوّد 1 لما الشرط يتحقق.</li><li><strong>Find <code class="inline-code" dir="ltr">min/max</code></strong> — ابدأ بأول قيمة، وبدّلها لما تلاقي قيمة أصغر/أكبر.</li><li>اختبر بمدخلات عادية، وحدّية (edge)، وغلط.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Validation</strong> — التأكد إن الـ <code class="inline-code" dir="ltr">input</code> مقبول قبل استخدامه.</li><li><strong>Accumulator</strong> — <code class="inline-code" dir="ltr">variable</code> بيجمع نتيجة مع الوقت (زي total).</li><li><strong>Edge case</strong> — مدخل غير معتاد بس ممكن، زي 0 أو رقم سالب أو قيمة كبيرة جدًا.</li></ul>
+<p><strong>مثال — <code class="inline-code" dir="ltr">MinMaxFinder.java</code></strong></p>
+<p>احفظه باسم <code class="inline-code" dir="ltr">MinMaxFinder.java</code>.</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">import java.util.Scanner;
+
+public class MinMaxFinder {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print(&quot;How many numbers will you enter? &quot;);
+        int count = scanner.nextInt();
+
+        if (count &lt;= 0) {
+            System.out.println(&quot;Count must be greater than 0.&quot;);
+            scanner.close();
+            return;
+        }
+
+        int min = Integer.MAX_VALUE;
+        int max = Integer.MIN_VALUE;
+        int total = 0;
+
+        for (int i = 1; i &lt;= count; i++) {
+            System.out.print(&quot;Enter number &quot; + i + &quot;: &quot;);
+            int value = scanner.nextInt();
+
+            total += value;
+
+            if (value &lt; min) {
+                min = value;
+            }
+            if (value &gt; max) {
+                max = value;
+            }
+        }
+
+        double average = (double) total / count;
+
+        System.out.println(&quot;Min: &quot; + min);
+        System.out.println(&quot;Max: &quot; + max);
+        System.out.println(&quot;Average: &quot; + average);
+
+        scanner.close();
+    }
+}</code></pre></div>
+<p><strong>تشغّله إزاي.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac MinMaxFinder.java
+java MinMaxFinder</code></pre></div>
+<p><strong>الـ <code class="inline-code" dir="ltr">output</code> المتوقع.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">How many numbers will you enter? 4
+Enter number 1: 10
+Enter number 2: 3
+Enter number 3: 8
+Enter number 4: 6
+Min: 3
+Max: 10
+Average: 6.75</code></pre></div>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">if (count &lt;= 0) { ... return; }</code> — بيعمل validation للـ <code class="inline-code" dir="ltr">input</code>. <code class="inline-code" dir="ltr">return;</code> بيطلع من <code class="inline-code" dir="ltr">main</code> بدري.</li><li><code class="inline-code" dir="ltr">min</code> بيبدأ بـ <code class="inline-code" dir="ltr">Integer.MAX_VALUE</code> (رقم صحيح كبير جدًا) علشان أي رقم حقيقي يبقى أصغر منه.</li><li><code class="inline-code" dir="ltr">max</code> بيبدأ بـ <code class="inline-code" dir="ltr">Integer.MIN_VALUE</code> للسبب العكسي.</li><li><code class="inline-code" dir="ltr">for (int i = 1; i &lt;= count; i++)</code> — بتكرر بالظبط <code class="inline-code" dir="ltr">count</code> مرة.</li><li><code class="inline-code" dir="ltr">total += value;</code> — بيزوّد على الـ running total.</li><li>شرطَي <code class="inline-code" dir="ltr">if</code> بيحدّثوا <code class="inline-code" dir="ltr">min</code> و <code class="inline-code" dir="ltr">max</code> لما يحتاجوا.</li><li><code class="inline-code" dir="ltr">(double) total / count</code> — بيجبر القسمة تبقى عشرية (درس فصل 03).</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li>تحط <code class="inline-code" dir="ltr">min</code> بـ 0 — ده يفشل لما كل الأرقام موجبة وإنت أصلاً عايز أصغر رقم اتدخل؛ الأفضل تبدأ بقيمة كبيرة جدًا أو بأول <code class="inline-code" dir="ltr">input</code>.</li><li>تستخدم integer division للمتوسط — هتخسر الكسور.</li></ul>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> بيستخدم ده.</strong> الـ <code class="inline-code" dir="ltr">patterns</code> دي بتظهر في التقارير، الـ analytics، الـ validation، ومعالجة الدُفعات (batch processing).</p>
+<h2 id="شرح-بصري">شرح بصري</h2>
+<figure class="diagram-block"><div class="diagram-label">مخطط <span dir="ltr">Mermaid</span></div><pre class="code-block mermaid-source" dir="ltr"><code>flowchart TD
+    A[Start] --&gt; B[Read score]
+    B --&gt; C{score &lt; 0 OR score &gt; 100?}
+    C -- Yes --&gt; D[Print Invalid score]
+    C -- No --&gt; E{score &gt;= 90?}
+    E -- Yes --&gt; F[Print A]
+    E -- No --&gt; G{score &gt;= 70?}
+    G -- Yes --&gt; H[Print B]
+    G -- No --&gt; I{score &gt;= 50?}
+    I -- Yes --&gt; J[Print C]
+    I -- No --&gt; K[Print F]
+    D --&gt; L[End]
+    F --&gt; L
+    H --&gt; L
+    J --&gt; L
+    K --&gt; L</code></pre></figure>
+<p>الرسمة بتوضح اتخاذ القرار كأنه مسار. لمسار درجة واحد بس بيتاخد لو الدرجة صحيحة. وده نفس منطق سلسلة <code class="inline-code" dir="ltr">if / else if / else</code>.</p>
+<h2 id="lab-عملي-سعر-الوجبة-مع-الخصم">Lab عملي — سعر الوجبة مع الخصم</h2>
+<p><strong>الهدف.</strong> تبني برنامج يحسب أسعار وجبات بقاعدة خصم ويكرر لحد ما المستخدم يخلص.</p>
+<p><strong>المتطلبات.</strong></p>
+<ul><li>اسأل بشكل متكرر عن سعر الوجبة.</li><li>لو السعر سالب، اطبع خطأ واطلب تاني.</li><li>لو السعر 100 أو أكتر، طبق خصم 10%.</li><li>اجمع كل سعر نهائي للوجبة في running total.</li><li>اسأل المستخدم لو عايز يضيف وجبة تانية (<code class="inline-code" dir="ltr">yes</code>/<code class="inline-code" dir="ltr">no</code>).</li><li>في الآخر اطبع عدد الوجبات والإجمالي.</li></ul>
+<p><strong>الخطوات.</strong></p>
+<ol><li>اعمل <code class="inline-code" dir="ltr">MealTotal.java</code> فيه <code class="inline-code" dir="ltr">main</code> <code class="inline-code" dir="ltr">method</code> و <code class="inline-code" dir="ltr">Scanner</code>.</li><li>اعمل <code class="inline-code" dir="ltr">variables</code> لـ <code class="inline-code" dir="ltr">total</code> و <code class="inline-code" dir="ltr">mealCount</code>.</li><li>استخدم <code class="inline-code" dir="ltr">loop</code> تشتغل مرة واحدة على الأقل (<code class="inline-code" dir="ltr">do-while</code> مناسبة هنا).</li><li>اقرأ السعر. لو سالب، اطبع رسالة وتخطى الإضافة.</li><li>احسب السعر النهائي (طبق الخصم لما يلزم).</li><li>ضيفه للـ total وزوّد العداد.</li><li>اسأل هل يكمل ولا لأ.</li><li>بعد الـ <code class="inline-code" dir="ltr">loop</code> اطبع الملخص.</li></ol>
+<p><strong>إزاي تشغّل وتتأكد.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">javac MealTotal.java
+java MealTotal</code></pre></div>
+<p><strong>السلوك أو النتيجة المتوقعة.</strong> مثال:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Enter meal price: 120
+Discount applied. Final price: 108.0
+Add another meal? (yes/no): yes
+Enter meal price: 50
+Final price: 50.0
+Add another meal? (yes/no): no
+Meals: 2
+Total: 158.0</code></pre></div>
+<p><strong>Hints.</strong></p>
+<details class="content-details"><summary>Hint 1</summary><div class="details-body"><p>الـ <code class="inline-code" dir="ltr">do-while</code> <code class="inline-code" dir="ltr">loop</code> مفيدة هنا لأنك دايمًا عايز تسأل عن وجبة واحدة على الأقل.</p></div></details>
+<details class="content-details"><summary>Hint 2</summary><div class="details-body"><p>خد بالك وإنت بتخلط <code class="inline-code" dir="ltr">nextDouble()</code> مع <code class="inline-code" dir="ltr">nextLine()</code>. بعد قراءة رقم، ممكن تحتاج <code class="inline-code" dir="ltr">scanner.nextLine();</code> زيادة قبل ما تقرأ <code class="inline-code" dir="ltr">yes/no</code>.</p></div></details>
+<details class="content-details"><summary>Hint 3</summary><div class="details-body"><p>اتعامل مع الخصم بـ <code class="inline-code" dir="ltr">if</code>: لو price >= 100 يبقى السعر النهائي <code class="inline-code" dir="ltr">price * 0.9</code>؛ غير كده السعر النهائي هو <code class="inline-code" dir="ltr">price</code>.</p></div></details>
+<h2 id="تمارين">تمارين</h2>
+<p>جرّب دول قبل ما تبص على أي إجابات. الحلول مش متضمنة في الفصل ده (شوف <a href="../exercises/exercise-solutions-policy.html">undefined</a>).</p>
+<h3 id="سهل-موجب-سالب-ولا-صفر">سهل — موجب، سالب، ولا صفر</h3>
+<p>اكتب برنامج يقرأ integer ويطبع هل هو positive ولا negative ولا zero.</p>
+<p><strong>السلوك المتوقع.</strong> إدخال <code class="inline-code" dir="ltr">5</code> يطبع <code class="inline-code" dir="ltr">Positive</code>، و <code class="inline-code" dir="ltr">-3</code> يطبع <code class="inline-code" dir="ltr">Negative</code>، و <code class="inline-code" dir="ltr">0</code> يطبع <code class="inline-code" dir="ltr">Zero</code>.</p>
+<h3 id="متوسط-تتبع-loop">متوسط — تتبع <code class="inline-code" dir="ltr">loop</code></h3>
+<p>الكود ده هيطبع إيه؟</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">int sum = 0;
+for (int i = 1; i &lt;= 4; i++) {
+    sum += i;
+}
+System.out.println(sum);</code></pre></div>
+<p>اتتبعه بكتابة قيمة <code class="inline-code" dir="ltr">i</code> و <code class="inline-code" dir="ltr">sum</code> في كل iteration.</p>
+<p><strong>السلوك المتوقع.</strong> توضح الـ trace والـ <code class="inline-code" dir="ltr">output</code> النهائي <code class="inline-code" dir="ltr">10</code>.</p>
+<h3 id="تحدي-fizzbuzz">تحدي — <code class="inline-code" dir="ltr">FizzBuzz</code></h3>
+<p>اكتب برنامج يطبع الأرقام من 1 لـ 30. لمضاعفات 3 اطبع <code class="inline-code" dir="ltr">Fizz</code>، ولمضاعفات 5 اطبع <code class="inline-code" dir="ltr">Buzz</code>، ولمضاعفات الاتنين اطبع <code class="inline-code" dir="ltr">FizzBuzz</code>. غير كده اطبع الرقم نفسه.</p>
+<p><strong>السلوك المتوقع.</strong> <code class="inline-code" dir="ltr">3</code> تبقى <code class="inline-code" dir="ltr">Fizz</code>، و <code class="inline-code" dir="ltr">5</code> تبقى <code class="inline-code" dir="ltr">Buzz</code>، و <code class="inline-code" dir="ltr">15</code> تبقى <code class="inline-code" dir="ltr">FizzBuzz</code>، و <code class="inline-code" dir="ltr">7</code> تفضل <code class="inline-code" dir="ltr">7</code>.</p>
+<h3 id="مراجعة-مراجعة-variables-من-فصل-03">مراجعة — مراجعة <code class="inline-code" dir="ltr">variables</code> من فصل 03</h3>
+<p>اكتب برنامج صغير يخزن اسم منتج (<code class="inline-code" dir="ltr">String</code>)، وسعر (<code class="inline-code" dir="ltr">double</code>)، وكمية (<code class="inline-code" dir="ltr">int</code>)، وبعدين يطبع سطر زي <code class="inline-code" dir="ltr">3 x Pen = 4.5</code> (أو total منسق). ده بيراجع <code class="inline-code" dir="ltr">variables</code> والـ operators من فصل 03.</p>
+<p><strong>السلوك المتوقع.</strong> البرنامج يعمل <code class="inline-code" dir="ltr">compile</code> ويشتغل ويطبع القيمة المحسوبة الصح.</p>
+<h2 id="اختبار-سريع">اختبار سريع</h2>
+<p>حاول تجاوب على كل الأسئلة قبل ما تفتح الإجابات.</p>
+<ol><li>إيه الفرق بين <code class="inline-code" dir="ltr">=</code> و <code class="inline-code" dir="ltr">==</code>؟</li><li>إمتى تبقى <code class="inline-code" dir="ltr">for</code> <code class="inline-code" dir="ltr">loop</code> أنسب من <code class="inline-code" dir="ltr">while</code> <code class="inline-code" dir="ltr">loop</code>؟</li><li>توقّع الـ <code class="inline-code" dir="ltr">output</code>:</li></ol>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">for (int i = 0; i &lt; 3; i++) {
+    System.out.println(i);
+}</code></pre></div>
+<ol><li>دور على الـ bug:</li></ol>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">int n = 1;
+while (n &lt;= 5) {
+    System.out.println(n);
+}</code></pre></div>
+<ol><li><code class="inline-code" dir="ltr">continue</code> بتعمل إيه جوه <code class="inline-code" dir="ltr">loop</code>؟</li><li>ليه لازم تعمل validation للـ <code class="inline-code" dir="ltr">input</code> قبل ما تستخدمه؟</li><li>يعني إيه <code class="inline-code" dir="ltr">short-circuiting</code> في <code class="inline-code" dir="ltr">&amp;&amp;</code>؟</li></ol>
+<details class="content-details"><summary>الإجابات</summary><div class="details-body"><ol><li><code class="inline-code" dir="ltr">=</code> بتعمل assignment لقيمة في <code class="inline-code" dir="ltr">variable</code>. <code class="inline-code" dir="ltr">==</code> بتقارن قيمتين علشان تشوف هل هما متساويين.</li><li>الـ <code class="inline-code" dir="ltr">for</code> <code class="inline-code" dir="ltr">loop</code> مناسبة لما تكون عارف هتكرر كام مرة (أو عندك counter واضح). الـ <code class="inline-code" dir="ltr">while</code> <code class="inline-code" dir="ltr">loop</code> مناسبة لما التكرار معتمد على شرط ممكن يتغير بطريقة أقل قابلية للتوقع.</li><li>هيطبع <code class="inline-code" dir="ltr">0</code> و <code class="inline-code" dir="ltr">1</code> و <code class="inline-code" dir="ltr">2</code> كل واحد في سطر.</li><li>الـ <code class="inline-code" dir="ltr">loop</code> عمرها ما بتغير <code class="inline-code" dir="ltr">n</code>، فبالتالي الشرط يفضل true للأبد (infinite <code class="inline-code" dir="ltr">loop</code>). ضيف <code class="inline-code" dir="ltr">n++;</code> جوه الـ <code class="inline-code" dir="ltr">loop</code>.</li><li><code class="inline-code" dir="ltr">continue</code> بتتخطى باقي اللفة الحالية وتروح للـ iteration اللي بعدها.</li><li>الـ <code class="inline-code" dir="ltr">input</code> غير الصحيح ممكن يطلع نتائج غلط أو يسبب crashes. الـ validation بيمسك الـ <code class="inline-code" dir="ltr">data</code> الغلط بدري وبيخلّي السلوك متوقع.</li><li>مع <code class="inline-code" dir="ltr">&amp;&amp;</code>، لو الجزء الشمال false، <code class="inline-code" dir="ltr">Java</code> مش بتقيّم الجزء اليمين لأن الشرط كله مستحيل يبقى true.</li></ol></div></details>
+<h2 id="ملخص-الفصل">ملخص الفصل</h2>
+<ul><li><code class="inline-code" dir="ltr">if</code>/<code class="inline-code" dir="ltr">else if</code>/<code class="inline-code" dir="ltr">else</code> بتخلّي البرامج تختار مسارات مختلفة.</li><li>comparison و logical operators بيبنوا <code class="inline-code" dir="ltr">conditions</code>؛ و <code class="inline-code" dir="ltr">&amp;&amp;</code> و <code class="inline-code" dir="ltr">||</code> بيعملوا <code class="inline-code" dir="ltr">short-circuit</code>.</li><li><code class="inline-code" dir="ltr">switch</code> بيختار بين قيم معروفة؛ والـ modern switch expressions مدعومة في <code class="inline-code" dir="ltr">Java</code> الحديثة.</li><li><code class="inline-code" dir="ltr">for</code> و <code class="inline-code" dir="ltr">while</code> و <code class="inline-code" dir="ltr">do-while</code> بيكرروا خطوات؛ اختار على حسب المشكلة.</li><li><code class="inline-code" dir="ltr">patterns</code> شائعة تشمل validation، totals، counting، و <code class="inline-code" dir="ltr">min/max.</code></li></ul>
+<h2 id="checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</h2>
+<ul><li>[ ] أقدر أكتب سلسلة <code class="inline-code" dir="ltr">if</code>/<code class="inline-code" dir="ltr">else</code> تتعامل مع حالات متعددة صح.</li><li>[ ] أقدر أستخدم <code class="inline-code" dir="ltr">&amp;&amp;</code> و <code class="inline-code" dir="ltr">||</code> و comparison operators علشان أبني <code class="inline-code" dir="ltr">conditions</code>.</li><li>[ ] أقدر أكتب <code class="inline-code" dir="ltr">for</code> <code class="inline-code" dir="ltr">loop</code> و <code class="inline-code" dir="ltr">while</code> <code class="inline-code" dir="ltr">loop</code> من غير ما أنسخ tutorial.</li><li>[ ] أقدر أشرح <code class="inline-code" dir="ltr">break</code> و <code class="inline-code" dir="ltr">continue</code> بيعملوا إيه.</li><li>[ ] أقدر أشوف infinite <code class="inline-code" dir="ltr">loop</code> وأصلحها.</li><li>[ ] أقدر أحل مشكلة صغيرة باستخدام <code class="inline-code" dir="ltr">pattern</code> زي <code class="inline-code" dir="ltr">total/count/min-max.</code></li></ul>
+<h2 id="الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</h2>
+<p>برامجك دلوقتي تقدر تاخد قرارات وتكرر شغل، بس الكود لسه كله جوه <code class="inline-code" dir="ltr">main</code>. في <a href="05-methods-and-code-organization.html">فصل 05 — undefined وتنظيم الكود</a> هتتعلم تحط المنطق جوه <code class="inline-code" dir="ltr">methods</code> علشان الكود يبقى reusable ومقروء وأسهل في الاختبار.</p>
+<h2 id="مصادر-إضافية">مصادر إضافية</h2>
+<ul><li><a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/flow.html" target="_blank" rel="noopener">The undefined Tutorials: Control Flow Statements</a> — دليل Oracle الرسمي للـ <code class="inline-code" dir="ltr">if/switch/loops.</code></li><li><a href="https://dev.java/learn/language-basics/controlling-flow/" target="_blank" rel="noopener">undefined: Control Flow</a> — صفحة Oracle الحديثة عن control flow.</li><li><a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/operators.html" target="_blank" rel="noopener">The undefined Tutorials: Operators</a> — مرجع للـ comparison و logical operators.</li></ul>
+<hr>
+<h2 id="التنقل">التنقل</h2>
+<ul><li><a href="03-java-fundamentals.html">← السابق: فصل 03 — أساسيات undefined</a></li><li><a href="../index.html">صفحة الكورس الرئيسية</a></li><li><a href="05-methods-and-code-organization.html">التالي: فصل 05 — undefined وتنظيم الكود</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="03-java-fundamentals.html"><span class="pager-label">السابق</span><span class="pager-title">03 — أساسيات Java</span></a>
+            <a class="pager-link next" href="05-methods-and-code-organization.html"><span class="pager-label">التالي</span><span class="pager-title">05 — Methods وتنظيم الكود</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</a>
+<a class="toc-link toc-l2" href="#أهداف-التعلم">أهداف التعلم</a>
+<a class="toc-link toc-l2" href="#الدروس">الدروس</a>
+<a class="toc-link toc-l3" href="#الدرس-041-القرارات-باستخدام-if-والشروط-المنطقية">الدرس 04.1 — القرارات باستخدام if والشروط المنطقية</a>
+<a class="toc-link toc-l3" href="#الدرس-042-switch-و-loops-والتكرار">الدرس 04.2 — switch و Loops والتكرار</a>
+<a class="toc-link toc-l3" href="#الدرس-043-patterns-لحل-المشكلات">الدرس 04.3 — Patterns لحل المشكلات</a>
+<a class="toc-link toc-l2" href="#شرح-بصري">شرح بصري</a>
+<a class="toc-link toc-l2" href="#lab-عملي-سعر-الوجبة-مع-الخصم">Lab عملي — سعر الوجبة مع الخصم</a>
+<a class="toc-link toc-l2" href="#تمارين">تمارين</a>
+<a class="toc-link toc-l3" href="#سهل-موجب-سالب-ولا-صفر">سهل — موجب، سالب، ولا صفر</a>
+<a class="toc-link toc-l3" href="#متوسط-تتبع-loop">متوسط — تتبع loop</a>
+<a class="toc-link toc-l3" href="#تحدي-fizzbuzz">تحدي — FizzBuzz</a>
+<a class="toc-link toc-l3" href="#مراجعة-مراجعة-variables-من-فصل-03">مراجعة — مراجعة variables من فصل 03</a>
+<a class="toc-link toc-l2" href="#اختبار-سريع">اختبار سريع</a>
+<a class="toc-link toc-l2" href="#ملخص-الفصل">ملخص الفصل</a>
+<a class="toc-link toc-l2" href="#checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</a>
+<a class="toc-link toc-l2" href="#الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</a>
+<a class="toc-link toc-l2" href="#مصادر-إضافية">مصادر إضافية</a>
+<a class="toc-link toc-l2" href="#التنقل">التنقل</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

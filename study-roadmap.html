@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>خريطة الدراسة — Java Backend From Zero</title>
+  <meta name="description" content="خريطة الدراسة - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item active" href="study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="chapters/00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="chapters/01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="chapters/02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="chapters/03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="chapters/04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="chapters/05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="chapters/06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="chapters/07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="chapters/08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="chapters/09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="chapters/10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="chapters/11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="chapters/12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="chapters/13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="chapters/14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="chapters/15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="chapters/16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="chapters/17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="chapters/18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="chapters/19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="chapters/20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="chapters/21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="chapters/22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="chapters/23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="chapters/24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="chapters/25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="chapters/26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="chapters/27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="chapters/28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="chapters/29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item" href="chapters/30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="chapters/31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="chapters/32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="chapters/33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">خريطة الدراسة</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="study-roadmap.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>البداية</span>
+          </div>
+          <h1 id="خريطة-الدراسة-study-roadmap">خريطة الدراسة (Study Roadmap)</h1>
+<p>الخريطة دي هتساعدك تمشي في الكورس بطريقة واقعية وتقدر تستمر عليها. هي خطة، مش عقد. عدّلها على قد حياتك وظروفك.</p>
+<blockquote><p><strong>كل أرقام الوقت اللي في الملف ده تقديرات مش وعود.</strong> في فصول هتفهمها بسرعة، وفصول تانية هتاخد منك وقت أطول. الهدف إنك تمشي بثبات وتفهم بجد.</p></blockquote>
+<h2 id="تسلسل-التعلم-المقترح">تسلسل التعلم المقترح</h2>
+<p>امشِ على الفصول بالترتيب من 00 لحد 33. وابني المشاريع في المحطات اللي مكتوبة.</p>
+<ol><li><a href="chapters/00-how-to-use-this-course.html">فصل 00 — إزاي تستخدم الكورس ده</a></li><li><a href="chapters/01-how-computers-and-programs-work.html">فصل 01 — الكمبيوتر والبرامج بيشتغلوا إزاي</a></li><li><a href="chapters/02-your-first-steps-with-programming.html">فصل 02 — أول خطواتك في البرمجة</a></li><li><a href="chapters/03-java-fundamentals.html">فصل 03 — أساسيات undefined</a></li><li><a href="chapters/04-control-flow-and-problem-solving.html">فصل 04 — Control Flow وحل المشكلات</a></li><li><a href="chapters/05-methods-and-code-organization.html">فصل 05 — undefined وتنظيم الكود</a></li><li><a href="chapters/06-arrays-strings-and-basic-data-structures.html">فصل 06 — undefined وundefined وundefined Structures الأساسية</a></li><li><a href="chapters/07-object-oriented-programming.html">فصل 07 — undefined</a></li><li><a href="chapters/08-core-java-and-the-collections-framework.html">فصل 08 — Core undefined والـ undefined undefined</a></li><li><a href="chapters/09-errors-exceptions-and-debugging.html">فصل 09 — undefined وundefined والـ undefined</a></li><li><strong>محطة:</strong> <a href="projects/project-01-console-application.html">مشروع 1 — Console Application</a></li><li><a href="chapters/10-git-and-github-fundamentals.html">فصل 10 — أساسيات undefined وundefined</a></li><li><a href="chapters/11-how-the-internet-and-web-work.html">فصل 11 — الإنترنت والويب بيشتغلوا إزاي</a></li><li><a href="chapters/12-http-and-rest-api-fundamentals.html">فصل 12 — أساسيات undefined وundefined</a></li><li><a href="chapters/13-sql-and-relational-databases.html">فصل 13 — undefined وقواعد البيانات العلائقية</a></li><li><a href="chapters/14-database-design-and-normalization.html">فصل 14 — تصميم undefined والـ Normalization</a></li><li><a href="chapters/15-jdbc-and-database-access.html">فصل 15 — undefined والوصول للـ undefined</a></li><li><a href="chapters/16-build-tools-and-dependency-management.html">فصل 16 — undefined Tools وإدارة undefined</a></li><li><strong>محطة:</strong> <a href="projects/project-02-database-application.html">مشروع 2 — undefined Application</a></li><li><a href="chapters/17-spring-framework-fundamentals.html">فصل 17 — أساسيات undefined undefined</a></li><li><a href="chapters/18-spring-boot-and-rest-apis.html">فصل 18 — undefined وundefined undefined</a></li><li><a href="chapters/19-validation-error-handling-and-api-design.html">فصل 19 — Validation وundefined Handling وتصميم undefined</a></li><li><a href="chapters/20-spring-data-jpa-and-hibernate.html">فصل 20 — undefined undefined undefined وundefined</a></li><li><a href="chapters/21-testing-and-test-driven-thinking.html">فصل 21 — Testing والتفكير بأسلوب undefined</a></li><li><strong>محطة:</strong> <a href="projects/project-03-rest-api.html">مشروع 3 — undefined undefined</a> (البناء الأساسي؛ وتقوية الـ security تكمل بعد فصل 23)</li><li><a href="chapters/22-application-architecture-and-clean-code.html">فصل 22 — Architecture للتطبيق وClean Code</a></li><li><a href="chapters/23-authentication-and-authorization.html">فصل 23 — undefined وundefined</a></li><li><a href="chapters/24-security-fundamentals-for-backend-developers.html">فصل 24 — أساسيات Security لمطوري undefined</a></li><li><a href="chapters/25-logging-configuration-and-environments.html">فصل 25 — Logging وundefined والـ undefined</a></li><li><a href="chapters/26-docker-and-containerization.html">فصل 26 — undefined والـ Containerization</a></li><li><a href="chapters/27-deployment-and-ci-cd-fundamentals.html">فصل 27 — أساسيات Deployment وundefined</a></li><li><a href="chapters/28-caching-and-performance-fundamentals.html">فصل 28 — أساسيات Caching والـ Performance</a></li><li><a href="chapters/29-concurrency-and-asynchronous-programming.html">فصل 29 — undefined والبرمجة غير المتزامنة</a></li><li><a href="chapters/30-messaging-and-event-driven-fundamentals.html">فصل 30 — أساسيات Messaging والـ undefined</a></li><li><a href="chapters/31-backend-system-design-fundamentals.html">فصل 31 — أساسيات undefined System undefined</a></li><li><strong>محطة:</strong> <a href="projects/final-capstone-project.html">المشروع النهائي — Capstone</a></li><li><a href="chapters/32-final-capstone-project.html">فصل 32 — المشروع النهائي Capstone</a> (استخدمه جنب brief المشروع النهائي)</li><li><a href="chapters/33-what-to-learn-next.html">فصل 33 — تتعلم إيه بعد كده</a></li></ol>
+<h2 id="المراحل-في-لمحة">المراحل في لمحة</h2>
+<div class="table-wrap"><table><thead><tr><th>المرحلة</th><th>الفصول</th><th>المحطة</th><th>الوقت المتوقع (تقدير)</th><th>انقل للمرحلة اللي بعدها لما...</th></tr></thead><tbody><tr><td>Phase 0 — توجيه وبداية</td><td>00</td><td>الإعداد خلص</td><td>1–2 ساعة</td><td>تكون ثبّت الأدوات وعارف تستخدم الكورس</td></tr><tr><td>Phase 1 — أساسيات البرمجة</td><td>01–09</td><td><a href="projects/project-01-console-application.html">مشروع 1</a></td><td>35–55 ساعة</td><td>تقدر تكتب وتشغّل وتعمل debug وتشرح برامج <code class="inline-code" dir="ltr">Java</code> صغيرة باستخدام <code class="inline-code" dir="ltr">OOP</code> والـ collections</td></tr><tr><td>Phase 2 — شغل الـ developer والويب</td><td>10–12</td><td><code class="inline-code" dir="ltr">Git</code> repo + ملاحظات تصميم <code class="inline-code" dir="ltr">API</code></td><td>10–16 ساعة</td><td>تقدر تستخدم <code class="inline-code" dir="ltr">Git</code> الأساسي وتشرح <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">request/response</code> و<code class="inline-code" dir="ltr">endpoint</code> <code class="inline-code" dir="ltr">REST</code> بسيط</td></tr><tr><td>Phase 3 — قواعد البيانات</td><td>13–16</td><td><a href="projects/project-02-database-application.html">مشروع 2</a></td><td>25–40 ساعة</td><td>تقدر تصمم <code class="inline-code" dir="ltr">schema</code> صغير، وتكتب <code class="inline-code" dir="ltr">SQL</code>، وتوصل لـ <code class="inline-code" dir="ltr">PostgreSQL</code> من <code class="inline-code" dir="ltr">Java</code> بشكل آمن</td></tr><tr><td>Phase 4 — <code class="inline-code" dir="ltr">Spring Boot</code> back end</td><td>17–22</td><td><a href="projects/project-03-rest-api.html">مشروع 3</a></td><td>35–55 ساعة</td><td>تقدر تبني <code class="inline-code" dir="ltr">Spring Boot</code> <code class="inline-code" dir="ltr">REST API</code> متطبق على <code class="inline-code" dir="ltr">layers</code> ومختبر فيه validation وpersistence</td></tr><tr><td>Phase 5 — ممارسة احترافية</td><td>23–28</td><td>تطبيق مؤمّن وداخل <code class="inline-code" dir="ltr">container</code></td><td>30–45 ساعة</td><td>تقدر تضيف أساسيات auth، وتضبط <code class="inline-code" dir="ltr">environments</code>، وتشغّل التطبيق بـ <code class="inline-code" dir="ltr">Docker</code>، وتشرح <code class="inline-code" dir="ltr">CI/CD</code> flow</td></tr><tr><td>Phase 6 — أساسيات أوسع</td><td>29–31</td><td>ملاحظات تصميم للـ capstone</td><td>18–30 ساعة</td><td>تقدر تشرح مخاطر concurrency، و<code class="inline-code" dir="ltr">trade-offs</code> بتاعة messaging، واختيارات <code class="inline-code" dir="ltr">system design</code> الأساسية</td></tr><tr><td>Phase 7 — الـ Capstone وما بعده</td><td>32–33</td><td><a href="projects/final-capstone-project.html">المشروع النهائي</a></td><td>30–50 ساعة</td><td>تقدر تسلّم وتشرح تطبيق <code class="inline-code" dir="ltr">back-end</code> صغير كامل</td></tr></tbody></table></div>
+<p><strong>إجمالي تقديري تقريبي:</strong> 180–280 ساعة.</p>
+<h2 id="خريطة-اعتماد-الفصول-chapter-dependency-map">خريطة اعتماد الفصول (Chapter <code class="inline-code" dir="ltr">dependency</code> map)</h2>
+<figure class="diagram-block"><div class="diagram-label">مخطط <span dir="ltr">Mermaid</span></div><pre class="code-block mermaid-source" dir="ltr"><code>flowchart TD
+    C00[00 Orientation] --&gt; C01[01 Computers &amp; Programs]
+    C01 --&gt; C02[02 First Steps]
+    C02 --&gt; C03[03 Java Fundamentals]
+    C03 --&gt; C04[04 Control Flow]
+    C04 --&gt; C05[05 Methods]
+    C05 --&gt; C06[06 Arrays &amp; Strings]
+    C06 --&gt; C07[07 OOP]
+    C07 --&gt; C08[08 Collections]
+    C08 --&gt; C09[09 Errors &amp; Debugging]
+    C09 --&gt; P1[Project 1]
+
+    C09 --&gt; C10[10 Git &amp; GitHub]
+    C10 --&gt; C11[11 Internet &amp; Web]
+    C11 --&gt; C12[12 HTTP &amp; REST]
+
+    C12 --&gt; C13[13 SQL]
+    C13 --&gt; C14[14 DB Design]
+    C14 --&gt; C15[15 JDBC]
+    C15 --&gt; C16[16 Maven]
+    C16 --&gt; P2[Project 2]
+
+    C16 --&gt; C17[17 Spring Fundamentals]
+    C12 --&gt; C17
+    C17 --&gt; C18[18 Spring Boot REST]
+    C18 --&gt; C19[19 Validation &amp; Errors]
+    C18 --&gt; C20[20 Spring Data JPA]
+    C19 --&gt; C21[21 Testing]
+    C20 --&gt; C21
+    C21 --&gt; P3[Project 3]
+
+    C21 --&gt; C22[22 Architecture]
+    C22 --&gt; C23[23 Auth]
+    C23 --&gt; C24[24 Security]
+    C24 --&gt; C25[25 Logging &amp; Config]
+    C25 --&gt; C26[26 Docker]
+    C26 --&gt; C27[27 Deployment &amp; CI/CD]
+    C27 --&gt; C28[28 Caching &amp; Performance]
+
+    C22 --&gt; C29[29 Concurrency]
+    C28 --&gt; C29
+    C29 --&gt; C30[30 Messaging &amp; Events]
+    C30 --&gt; C31[31 System Design]
+    C31 --&gt; P4[Final Capstone]
+    P4 --&gt; C33[33 What to Learn Next]</code></pre></figure>
+<p><strong>إزاي تقرأ الرسمة دي:</strong> الأسهم معناها "يفضل تكون فاهم ده قبل ده". لكن المسار الأساسي لسه هو الترتيب الرقمي. <code class="inline-code" dir="ltr">Git</code> (10) تقدر تبدأه بدري أول ما يبقى عندك ملفات تتابعها.</p>
+<h2 id="جدول-part-time-واقعي">جدول <code class="inline-code" dir="ltr">part-time</code> واقعي</h2>
+<h3 id="افتراض-تقدر-تغيره">افتراض (تقدر تغيّره)</h3>
+<ul><li><strong>6–8 ساعات في الأسبوع</strong> (تقدير)</li><li><strong>3–4 جلسات في الأسبوع</strong></li><li>في أسابيع هتبقى خفيفة، وفي مشاريع ممكن تاخد أسبوع زيادة</li></ul>
+<h3 id="مثال-لمسار-20-أسبوع-تقدير">مثال لمسار 20 أسبوع (تقدير)</h3>
+<p>ده مثال مش deadline. لو عندك 4 ساعات في الأسبوع، توقّع أقرب لـ 35–45 أسبوع. ولو عندك 10–12 ساعة في الأسبوع، ممكن تمشي أسرع.</p>
+<div class="table-wrap"><table><thead><tr><th>الأسابيع</th><th>التركيز</th><th>النتيجة</th></tr></thead><tbody><tr><td>أسبوع 1</td><td>فصول 00–02 + الإعداد</td><td>البيئة جاهزة وأول برنامج <code class="inline-code" dir="ltr">Java</code> شغال</td></tr><tr><td>أسبوع 2</td><td>فصول 03–04</td><td>برامج صغيرة فيها <code class="inline-code" dir="ltr">variables</code> و<code class="inline-code" dir="ltr">conditions</code> و<code class="inline-code" dir="ltr">loops</code></td></tr><tr><td>أسبوع 3</td><td>فصول 05–06</td><td>تمارين على <code class="inline-code" dir="ltr">methods</code> و<code class="inline-code" dir="ltr">arrays/strings</code></td></tr><tr><td>أسبوع 4</td><td>فصل 07</td><td>أساسيات <code class="inline-code" dir="ltr">OOP</code></td></tr><tr><td>أسبوع 5</td><td>فصول 08–09</td><td>collections + عادات debugging</td></tr><tr><td>أسبوع 6</td><td>مشروع 1</td><td>تطبيق console شغال</td></tr><tr><td>أسبوع 7</td><td>فصول 10–12</td><td>أساسيات <code class="inline-code" dir="ltr">Git</code> وفهم الويب/<code class="inline-code" dir="ltr">HTTP</code>/<code class="inline-code" dir="ltr">REST</code></td></tr><tr><td>أسبوع 8</td><td>فصول 13–14</td><td><code class="inline-code" dir="ltr">SQL</code> وتصميم <code class="inline-code" dir="ltr">schema</code></td></tr><tr><td>أسبوع 9</td><td>فصول 15–16</td><td><code class="inline-code" dir="ltr">JDBC</code> + <code class="inline-code" dir="ltr">Maven</code></td></tr><tr><td>أسبوع 10</td><td>مشروع 2</td><td>تطبيق <code class="inline-code" dir="ltr">Java</code> مع <code class="inline-code" dir="ltr">PostgreSQL</code> persistence</td></tr><tr><td>أسبوع 11</td><td>فصول 17–18</td><td>أساسيات <code class="inline-code" dir="ltr">Spring</code> + أول <code class="inline-code" dir="ltr">REST</code> <code class="inline-code" dir="ltr">endpoints</code></td></tr><tr><td>أسبوع 12</td><td>فصول 19–20</td><td><code class="inline-code" dir="ltr">Validation/errors</code> + <code class="inline-code" dir="ltr">JPA</code></td></tr><tr><td>أسبوع 13</td><td>فصل 21</td><td><code class="inline-code" dir="ltr">Tests</code></td></tr><tr><td>أسبوع 14</td><td>مشروع 3 (الأساسي)</td><td><code class="inline-code" dir="ltr">REST API</code> شغال</td></tr><tr><td>أسبوع 15</td><td>فصول 22–23</td><td>Architecture + أساسيات auth</td></tr><tr><td>أسبوع 16</td><td>فصول 24–25</td><td>Security + config/<code class="inline-code" dir="ltr">logging</code></td></tr><tr><td>أسبوع 17</td><td>فصول 26–27</td><td><code class="inline-code" dir="ltr">Docker</code> + أساسيات <code class="inline-code" dir="ltr">CI/CD</code></td></tr><tr><td>أسبوع 18</td><td>فصول 28–31</td><td>Performance، concurrency، messaging، <code class="inline-code" dir="ltr">system design</code></td></tr><tr><td>أسبوع 19–20</td><td>Capstone + فصول 32–33</td><td>المشروع النهائي، مراجعة، وخطوات جاية</td></tr></tbody></table></div>
+<h3 id="قالب-أسبوعي-تقدر-تعدله">قالب أسبوعي تقدر تعدّله</h3>
+<p>انسخ ده وخلّيه على مزاجك:</p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">هدفي الأسبوعي: ____ ساعة (رقم واقعي للشهر ده)
+عدد الجلسات في الأسبوع: ____
+الأيام/المواعيد: ________________________________
+
+جلسة 1 (___ دقيقة): تعلّم + أمثلة كود صغيرة
+جلسة 2 (___ دقيقة): Lab / تمارين
+جلسة 3 (___ دقيقة): شغل على مشروع أو مراجعة
+جلسة 4 اختيارية (___ دقيقة): تعويض / debugging / مراجعة
+
+الفصل/المشروع بتاع الأسبوع ده: __________________
+معنى إني خلصت: ___________________________</code></pre></div>
+<h2 id="شكل-جلسة-المذاكرة-المقترح">شكل جلسة المذاكرة المقترح</h2>
+<p>استخدم دورة بسيطة: <strong>اتعلم ← اكتب كود ← اتدرّب ← راجع</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th>المرحلة</th><th>الوقت (تقدير)</th><th>تعمل إيه</th></tr></thead><tbody><tr><td>اتعلم</td><td>20–30 دقيقة</td><td>اقرأ الدرس، عرّف المصطلحات الجديدة، وافهم المثال</td></tr><tr><td>اكتب كود</td><td>20–40 دقيقة</td><td>اكتب المثال بنفسك وشغّله (ما تكتفيش بالقراءة)</td></tr><tr><td>اتدرّب</td><td>30–60 دقيقة</td><td>اعمل الـ lab أو تمرين واحد؛ واظبّط الـ debug لحد ما يشتغل</td></tr><tr><td>راجع</td><td>10–15 دقيقة</td><td>اكتب 3 حاجات خدتها معاك، حدّث <a href="progress-tracker.html">متتبع التقدم</a>، وسجّل أسئلتك</td></tr></tbody></table></div>
+<p>لو جلستك قصيرة (30–45 دقيقة)، خلّيك في درس واحد بس: اتعلم + اكتب كود، وبعدين وقف عند نقطة واضحة.</p>
+<h2 id="معايير-الانتقال-بين-المراحل">معايير الانتقال بين المراحل</h2>
+<p>انقل للمرحلة اللي بعدها لما تقدر تعمل الحاجات دي من غير ما تنسخ:</p>
+<ul><li><strong>بعد Phase 0:</strong> تقدر تفتح <code class="inline-code" dir="ltr">terminal</code>، وتشغّل commands، وتلاقي الملفات في فولدر التدريب بتاعك.</li><li><strong>بعد Phase 1:</strong> تقدر تبني برنامج console صغير فيه <code class="inline-code" dir="ltr">methods</code> و<code class="inline-code" dir="ltr">classes/objects</code> وcollections و<code class="inline-code" dir="ltr">error</code> handling بسيط.</li><li><strong>بعد Phase 2:</strong> تقدر تستخدم <code class="inline-code" dir="ltr">Git</code> في <code class="inline-code" dir="ltr">commits</code> أساسية وتشرح إزاي <code class="inline-code" dir="ltr">HTTP</code> <code class="inline-code" dir="ltr">request</code> بيوصل للـ <code class="inline-code" dir="ltr">server</code>.</li><li><strong>بعد Phase 3:</strong> تقدر تصمم <code class="inline-code" dir="ltr">schema</code> بسيط وتعمل <code class="inline-code" dir="ltr">CRUD</code> آمن من <code class="inline-code" dir="ltr">Java</code> باستخدام <code class="inline-code" dir="ltr">JDBC</code>.</li><li><strong>بعد Phase 4:</strong> تقدر تبني وتختبر <code class="inline-code" dir="ltr">Spring Boot</code> <code class="inline-code" dir="ltr">REST API</code> فيه <code class="inline-code" dir="ltr">layers</code> وvalidation و<code class="inline-code" dir="ltr">database</code> persistence.</li><li><strong>بعد Phase 5:</strong> تقدر تشرح أساسيات auth، وتضبط <code class="inline-code" dir="ltr">environments</code>، وتشغّل التطبيق في <code class="inline-code" dir="ltr">Docker</code>، وتوصف <code class="inline-code" dir="ltr">CI</code> pipeline.</li><li><strong>بعد Phase 6:</strong> تقدر تفكر في مخاطر concurrency، و<code class="inline-code" dir="ltr">trade-offs</code> بتاعة messaging، واختيارات <code class="inline-code" dir="ltr">scaling</code> الأساسية.</li><li><strong>بعد Phase 7:</strong> تقدر تعرض capstone بتاعك، وتشرح تصميمه، وتخطط لخطوات التعلم الجاية.</li></ul>
+<p>لو مش متأكد، ارجع لـ checklists إتمام الفصول و<a href="progress-tracker.html">متتبع التقدم</a>.</p>
+<h2 id="لما-تتعلق">لما تتعلق</h2>
+<p>امشِ بالترتيب ده:</p>
+<ol><li><strong>طبّق قاعدة الـ 20 دقيقة.</strong> اقعد 20 دقيقة تركيز تحاول تحلها بنفسك. ده اللي بيبني المهارة.</li><li><strong>اقرأ الرسالة حرفيًا.</strong> ما تخمّنش. رسالة الخطأ غالبًا بتقولك المشكلة فين.</li><li><strong>صغّر المشكلة.</strong> اعمل أصغر نسخة لسه بتظهر فيها المشكلة.</li><li><strong>راجع آخر تعديل.</strong> إيه اللي غيّرته قبل ما الحاجة تبوظ؟</li><li><strong>استخدم الـ hints بالتدريج.</strong> افتح hint واحدة وجرب تاني.</li><li><strong>دوّر على المفهوم.</strong> بص في الفصل، أو في <a href="glossary.html">قاموس المصطلحات</a>، أو في الـ docs الرسمية.</li><li><strong>اسأل ومعاك سياق.</strong> قول الفصل/التمرين، والهدف، وإنت جرّبت إيه، ورسالة الخطأ بالظبط، وأصغر جزء كود يوضح المشكلة.</li><li><strong>قوم خد استراحة.</strong> استراحة قصيرة ساعات بتخلّي الـ bug باين لوحده.</li></ol>
+<p>علشان تقنية الـ debugging نفسها، شوف <a href="chapters/09-errors-exceptions-and-debugging.html">فصل 09 — undefined وundefined والـ undefined</a>. وعلشان تسأل بطريقة مظبوطة، شوف <a href="exercises/exercise-solutions-policy.html">سياسة حلول التمارين</a>.</p>
+<h2 id="تراجع-مواضيع-قديمة-من-غير-ما-تعيد-الكورس">تراجع مواضيع قديمة من غير ما تعيد الكورس</h2>
+<p>مش لازم تعيد الكورس كله لما تنسى حاجة. راجع بشكل موجه:</p>
+<ul><li><strong>مراجعة متباعدة:</strong> ارجع لموضوع قديم بعد يوم، وبعد أسبوع، وبعد شهر.</li><li><strong>تدريبات سريعة:</strong> حل تمرين Easy واحد من فصل قديم.</li><li><strong>مراجعة متتبع التقدم:</strong> بص في <a href="progress-tracker.html">متتبع التقدم</a> على الحاجات اللي مش متعلّم عليها أو لسه مهزوزة.</li><li><strong>الرجوع للـ Glossary:</strong> استخدم <a href="glossary.html">قاموس المصطلحات</a> عشان تفكّر نفسك بسرعة بالمصطلح، وبعدين ارجع للفصل اللي ظهر فيه أول مرة.</li><li><strong>اشرحها بصوتك:</strong> اشرح المفهوم بكلامك. لو معرفتش، يبقى ده الموضوع اللي محتاج مراجعة.</li><li><strong>مراجعة من خلال المشروع:</strong> لما المشروع يحتاج مهارة قديمة، ارجع لقسم الفصل ده بس.</li></ul>
+<h2 id="لو-حياتك-زحمة">لو حياتك زحمة</h2>
+<p>الخطة الأبطأ برضه شغالة.</p>
+<ul><li>قلّلها لـ <strong>جلستين في الأسبوع</strong> وخليك محافظ على العادة.</li><li>استخدم نسخة "الجلسة القصيرة" (درس واحد، 30–45 دقيقة).</li><li>سيب نقطة توقف واضحة عشان الرجوع يبقى سهل.</li><li>ما "تلحقش" بتخطي التمارين — صغّر حجم المطلوب بدل كده.</li><li>لما ترجع، راجع ملخص الفصل اللي فات ونوتس بتاعتك قبل ما تكمل.</li></ul>
+<hr>
+<h2 id="التنقل">التنقل</h2>
+<ul><li><a href="index.html">صفحة الكورس الرئيسية</a></li><li><a href="progress-tracker.html">متتبع التقدم</a></li><li><a href="glossary.html">قاموس المصطلحات</a></li><li><a href="setup/development-environment.html">دليل الإعداد</a></li><li><a href="projects/index.html">المشاريع</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="index.html"><span class="pager-label">السابق</span><span class="pager-title">الصفحة الرئيسية</span></a>
+            <a class="pager-link next" href="progress-tracker.html"><span class="pager-label">التالي</span><span class="pager-title">متتبع التقدم</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#تسلسل-التعلم-المقترح">تسلسل التعلم المقترح</a>
+<a class="toc-link toc-l2" href="#المراحل-في-لمحة">المراحل في لمحة</a>
+<a class="toc-link toc-l2" href="#خريطة-اعتماد-الفصول-chapter-dependency-map">خريطة اعتماد الفصول (Chapter dependency map)</a>
+<a class="toc-link toc-l2" href="#جدول-part-time-واقعي">جدول part-time واقعي</a>
+<a class="toc-link toc-l3" href="#افتراض-تقدر-تغيره">افتراض (تقدر تغيّره)</a>
+<a class="toc-link toc-l3" href="#مثال-لمسار-20-أسبوع-تقدير">مثال لمسار 20 أسبوع (تقدير)</a>
+<a class="toc-link toc-l3" href="#قالب-أسبوعي-تقدر-تعدله">قالب أسبوعي تقدر تعدّله</a>
+<a class="toc-link toc-l2" href="#شكل-جلسة-المذاكرة-المقترح">شكل جلسة المذاكرة المقترح</a>
+<a class="toc-link toc-l2" href="#معايير-الانتقال-بين-المراحل">معايير الانتقال بين المراحل</a>
+<a class="toc-link toc-l2" href="#لما-تتعلق">لما تتعلق</a>
+<a class="toc-link toc-l2" href="#تراجع-مواضيع-قديمة-من-غير-ما-تعيد-الكورس">تراجع مواضيع قديمة من غير ما تعيد الكورس</a>
+<a class="toc-link toc-l2" href="#لو-حياتك-زحمة">لو حياتك زحمة</a>
+<a class="toc-link toc-l2" href="#التنقل">التنقل</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

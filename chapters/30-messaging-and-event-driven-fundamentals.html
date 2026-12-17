@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30 — أساسيات Messaging والـ Event-Driven — Java Backend From Zero</title>
+  <meta name="description" content="30 — أساسيات Messaging والـ Event-Driven - كورس Java Backend From Zero بالعربي">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="قائمة الدروس">
+      <div class="sidebar-header">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span class="brand-text">
+            <span class="brand-title">Java Backend</span>
+            <span class="brand-sub">من الصفر إلى الاحتراف</span>
+          </span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sidebar-search">
+        <label class="search-label" for="sidebar-filter">ابحث في الدروس</label>
+        <input id="sidebar-filter" class="search-input" type="search" placeholder="اكتب اسم الدرس..." autocomplete="off">
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>البداية</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../index.html"><span class="nav-item-text">الصفحة الرئيسية</span></a>
+<a class="nav-item" href="../study-roadmap.html"><span class="nav-item-text">خريطة الدراسة</span></a>
+<a class="nav-item" href="../progress-tracker.html"><span class="nav-item-text">متتبع التقدم</span></a>
+<a class="nav-item" href="../glossary.html"><span class="nav-item-text">قاموس المصطلحات</span></a>
+<a class="nav-item" href="../localization-notes.html"><span class="nav-item-text">ملاحظات التعريب</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>الإعداد</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../setup/index.html"><span class="nav-item-text">دليل الإعداد</span></a>
+<a class="nav-item" href="../setup/development-environment.html"><span class="nav-item-text">إعداد بيئة التطوير</span></a></div>
+    </div>
+<div class="nav-group open">
+      <button class="nav-group-toggle" type="button" aria-expanded="true">
+        <span>الفصول</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="00-how-to-use-this-course.html"><span class="nav-item-text">00 — إزاي تستخدم الكورس ده</span></a>
+<a class="nav-item" href="01-how-computers-and-programs-work.html"><span class="nav-item-text">01 — إزاي الكمبيوتر والبرامج بيشتغلوا</span></a>
+<a class="nav-item" href="02-your-first-steps-with-programming.html"><span class="nav-item-text">02 — أول خطواتك في البرمجة</span></a>
+<a class="nav-item" href="03-java-fundamentals.html"><span class="nav-item-text">03 — أساسيات Java</span></a>
+<a class="nav-item" href="04-control-flow-and-problem-solving.html"><span class="nav-item-text">04 — Control Flow وحل المشكلات</span></a>
+<a class="nav-item" href="05-methods-and-code-organization.html"><span class="nav-item-text">05 — Methods وتنظيم الكود</span></a>
+<a class="nav-item" href="06-arrays-strings-and-basic-data-structures.html"><span class="nav-item-text">06 — Arrays وStrings وData Structures الأساسية</span></a>
+<a class="nav-item" href="07-object-oriented-programming.html"><span class="nav-item-text">07 — Object-Oriented Programming</span></a>
+<a class="nav-item" href="08-core-java-and-the-collections-framework.html"><span class="nav-item-text">08 — Core Java والـ Collections Framework</span></a>
+<a class="nav-item" href="09-errors-exceptions-and-debugging.html"><span class="nav-item-text">09 — Errors وExceptions والـ Debugging</span></a>
+<a class="nav-item" href="10-git-and-github-fundamentals.html"><span class="nav-item-text">10 — أساسيات Git وGitHub</span></a>
+<a class="nav-item" href="11-how-the-internet-and-web-work.html"><span class="nav-item-text">11 — إزاي الإنترنت والويب بيشتغلوا</span></a>
+<a class="nav-item" href="12-http-and-rest-api-fundamentals.html"><span class="nav-item-text">12 — أساسيات HTTP والـ REST API</span></a>
+<a class="nav-item" href="13-sql-and-relational-databases.html"><span class="nav-item-text">13 — SQL وقواعد البيانات العلائقية</span></a>
+<a class="nav-item" href="14-database-design-and-normalization.html"><span class="nav-item-text">14 — تصميم Database والـ Normalization</span></a>
+<a class="nav-item" href="15-jdbc-and-database-access.html"><span class="nav-item-text">15 — JDBC والوصول للـ Database</span></a>
+<a class="nav-item" href="16-build-tools-and-dependency-management.html"><span class="nav-item-text">16 — Build Tools وإدارة Dependencies</span></a>
+<a class="nav-item" href="17-spring-framework-fundamentals.html"><span class="nav-item-text">17 — أساسيات Spring Framework</span></a>
+<a class="nav-item" href="18-spring-boot-and-rest-apis.html"><span class="nav-item-text">18 — Spring Boot وREST APIs</span></a>
+<a class="nav-item" href="19-validation-error-handling-and-api-design.html"><span class="nav-item-text">19 — Validation وError Handling وتصميم API</span></a>
+<a class="nav-item" href="20-spring-data-jpa-and-hibernate.html"><span class="nav-item-text">20 — Spring Data JPA وHibernate</span></a>
+<a class="nav-item" href="21-testing-and-test-driven-thinking.html"><span class="nav-item-text">21 — Testing والتفكير بأسلوب Test-Driven</span></a>
+<a class="nav-item" href="22-application-architecture-and-clean-code.html"><span class="nav-item-text">22 — Architecture للتطبيق وClean Code</span></a>
+<a class="nav-item" href="23-authentication-and-authorization.html"><span class="nav-item-text">23 — Authentication وAuthorization</span></a>
+<a class="nav-item" href="24-security-fundamentals-for-backend-developers.html"><span class="nav-item-text">24 — أساسيات Security لمطوري Back-End</span></a>
+<a class="nav-item" href="25-logging-configuration-and-environments.html"><span class="nav-item-text">25 — Logging وConfiguration والـ Environments</span></a>
+<a class="nav-item" href="26-docker-and-containerization.html"><span class="nav-item-text">26 — Docker والـ Containerization</span></a>
+<a class="nav-item" href="27-deployment-and-ci-cd-fundamentals.html"><span class="nav-item-text">27 — أساسيات Deployment وCI/CD</span></a>
+<a class="nav-item" href="28-caching-and-performance-fundamentals.html"><span class="nav-item-text">28 — أساسيات Caching والـ Performance</span></a>
+<a class="nav-item" href="29-concurrency-and-asynchronous-programming.html"><span class="nav-item-text">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+<a class="nav-item active" href="30-messaging-and-event-driven-fundamentals.html"><span class="nav-item-text">30 — أساسيات Messaging والـ Event-Driven</span></a>
+<a class="nav-item" href="31-backend-system-design-fundamentals.html"><span class="nav-item-text">31 — أساسيات Back-End System Design</span></a>
+<a class="nav-item" href="32-final-capstone-project.html"><span class="nav-item-text">32 — المشروع النهائي Capstone</span></a>
+<a class="nav-item" href="33-what-to-learn-next.html"><span class="nav-item-text">33 — تتعلم إيه بعد كده</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>المشاريع</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../projects/index.html"><span class="nav-item-text">نظرة عامة على المشاريع</span></a>
+<a class="nav-item" href="../projects/project-01-console-application.html"><span class="nav-item-text">مشروع 1 — Console Application</span></a>
+<a class="nav-item" href="../projects/project-02-database-application.html"><span class="nav-item-text">مشروع 2 — Database Application</span></a>
+<a class="nav-item" href="../projects/project-03-rest-api.html"><span class="nav-item-text">مشروع 3 — Spring Boot REST API</span></a>
+<a class="nav-item" href="../projects/final-capstone-project.html"><span class="nav-item-text">المشروع النهائي Capstone</span></a></div>
+    </div>
+<div class="nav-group">
+      <button class="nav-group-toggle" type="button" aria-expanded="false">
+        <span>التمارين</span>
+        <span class="nav-chevron" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-group-items"><a class="nav-item" href="../exercises/index.html"><span class="nav-item-text">نظرة عامة على التمارين</span></a>
+<a class="nav-item" href="../exercises/exercise-solutions-policy.html"><span class="nav-item-text">سياسة حلول التمارين</span></a></div>
+    </div>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="home-link" href="../index.html">الصفحة الرئيسية</a>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <a class="topbar-home" href="../index.html">Java Backend From Zero</a>
+          <span class="topbar-sep">/</span>
+          <span class="topbar-current">30 — أساسيات Messaging والـ Event-Driven</span>
+        </div>
+        <div class="reading-toolbar" aria-label="أدوات القراءة">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="font-decrease" type="button" aria-label="تصغير الخط" title="تصغير الخط">A-</button>
+            <button class="toolbar-btn" id="font-reset" type="button" aria-label="إعادة حجم الخط" title="حجم افتراضي">A</button>
+            <button class="toolbar-btn" id="font-increase" type="button" aria-label="تكبير الخط" title="تكبير الخط">A+</button>
+          </div>
+          <button class="toolbar-btn theme-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">المظهر</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill" id="reading-progress"></div></div>
+
+      <main id="main-content" class="content-area">
+        <article class="lesson" data-page="chapters/30-messaging-and-event-driven-fundamentals.html">
+          <div class="lesson-meta">
+            <a class="meta-home" href="../index.html">الرئيسية</a>
+            <span class="meta-sep">/</span>
+            <span>الفصول</span>
+          </div>
+          <h1 id="فصل-30-أساسيات-messaging-والأنظمة-event-driven">فصل 30 — أساسيات Messaging والأنظمة <code class="inline-code" dir="ltr">Event-Driven</code></h1>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>مستوى الصعوبة</strong></td><td>متقدم</td></tr><tr><td><strong>الوقت المتوقع</strong></td><td>4–6 ساعات (تقدير، مش وعد)</td></tr><tr><td><strong>المتطلبات قبل الفصل</strong></td><td><a href="29-concurrency-and-asynchronous-programming.html">الفصل 29 — undefined والبرمجة غير المتزامنة</a></td></tr><tr><td><strong>بعد الفصل ده هتقدر</strong></td><td>إنك تشرح مفاهيم messaging والـ <code class="inline-code" dir="ltr">event-driven</code>، وتقارن بين queues وtopics، وتفهم delivery guarantees، وتبني flow صغير لـ domain event جوه نفس العملية باستخدام <code class="inline-code" dir="ltr">Spring</code>.</td></tr></tbody></table></div>
+<h2 id="ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</h2>
+<p>في تطبيق صغير، خدمة ممكن تنادي خدمة تانية مباشرة وتستنى الرد. ده بسيط، لكنه بيعمل coupling: لو الخدمة التانية بطيئة أو واقعة، الأولى هتتأثر. وكل ما السيستم يكبر، الفرق بتحتاج طرق تخلي أجزاء السيستم تتكلم مع بعض من غير ما كل جزء يعرف تفاصيل كل جزء تاني أو توقيته.</p>
+<p>الـ Messaging وتصميم الـ <code class="inline-code" dir="ltr">event-driven</code> بيحلوا ده عن طريق إرسال messages من خلال broker أو نشر events جوه التطبيق. الأنماط دي بتزود المرونة والمرونة التشغيلية (resilience)، لكنها بتدخل مشاكل جديدة: duplicates وordering وeventual consistency وdebugging أصعب.</p>
+<p>الفصل ده هيديك النموذج الذهني. مش هنثبت Kafka ولا RabbitMQ هنا؛ بدل كده هتتعلم المفاهيم وتبني مثال event جوه نفس العملية باستخدام <code class="inline-code" dir="ltr">Spring Boot</code> علشان الأفكار تبقى ملموسة.</p>
+<h2 id="أهداف-التعلم">أهداف التعلم</h2>
+<p>بنهاية الفصل ده هتقدر:</p>
+<ol><li>تشرح الفرق بين synchronous وasynchronous communication.</li><li>توصف مفاهيم messaging الأساسية: producer وconsumer و<code class="inline-code" dir="ltr">queue</code> و<code class="inline-code" dir="ltr">topic/exchange</code> وmessage وacknowledgement وrouting <code class="inline-code" dir="ltr">key</code>.</li><li>تقارن <code class="inline-code" dir="ltr">at-most-once</code> و<code class="inline-code" dir="ltr">at-least-once</code> و<code class="inline-code" dir="ltr">exactly-once</code> وتشرح ليه <code class="inline-code" dir="ltr">idempotency</code> مهمة.</li><li>تفرّق بين event وcommand وتشرح eventual consistency.</li><li>توصف <code class="inline-code" dir="ltr">dead-letter</code> queues وordering وduplicates و<code class="inline-code" dir="ltr">schema</code> evolution على مستوى عالي.</li><li>تقارن RabbitMQ وApache Kafka بشكل مفاهيمي وتعرف مكان <code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">AMQP</code> / <code class="inline-code" dir="ltr">Spring</code> for Apache Kafka.</li><li>تنفذ domain event صغير جوه نفس العملية باستخدام <code class="inline-code" dir="ltr">ApplicationEventPublisher</code> و<code class="inline-code" dir="ltr">@TransactionalEventListener</code> في <code class="inline-code" dir="ltr">Spring</code>.</li><li>تشرح نمط transactional outbox كجسر بين تغييرات قاعدة البيانات والـ messages.</li></ol>
+<h2 id="الدروس">الدروس</h2>
+<h3 id="الدرس-301-التواصل-synchronous-مقابل-asynchronous">الدرس 30.1 — التواصل Synchronous مقابل <code class="inline-code" dir="ltr">Asynchronous</code></h3>
+<p><strong>إيه المشكلة اللي ده بيحلها؟</strong> النداءات المباشرة سهلة الفهم، لكنها بتخلّي الأنظمة هشة لما عمليات كتير تعتمد على بعض.</p>
+<p><strong>ده بيشتغل إزاي؟ خطوة خطوة.</strong></p>
+<ol><li>في <strong>synchronous communication</strong>، المستدعي يبعت <code class="inline-code" dir="ltr">request</code> ويستنى <code class="inline-code" dir="ltr">response</code> قبل ما يكمل.</li><li>في <strong>asynchronous communication</strong>، المرسل يبعت message ويكمل شغله؛ والمستقبل يعالجه بعدين.</li><li>التواصل async بيقلل temporal coupling (مش لازم الطرفين يبقوا متاحين في نفس اللحظة)، لكن المرسل ممكن مايعرفش فورًا إذا الشغل نجح ولا لأ.</li><li>استخدم synchronous calls لما المستخدم محتاج إجابة فورية. واستخدم async flows للآثار الجانبية زي notifications أو analytics أو الشغل اللي بياخد وقت طويل.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Synchronous communication</strong> — المستدعي بيستنى المستدعى يخلص قبل ما يكمل.</li><li><strong><code class="inline-code" dir="ltr">Asynchronous</code> communication</strong> — المرسل ما بيستناش المستقبل يخلص المعالجة.</li><li><strong>Coupling</strong> — قد إيه جزء من السيستم معتمد على تفاصيل أو توفر جزء تاني.</li><li><strong>Message broker</strong> — سوفتوير بيستقبل ويخزن ويوجّه messages بين producers وconsumers.</li><li><strong>Producer</strong> — مكوّن بيبعت message.</li><li><strong>Consumer</strong> — مكوّن بيستقبل ويعالج message.</li></ul>
+<p><strong>مثال — نموذج ذهني</strong></p>
+<p>مفيش كود مطلوب للمقارنة دي. السؤال المهم: "هل لازم المستدعي يستنى؟"</p>
+<p><strong>تشغّله إزاي.</strong> غير مطلوب.</p>
+<p><strong>الناتج المتوقع.</strong> غير مطلوب.</p>
+<p><strong>شرح سطر بسطر.</strong> غير مطلوب.</p>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li><strong>تخلّي كل حاجة async</strong> ← المستخدم ياخد نتيجة مش واضحة وdebugging يبقى أصعب. الحل: خلّي القرار الأساسي اللي المستخدم شايفه synchronous لما هو محتاج تأكيد.</li><li><strong>تفترض إن async معناها أسرع</strong> ← async ممكن يحسن responsiveness، لكن إجمالي الشغل ممكن يفضل زي ما هو. الحل: قيس الـ bottleneck الحقيقي.</li></ul>
+<p><strong>تشبيه من الحياة اليومية.</strong> مكالمة التليفون synchronous: انت مستني رد. إنك ترمي جواب في صندوق البريد asynchronous: تكمل يومك والمستلم يعالجه بعدين.</p>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> يستخدم ده؟</strong> مثلاً <code class="inline-code" dir="ltr">API</code> بتاع checkout ممكن يعمل إنشاء الطلب بشكل synchronous لكنه يبعت email التأكيد بشكل asynchronous.</p>
+<h3 id="الدرس-302-مفاهيم-messaging-وضمانات-التسليم">الدرس 30.2 — مفاهيم Messaging وضمانات التسليم</h3>
+<p><strong>إيه المشكلة اللي ده بيحلها؟</strong> أول ما تستخدم broker، هتحتاج مصطلحات دقيقة عشان تفهم مين بياخد الـ message، كام مرة، وإيه اللي بيحصل لما يحصل فشل.</p>
+<p><strong>ده بيشتغل إزاي؟ خطوة خطوة.</strong></p>
+<ol><li>الـ producer يبعت <strong>message</strong> (قطعة بيانات) لوجهة داخل broker.</li><li>الـ <strong><code class="inline-code" dir="ltr">queue</code></strong> بتسلّم message لconsumer واحد من مجموعة competing consumers؛ وده مناسب لتوزيع الشغل.</li><li>الـ <strong>topic</strong> (أو مسار <code class="inline-code" dir="ltr">pub-sub</code> مبني على exchange) بيوصل نسخ للمستهلكين المهتمين؛ وده مناسب للأحداث.</li><li>الـ <strong>routing <code class="inline-code" dir="ltr">key</code></strong> هو <code class="inline-code" dir="ltr">metadata</code> بعض الـ brokers بتستخدمها عشان تقرر الـ message تروح فين.</li><li>الـ <strong>acknowledgement</strong> بيقول للـ broker إن الـ consumer عالج الـ message.</li><li>ضمانات التسليم (delivery guarantees) هي مقايضات:</li></ol>
+<ul><li><strong><code class="inline-code" dir="ltr">At-most-once</code></strong>: ممكن تضيع، لكن مش هتتكرر.</li><li><strong><code class="inline-code" dir="ltr">At-least-once</code></strong>: مش هتضيع عن قصد، لكن ممكن يحصل تكرار.</li><li><strong><code class="inline-code" dir="ltr">Exactly-once</code></strong>: كل تأثير يحصل مرة واحدة؛ عمليًا ده صعب وغالبًا بيتحقق باستخدام consumers idempotent مع تصميم حذر.</li></ul>
+<ol><li>الـ <strong><code class="inline-code" dir="ltr">dead-letter</code> <code class="inline-code" dir="ltr">queue</code></strong> بتخزن الرسائل اللي ما ينفعش تتعالج بعد محاولات إعادة.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Message</strong> — بيانات بتتبعت من producer لـ consumer، وغالبًا معاها <code class="inline-code" dir="ltr">headers</code>/metadata.</li><li><strong>Queue</strong> — وجهة كل message فيها بتتعالج بواسطة consumer واحد من مجموعة.</li><li><strong>Topic / exchange</strong> — وجهة <code class="inline-code" dir="ltr">pub-sub</code> الرسائل فيها ممكن تتوجّه لأكتر من consumer.</li><li><strong>Acknowledgement</strong> — تأكيد إن المعالجة نجحت.</li><li><strong>Routing <code class="inline-code" dir="ltr">key</code></strong> — label بيستخدم لتوجيه الـ message.</li><li><strong>Delivery guarantee</strong> — الوعد اللي السيستم بيديه بخصوص الضياع والتكرار.</li><li><strong>Idempotency</strong> — خاصية إن معالجة نفس الـ message مرة تانية يكون ليها نفس أثر معالجتها مرة واحدة.</li><li><strong><code class="inline-code" dir="ltr">Dead-letter</code> <code class="inline-code" dir="ltr">queue</code></strong> — مكان بيتحط فيه messages اللي فشلت معالجتها.</li></ul>
+<p><strong>مثال — <code class="inline-code" dir="ltr">queue</code> مقابل topic (مفهومي)</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">Queue:    OrderService -&gt; [orders queue] -&gt; BillingWorker A OR B
+Topic:    OrderService -&gt; [order-created topic] -&gt; BillingService
+                                                -&gt; EmailService
+                                                -&gt; AnalyticsService</code></pre></div>
+<p><strong>تشغّله إزاي.</strong> غير مطلوب.</p>
+<p><strong>الناتج المتوقع.</strong> غير مطلوب.</p>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li>سطر الـ <code class="inline-code" dir="ltr">queue</code> بيوضح competing consumers: worker واحد بس بياخد كل message.</li><li>سطر الـ topic بيوضح <code class="inline-code" dir="ltr">pub-sub</code>: كل خدمة مهتمة تاخد نسخة مستقلة.</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li><strong>تفترض إن <code class="inline-code" dir="ltr">exactly-once</code> مجرد checkbox</strong> ← الأنظمة الحقيقية فيها crashes وretries وnetwork timeouts. الحل: صمّم consumers تبقى idempotent باستخدام <code class="inline-code" dir="ltr">idempotency</code> <code class="inline-code" dir="ltr">key</code> أو سجل deduplication.</li><li><strong>تتجاهل ordering</strong> ← بعض الـ brokers بتضمن الترتيب في نطاقات محدودة بس (مثلاً لكل partition/<code class="inline-code" dir="ltr">queue</code>). الحل: حدّد أنهي messages لازم يفضلوا بترتيب واستخدم <code class="inline-code" dir="ltr">key</code> مناسب.</li></ul>
+<p><strong>تشبيه من الحياة اليومية.</strong> الـ <code class="inline-code" dir="ltr">queue</code> زي طابور واحد في مكتب خدمة عملاء والموظف المتاح بياخد التذكرة اللي بعدها. الـ topic زي إعلان في مدرسة كل فصل بيسمعه.</p>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> يستخدم ده؟</strong> لما إنشاء طلب يطلق event عشان billing وemail وanalytics يتفاعلوا بشكل مستقل.</p>
+<h3 id="الدرس-303-spring-events-جوه-نفس-العملية-وجسر-الـ-outbox">الدرس 30.3 — <code class="inline-code" dir="ltr">Spring</code> events جوه نفس العملية وجسر الـ outbox</h3>
+<p><strong>إيه المشكلة اللي ده بيحلها؟</strong> ممكن تكون عايز بنية <code class="inline-code" dir="ltr">event-driven</code> قبل ما تحتاج broker حقيقي. <code class="inline-code" dir="ltr">Spring</code> يقدر ينشر domain events جوه تطبيق واحد، وده بيعلمك النمط من غير infrastructure زيادة.</p>
+<p><strong>ده بيشتغل إزاي؟ خطوة خطوة.</strong></p>
+<ol><li>تعرّف <code class="inline-code" dir="ltr">object</code> للحدث (غالبًا <code class="inline-code" dir="ltr">Java</code> <code class="inline-code" dir="ltr">record</code>) يوصف إيه اللي حصل.</li><li>تنشره باستخدام <code class="inline-code" dir="ltr">ApplicationEventPublisher</code>.</li><li>تعالجه باستخدام <code class="inline-code" dir="ltr">@EventListener</code> أو <code class="inline-code" dir="ltr">@TransactionalEventListener</code>.</li><li>لو استخدمت <code class="inline-code" dir="ltr">@Async</code> على listeners، افتكر قواعد الفصل 29: تعامل مع <code class="inline-code" dir="ltr">exceptions</code> وتجنب shared mutable <code class="inline-code" dir="ltr">state</code>.</li><li>نمط <strong>transactional outbox</strong> بيحل مشكلة "الداتا اتحفظت في قاعدة البيانات لكن الـ message ما اتبعتتش": اكتب بيانات البيزنس وسجل outbox في نفس <code class="inline-code" dir="ltr">database</code> <code class="inline-code" dir="ltr">transaction</code>، وبعدين انشر سجل الـ outbox للـ broker بشكل موثوق.</li></ol>
+<p><strong>مصطلحات جديدة.</strong></p>
+<ul><li><strong>Domain event</strong> — سجل إن حاجة مهمة حصلت في business domain، زي <code class="inline-code" dir="ltr">OrderCreated</code>.</li><li><strong><code class="inline-code" dir="ltr">ApplicationEventPublisher</code></strong> — مكوّن في <code class="inline-code" dir="ltr">Spring</code> يستخدم لنشر events جوه التطبيق.</li><li><strong><code class="inline-code" dir="ltr">@EventListener</code></strong> — <code class="inline-code" dir="ltr">annotation</code> في <code class="inline-code" dir="ltr">Spring</code> بتعلّم <code class="inline-code" dir="ltr">method</code> كـ event handler.</li><li><strong><code class="inline-code" dir="ltr">@TransactionalEventListener</code></strong> — event handler يقدر يشتغل في phase معينة من <code class="inline-code" dir="ltr">transaction</code>، زي بعد <code class="inline-code" dir="ltr">commit</code>.</li><li><strong>Eventual consistency</strong> — أجزاء مختلفة من السيستم ممكن تتوحد بعد تأخير، مش فورًا.</li><li><strong>Transactional outbox</strong> — نمط بيخزن الرسائل الخارجة في قاعدة البيانات بشكل transactional، وبعدين يسلّمها لاحقًا.</li></ul>
+<p><strong>مثال — <code class="inline-code" dir="ltr">OrderCreatedEvent</code> جوه نفس العملية</strong></p>
+<p>استخدم مشروع <code class="inline-code" dir="ltr">Spring Boot</code> متعمل زي الفصل 18 (مع <code class="inline-code" dir="ltr">dependency</code> اسمها <code class="inline-code" dir="ltr">spring-boot-starter-web</code>). حط الملفات تحت <code class="inline-code" dir="ltr">src/main/java/com/example/demo/</code>.</p>
+<p><code class="inline-code" dir="ltr">src/main/java/com/example/demo/OrderCreatedEvent.java</code></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">package com.example.demo;
+
+public record OrderCreatedEvent(String orderId, String customerEmail) {
+}</code></pre></div>
+<p><code class="inline-code" dir="ltr">src/main/java/com/example/demo/OrderService.java</code></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">package com.example.demo;
+
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.stereotype.Service;
+
+@Service
+public class OrderService {
+
+    private final ApplicationEventPublisher publisher;
+
+    public OrderService(ApplicationEventPublisher publisher) {
+        this.publisher = publisher;
+    }
+
+    public String createOrder(String orderId, String customerEmail) {
+        // In a real app, save the order to the database here.
+        publisher.publishEvent(new OrderCreatedEvent(orderId, customerEmail));
+        return orderId;
+    }
+}</code></pre></div>
+<p><code class="inline-code" dir="ltr">src/main/java/com/example/demo/OrderCreatedListener.java</code></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">package com.example.demo;
+
+import org.springframework.context.event.EventListener;
+import org.springframework.stereotype.Component;
+
+@Component
+public class OrderCreatedListener {
+
+    @EventListener
+    public void handle(OrderCreatedEvent event) {
+        System.out.println(&quot;EVENT: order created id=&quot; + event.orderId()
+                + &quot; email=&quot; + event.customerEmail());
+    }
+}</code></pre></div>
+<p><code class="inline-code" dir="ltr">src/main/java/com/example/demo/DemoApplication.java</code></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">java</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-java">package com.example.demo;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+
+@SpringBootApplication
+public class DemoApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+
+    @Bean
+    CommandLineRunner demo(OrderService orderService) {
+        return args -&gt; orderService.createOrder(&quot;ORD-1&quot;, &quot;hager@example.com&quot;);
+    }
+}</code></pre></div>
+<p><strong>تشغّله إزاي.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">mvn spring-boot:run</code></pre></div>
+<p><strong>الناتج المتوقع.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">text</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-text">... Started DemoApplication ...
+EVENT: order created id=ORD-1 email=hager@example.com</code></pre></div>
+<p>(سطور startup عندك هتكون مختلفة؛ المهم هو سطر <code class="inline-code" dir="ltr">EVENT:</code>.)</p>
+<p><strong>شرح سطر بسطر.</strong></p>
+<ul><li><code class="inline-code" dir="ltr">record OrderCreatedEvent(...)</code> — <code class="inline-code" dir="ltr">object</code> حدث صغير immutable شايل حقائق عن اللي حصل.</li><li><code class="inline-code" dir="ltr">ApplicationEventPublisher publisher</code> — <code class="inline-code" dir="ltr">Spring</code> بيحقن publisher للأحداث داخل التطبيق.</li><li><code class="inline-code" dir="ltr">publishEvent(new OrderCreatedEvent(...))</code> — بينشر الحدث بعد ما الطلب يتعمل.</li><li><code class="inline-code" dir="ltr">@EventListener</code> — بيقول لـ <code class="inline-code" dir="ltr">Spring</code> ينادي الـ <code class="inline-code" dir="ltr">method</code> دي لما event من النوع ده يتنشر.</li><li><code class="inline-code" dir="ltr">CommandLineRunner demo(...)</code> — بيشغّل إجراء demo صغير بعد startup.</li></ul>
+<p><strong>أخطاء شائعة للمبتدئين.</strong></p>
+<ul><li><strong>تفترض إن <code class="inline-code" dir="ltr">in-process</code> events زي broker</strong> ← لو التطبيق وقع، الأحداث اللي في الذاكرة ممكن تضيع. الحل: استخدم <code class="inline-code" dir="ltr">broker/outbox</code> لما تحتاج durability عبر عمليات مختلفة.</li><li><strong>تربط consumers بتفاصيل داخلية في producer</strong> ← الـ listeners تتكسر لما كلاسّات الـ producer تتغير بعشوائية. الحل: انشر domain events واضحة بحقول ثابتة ومحدودة.</li><li><strong>تفترض consistency فورية عبر الخدمات</strong> ← المستهلكين async ممكن يحدّثوا read <code class="inline-code" dir="ltr">models</code> بعدين. الحل: صمم <code class="inline-code" dir="ltr">UI</code> والـ <code class="inline-code" dir="ltr">APIs</code> بحيث تتعامل مع حالات "pending".</li></ul>
+<p><strong>تشبيه من الحياة اليومية.</strong> event جوه نفس العملية زي زميل في نفس القوضة بيقول "الطلب خلص". أما broker فزي ما تعلق الإعلان على لوحة الشركة كلها عشان مكاتب تانية تقراه.</p>
+<p><strong>متى مطور <code class="inline-code" dir="ltr">back-end</code> يستخدم ده؟</strong> ابدأ بـ <code class="inline-code" dir="ltr">in-process</code> events عشان تفصل side effects (زي audit <code class="inline-code" dir="ltr">logging</code>) جوه modular <code class="inline-code" dir="ltr">monolith</code>؛ وانتقل لـ broker لما خدمات تانية تحتاج استهلاك مستقل وموثوق.</p>
+<h2 id="شرح-بصري">شرح بصري</h2>
+<figure class="diagram-block"><div class="diagram-label">مخطط <span dir="ltr">Mermaid</span></div><pre class="code-block mermaid-source" dir="ltr"><code>sequenceDiagram
+    participant C as Client
+    participant A as Order API
+    participant B as Billing Service
+    C-&gt;&gt;A: POST /orders (sync)
+    A--&gt;&gt;C: 201 Created
+    Note over A,B: Asynchronous path
+    A-&gt;&gt;B: OrderCreated message
+    B--&gt;&gt;A: ack</code></pre></figure>
+<figure class="diagram-block"><div class="diagram-label">مخطط <span dir="ltr">Mermaid</span></div><pre class="code-block mermaid-source" dir="ltr"><code>flowchart LR
+    App[Order Service] --&gt; DB[(Database)]
+    App --&gt; Outbox[(Outbox table)]
+    Outbox --&gt; Relay[Outbox relay]
+    Relay --&gt; Broker[Message broker]
+    Broker --&gt; Consumer[Billing consumer]</code></pre></figure>
+<p>الرسم الأول بيقارن بين <code class="inline-code" dir="ltr">response</code> فوري على <code class="inline-code" dir="ltr">HTTP</code> وبين معالجة async لاحقة. الرسم التاني بيوضح transactional outbox: بيانات البيزنس وسجل الـ outbox بيتخزنوا مع بعض، وبعدين relay بينشر الـ message بشكل آمن.</p>
+<h2 id="معمل-عملي-ضيف-in-process-event">معمل عملي — ضيف <code class="inline-code" dir="ltr">in-process</code> event</h2>
+<p><strong>الهدف.</strong> تضيف <code class="inline-code" dir="ltr">in-process</code> event لتطبيق الفصل 29 يسجل <code class="inline-code" dir="ltr">log</code> لما منتج يتعمل، وبعدين تفكر إيه اللي هيتغير لو استخدمت broker.</p>
+<p><strong>المتطلبات.</strong></p>
+<ul><li>استخدم مشروع <code class="inline-code" dir="ltr">Spring Boot</code> بتاع الفصل 29 (أو أي مشروع <code class="inline-code" dir="ltr">Spring Boot</code> صغير فيه product <code class="inline-code" dir="ltr">service</code>).</li><li>اعمل <code class="inline-code" dir="ltr">record</code> اسمه <code class="inline-code" dir="ltr">ProductCreatedEvent</code>.</li><li>انشره من flow إنشاء المنتج.</li><li>عالجه بـ listener يطبع <code class="inline-code" dir="ltr">PRODUCT CREATED: &lt;id&gt; &lt;name&gt;</code>.</li><li>اكتب 3 ملاحظات قصيرة (في comments أو ملاحظة <code class="inline-code" dir="ltr">README</code> خارج الكورس) عن اللي هيتغير مع <code class="inline-code" dir="ltr">RabbitMQ/Kafka</code>: durability وduplicates والتعقيد التشغيلي.</li></ul>
+<p><strong>الخطوات.</strong></p>
+<ol><li>ضيف event <code class="inline-code" dir="ltr">record</code> فيه <code class="inline-code" dir="ltr">id</code> و<code class="inline-code" dir="ltr">name</code> بتوع المنتج.</li><li>احقن <code class="inline-code" dir="ltr">ApplicationEventPublisher</code> في الـ <code class="inline-code" dir="ltr">service</code> اللي بينشئ المنتجات.</li><li>انشر الـ event بعد إنشاء المنتج.</li><li>ضيف listener عبارة عن <code class="inline-code" dir="ltr">@Component</code> ومعاه <code class="inline-code" dir="ltr">@EventListener</code>.</li><li>شغّل التطبيق واعمل منتج من خلال <code class="inline-code" dir="ltr">endpoint</code> الموجود.</li><li>ناقش: إيه اللي يحصل لو الـ listener فشل؟ وإيه اللي يحصل لو تطبيق تاني محتاج الـ event؟</li></ol>
+<p><strong>إزاي تشغّل وتتأكد.</strong></p>
+<div class="code-block-wrap"><div class="code-block-header"><span class="code-lang" dir="ltr">bash</span><button class="copy-code-btn" type="button" aria-label="نسخ الكود">نسخ</button></div><pre class="code-block" dir="ltr"><code class="language-bash">mvn spring-boot:run</code></pre></div>
+<p>اعمل منتج باستخدام <code class="inline-code" dir="ltr">endpoint</code> الموجود عندك. راقب الـ console وشوف سطر <code class="inline-code" dir="ltr">log</code> الخاص بالحدث.</p>
+<p><strong>السلوك أو الناتج المتوقع.</strong> الـ <code class="inline-code" dir="ltr">API</code> يفضل شغال زي الأول، والـ console تطبع سطر شبه <code class="inline-code" dir="ltr">PRODUCT CREATED: 1 Coffee Mug</code> لما منتج يتعمل.</p>
+<p><strong>تلميحات.</strong></p>
+<details class="content-details"><summary>تلميح 1</summary><div class="details-body"><p>خلّي الـ event صغير وواقعي. ضيف المعرّفات والقيم اللي الـ listener محتاجها؛ متبعتش طبقة الـ <code class="inline-code" dir="ltr">service</code> كلها.</p></div></details>
+<details class="content-details"><summary>تلميح 2</summary><div class="details-body"><p>لو عايز الـ listener يشتغل بعد ما <code class="inline-code" dir="ltr">database</code> <code class="inline-code" dir="ltr">transaction</code> تعمل <code class="inline-code" dir="ltr">commit</code>، استخدم <code class="inline-code" dir="ltr">@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)</code> واتأكد إن النشر بيحصل جوه <code class="inline-code" dir="ltr">transaction</code>.</p></div></details>
+<h2 id="تمارين">تمارين</h2>
+<p>جرّب التمارين دي قبل ما تقرأ أي إجابات. الحلول مش متضمنة في الفصل ده (شوف <code class="inline-code" dir="ltr">../exercises/exercise-solutions-policy.md</code>).</p>
+<h3 id="سهل-queue-مقابل-topic">سهل — Queue مقابل topic</h3>
+<p>ادي use case واحد لـ <code class="inline-code" dir="ltr">queue</code> وواحد لـ topic. <strong>السلوك المتوقع:</strong> مثال الـ <code class="inline-code" dir="ltr">queue</code> يوضح معالجة واحد-من-مجموعة؛ ومثال الـ topic يوضح أكتر من consumer مستقل.</p>
+<h3 id="متوسط-توقع-سلوك-التسليم">متوسط — توقّع سلوك التسليم</h3>
+<p>consumer عالج message دفع لكنه وقع قبل ما يبعت acknowledgement. والـ broker أعاد إرسال الـ message. ده أنهي delivery guarantee، والمفروض الـ consumer يعمل إيه؟ <strong>السلوك المتوقع:</strong> تحدد <code class="inline-code" dir="ltr">at-least-once</code> وتشرح <code class="inline-code" dir="ltr">idempotency</code>.</p>
+<h3 id="تحدي-صمم-consumer-idempotent">تحدي — صمّم consumer idempotent</h3>
+<p>صمّم consumer لرسائل <code class="inline-code" dir="ltr">OrderCreated</code> اللي ممكن توصل مرتين. حدّد <code class="inline-code" dir="ltr">idempotency</code> <code class="inline-code" dir="ltr">key</code>، هيتخزن فين، وإيه اللي يحصل عند التكرار. <strong>السلوك المتوقع:</strong> التصميم يمنع تأثيرات جانبية مزدوجة.</p>
+<h3 id="مراجعة-أساسيات-async-الفصل-29">مراجعة — أساسيات async (الفصل 29)</h3>
+<p>ليه إضافة <code class="inline-code" dir="ltr">@Async</code> على event listener ممكن تدخل bugs متعلقة بـ <code class="inline-code" dir="ltr">thread-safety</code>؟ <strong>السلوك المتوقع:</strong> إجابتك تذكر <code class="inline-code" dir="ltr">threads</code> منفصلة وshared mutable <code class="inline-code" dir="ltr">state</code> والتعامل مع <code class="inline-code" dir="ltr">exceptions</code>.</p>
+<h2 id="اختبار-سريع">اختبار سريع</h2>
+<p>حاول تجاوب على كل الأسئلة قبل ما تفتح الإجابات.</p>
+<ol><li>إيه الفرق الأساسي بين <code class="inline-code" dir="ltr">queue</code> وtopic؟</li><li>توقّع النتيجة: producer بعت event لكن مفيش consumer شغال حاليًا. هل السيستم ممكن يفضل مصمم بشكل كويس؟ أنهي خاصية هنا مهمة؟</li><li>لقّي الغلطة: consumer بيخصم من بطاقة الائتمان كل مرة يستقبل فيها message <code class="inline-code" dir="ltr">OrderCreated</code>، والـ broker بيستخدم <code class="inline-code" dir="ltr">at-least-once</code> delivery. إيه اللي ممكن يحصل؟</li><li>الـ <code class="inline-code" dir="ltr">dead-letter</code> <code class="inline-code" dir="ltr">queue</code> بتستخدم لإيه؟</li><li>إمتى تفضّل <code class="inline-code" dir="ltr">in-process</code> <code class="inline-code" dir="ltr">Spring</code> event على Kafka؟</li><li>نمط transactional outbox بيحل مشكلة إيه؟</li><li>إيه الفرق بين event وcommand؟</li></ol>
+<details class="content-details"><summary>الإجابات</summary><div class="details-body"><ol><li>الـ <code class="inline-code" dir="ltr">queue</code> بتسلّم كل message لـ consumer واحد في مجموعة competing؛ أما <code class="inline-code" dir="ltr">topic/pub-sub</code> فبتوصلها لأكتر من consumer مهتم.</li><li>آه، لو الـ broker بيخزن الرسائل بشكل durable أو التصميم متقبل التأخير؛ ده مرتبط بـ asynchronous communication وربما eventual consistency.</li><li>التكرار في التسليم ممكن يخصم من العميل مرتين؛ فلازم الـ consumer يبقى idempotent.</li><li>بتخزن الرسائل اللي ماقدرتش تتعالج بنجاح بعد محاولات إعادة، عشان تتراجع لاحقًا.</li><li>لما التواصل يبقى جوه تطبيق واحد ومش محتاج durable <code class="inline-code" dir="ltr">cross-process</code> delivery أو <code class="inline-code" dir="ltr">scaling</code> مستقل للمستهلكين.</li><li>بيمنع فقدان أو عدم تزامن الرسائل لما تغيير قاعدة البيانات ينجح لكن نشر الرسالة للـ broker يفشل (أو العكس)، عن طريق تسجيل الرسالة الخارجة في نفس <code class="inline-code" dir="ltr">database</code> <code class="inline-code" dir="ltr">transaction</code>.</li><li>الـ command بيطلب من مكوّن معين يعمل حاجة؛ أما الـ event فبيعلن إن حاجة حصلت بالفعل.</li></ol></div></details>
+<h2 id="ملخص-الفصل">ملخص الفصل</h2>
+<ul><li>النداءات synchronous بتستنى <code class="inline-code" dir="ltr">response</code>؛ أما messaging async بيفصل المرسل عن المستقبل في الوقت.</li><li>الـ queues بتوزع الشغل على consumer واحد؛ والـ <code class="inline-code" dir="ltr">topics/pub-sub</code> بتبث الأحداث لأكتر من consumer.</li><li><code class="inline-code" dir="ltr">at-least-once</code> delivery شائع، علشان كده المفروض الـ consumers تبقى idempotent.</li><li>الأحداث والـ commands والتكرار والترتيب وeventual consistency كلها مقايضات تصميم أساسية.</li><li>RabbitMQ وKafka brokers حقيقيين وليهم نقاط قوة مختلفة، لكن الاتنين محتاجين عناية تشغيلية؛ و<code class="inline-code" dir="ltr">Spring</code> بيوفر خيارات تكامل.</li><li><code class="inline-code" dir="ltr">Spring</code> <code class="inline-code" dir="ltr">in-process</code> events طريقة بسيطة تتعلم بيها النمط قبل ما تدخل broker.</li><li>نمط transactional outbox بيربط تغييرات قاعدة البيانات الموثوقة بنشر الرسائل.</li></ul>
+<h2 id="checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</h2>
+<ul><li>[ ] أقدر أشرح synchronous مقابل asynchronous communication بمثال واضح.</li><li>[ ] أقدر أوصف producer وconsumer و<code class="inline-code" dir="ltr">queue</code> وtopic وacknowledgement وrouting <code class="inline-code" dir="ltr">key</code>.</li><li>[ ] أقدر أقارن delivery guarantees وأشرح <code class="inline-code" dir="ltr">idempotency</code>.</li><li>[ ] أقدر أفرق بين events وcommands وأشرح eventual consistency.</li><li>[ ] أقدر أشرح إمتى messaging ما يبقاش الأداة الصح.</li><li>[ ] أقدر أوصف RabbitMQ وKafka على مستوى عالي من غير ما أدّعي إني عملتهم setup.</li><li>[ ] أقدر أنفذ <code class="inline-code" dir="ltr">in-process</code> <code class="inline-code" dir="ltr">Spring</code> domain event.</li><li>[ ] أقدر أشرح هدف نمط transactional outbox.</li></ul>
+<h2 id="الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</h2>
+<p>الـ messaging جزء واحد من سيستم أكبر. في <a href="31-backend-system-design-fundamentals.html">الفصل 31 — أساسيات System undefined للـ undefined</a> هتبص للصورة الأكبر وهتتعلم إزاي تجمع <code class="inline-code" dir="ltr">APIs</code> وقواعد البيانات وcaches وqueues واهتمامات التشغيل في تصميم <code class="inline-code" dir="ltr">back-end</code> متماسك.</p>
+<h2 id="مصادر-إضافية">مصادر إضافية</h2>
+<ul><li><a href="https://docs.spring.io/spring-framework/reference/core/beans/context-introduction.html#context-functionality-events" target="_blank" rel="noopener">undefined undefined undefined — Application Events</a> — التوثيق الرسمي لآلية الأحداث داخل التطبيق في <code class="inline-code" dir="ltr">Spring</code>.</li><li><a href="https://docs.spring.io/spring-amqp/reference/" target="_blank" rel="noopener">undefined undefined undefined</a> — تكامل <code class="inline-code" dir="ltr">Spring</code> الرسمي مع <code class="inline-code" dir="ltr">RabbitMQ/AMQP.</code></li><li><a href="https://docs.spring.io/spring-kafka/reference/" target="_blank" rel="noopener">undefined for Apache Kafka undefined</a> — تكامل <code class="inline-code" dir="ltr">Spring</code> الرسمي مع Kafka.</li><li><a href="https://www.rabbitmq.com/tutorials" target="_blank" rel="noopener">RabbitMQ Tutorials</a> — مفاهيم عملية عن brokers وأنماط messaging.</li></ul>
+<hr>
+<h2 id="التنقل">التنقل</h2>
+<ul><li><a href="29-concurrency-and-asynchronous-programming.html">السابق: الفصل 29 — undefined والبرمجة غير المتزامنة</a></li><li><a href="../index.html">صفحة الكورس الرئيسية</a></li><li><a href="31-backend-system-design-fundamentals.html">التالي: الفصل 31 — أساسيات System undefined للـ undefined</a></li></ul>
+          <nav class="lesson-pager" aria-label="التنقل بين الدروس">
+            <a class="pager-link prev" href="29-concurrency-and-asynchronous-programming.html"><span class="pager-label">السابق</span><span class="pager-title">29 — Concurrency والبرمجة غير المتزامنة</span></a>
+            <a class="pager-link next" href="31-backend-system-design-fundamentals.html"><span class="pager-label">التالي</span><span class="pager-title">31 — أساسيات Back-End System Design</span></a>
+          </nav>
+        </article>
+        
+    <aside class="toc" aria-label="فهرس الصفحة">
+      <div class="toc-title">في هذه الصفحة</div>
+      <nav class="toc-nav">
+        <a class="toc-link toc-l2" href="#ليه-الفصل-ده-مهم">ليه الفصل ده مهم؟</a>
+<a class="toc-link toc-l2" href="#أهداف-التعلم">أهداف التعلم</a>
+<a class="toc-link toc-l2" href="#الدروس">الدروس</a>
+<a class="toc-link toc-l3" href="#الدرس-301-التواصل-synchronous-مقابل-asynchronous">الدرس 30.1 — التواصل Synchronous مقابل Asynchronous</a>
+<a class="toc-link toc-l3" href="#الدرس-302-مفاهيم-messaging-وضمانات-التسليم">الدرس 30.2 — مفاهيم Messaging وضمانات التسليم</a>
+<a class="toc-link toc-l3" href="#الدرس-303-spring-events-جوه-نفس-العملية-وجسر-الـ-outbox">الدرس 30.3 — Spring events جوه نفس العملية وجسر الـ outbox</a>
+<a class="toc-link toc-l2" href="#شرح-بصري">شرح بصري</a>
+<a class="toc-link toc-l2" href="#معمل-عملي-ضيف-in-process-event">معمل عملي — ضيف in-process event</a>
+<a class="toc-link toc-l2" href="#تمارين">تمارين</a>
+<a class="toc-link toc-l3" href="#سهل-queue-مقابل-topic">سهل — Queue مقابل topic</a>
+<a class="toc-link toc-l3" href="#متوسط-توقع-سلوك-التسليم">متوسط — توقّع سلوك التسليم</a>
+<a class="toc-link toc-l3" href="#تحدي-صمم-consumer-idempotent">تحدي — صمّم consumer idempotent</a>
+<a class="toc-link toc-l3" href="#مراجعة-أساسيات-async-الفصل-29">مراجعة — أساسيات async (الفصل 29)</a>
+<a class="toc-link toc-l2" href="#اختبار-سريع">اختبار سريع</a>
+<a class="toc-link toc-l2" href="#ملخص-الفصل">ملخص الفصل</a>
+<a class="toc-link toc-l2" href="#checklist-قبل-ما-تكمل">Checklist قبل ما تكمل</a>
+<a class="toc-link toc-l2" href="#الربط-بالفصل-اللي-بعده">الربط بالفصل اللي بعده</a>
+<a class="toc-link toc-l2" href="#مصادر-إضافية">مصادر إضافية</a>
+<a class="toc-link toc-l2" href="#التنقل">التنقل</a>
+      </nav>
+    </aside>
+      </main>
+      <footer class="site-footer">
+        <p>كورس Java Backend من الصفر — نسخة تعليمية عربية. يعمل محليًا بدون اتصال بالإنترنت.</p>
+      </footer>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>
